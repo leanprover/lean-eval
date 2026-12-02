@@ -1,47 +1,57 @@
-import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
-import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
-import TauCeti.Geometry.Manifold.Complex.LeviForm
-import TauCeti.Geometry.Manifold.DifferentialForm.Closed
-import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure
+import TauCeti.Analysis.MvPolynomial.NewtonMaclaurin
+import TauCeti.Geometry.Manifold.Complex.HessianEquation
+import TauCeti.Geometry.Manifold.Complex.HessianEntropy
+import TauCeti.Geometry.Manifold.Complex.DegeneratingKahler
 import EvalTools.Markers
 
 /-!
 # Main statements from "On `L^∞` estimates for complex Monge–Ampère equations"
 
 We formalise Theorems 1, 2, 4, 5 and 6 of B. Guo, D. H. Phong and F. Tong, *On `L^∞` estimates
-for complex Monge–Ampère equations*, Annals of Math. 198 (1) (2023), no. 4,
-https://doi.org/10.4007/annals.2023.198.1.4 (arXiv:2106.02224). Theorem numbers are those of the
-arXiv text.
+for complex Monge–Ampère equations*, Ann. of Math. 198 (1) (2023),
+https://doi.org/10.4007/annals.2023.198.1.4 (arXiv:2106.02224), stated with Tau Ceti's complex
+Hessian equation. Theorem numbers are those of the arXiv text.
 
-Let `(X, ω_X)` be a compact connected Kähler manifold of complex dimension `n`, `V = ∫ ω_X^n`,
-and `χ ≥ 0` a smooth closed real (1,1)-form. For `t ∈ (0, 1]` put `ω_t = χ + t ω_X`,
-`V_t = ∫ ω_t^n`, and for a `C²` function `φ` let `λ[h_{t,φ}]` be the eigenvalues of
-`ω_t + i ∂ ∂bar φ` relative to `ω_X`. Let `(f, Γ)` satisfy the paper's standing assumptions and
-the structural condition `det (∂ f(λ[h]) / ∂ h_{ij}) ≥ γ`. The equations are
-`f(λ[h_{t,φ}]) = c_t e^{F_t}`, `sup φ = 0`, `λ ∈ Γ`, with `F_t` normalised by
-`∫ e^{n F_t} ω_X^n = V`. The paper bounds `sup |φ|` in terms of the entropy
-`Ent_p(F) = V⁻¹ ∫ e^{nF} |F|^p ω_X^n` (`p > n`), the relative volume `c_t^n / V_t` and the energy
-`E_t(φ) = V_t⁻¹ ∫ (-φ) f(λ[h_{t,φ}])^n ω_X^n`.
+Let `(X, ω_X)` be a compact connected Kähler manifold of complex dimension `n`,
+`V = ∫_X ω_X^n`, and `χ ≥ 0` a smooth closed real (1,1)-form. For `t ∈ (0, 1]` put
+`ω_t = χ + t ω_X`, `V_t = ∫_X ω_t^n`, and for a `C²` function `φ` let `λ[h_{t,φ}]` be the
+eigenvalues of `ω_t + i∂∂̄φ` relative to `ω_X`. Let `(f, Γ)` be an admissible pair with
+structural constant `γ > 0`, that is `det (∂ f(λ[h]) / ∂ h_{ij}) = ∏_j ∂f/∂λ_j ≥ γ` on `Γ`. The
+equations are `f(λ[h_{t,φ}]) = c_t e^{F_t}`, `sup_X φ = 0`, `λ ∈ Γ`, with `F_t` normalised by
+`∫_X e^{n F_t} ω_X^n = V`. The paper bounds `sup_X |φ|` in terms of the entropy
+`Ent_p(F) = V⁻¹ ∫_X e^{nF} |F|^p ω_X^n` (`p > n`), the relative volume `c_t^n / V_t` and the
+energy `E_t(φ) = V_t⁻¹ ∫_X (-φ) f(λ[h_{t,φ}])^n ω_X^n`.
 
 ## Conventions
 
-* `X` is a complex manifold modelled on `𝓘(ℂ, E)`; its underlying real manifold is modelled on
-  `𝓘(ℝ, E)` (the scoped instance `TauCeti.ComplexManifold.isManifold_real`), and its complex
-  structure is `J = TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E X`, multiplication by
-  `i` on each tangent space `E`.
-* A Kähler form is a smooth real two-form `ω` with `ω.IsClosed` and `ω.Compatible J`:
-  `J`-invariant and `ω(v, Jv) > 0` for `v ≠ 0` (equivalently `ω.IsKahler J`, by
-  `TauCeti.SmoothTwoForm.isKahler_ofComplexManifold_iff`). In the paper's notation
-  `ω = i g_{j kbar} dz^j ∧ dzbar^k`, and
-  `g_{j kbar} v^j vbar^k = ω(v, Jv) / 2`.
-* `i ∂ ∂bar φ` enters through its Hermitian form, the Levi form `TauCeti.manifoldLeviForm E φ x`,
-  whose diagonal is `φ_{j kbar} v^j vbar^k` (so `(i ∂ ∂bar φ)(v, Jv) = 2 φ_{j kbar} v^j vbar^k`).
-* The measure `α^n` of a semipositive two-form `α` is `n! • TauCeti.SmoothTwoForm.liouvilleMeasure
-  α n`, since `liouvilleMeasure` is the measure of `|α^n / n!|`, and `α^n ≥ 0` for the complex
-  orientation when `α` is semipositive.
+* `X` is a complex manifold modelled on `𝓘(ℂ, E)`, with `n = finrank ℂ E`. It is compact,
+  Hausdorff and connected. Its complex structure is
+  `J = TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E X`, and a Kähler form is a smooth
+  real two-form `ω` with `ω.IsKahler J`: closed, `J`-invariant, `ω(v, Jv) > 0` for `v ≠ 0`.
+* A closed semipositive real (1,1)-form `χ` is a smooth real two-form with `χ.IsClosed`,
+  `χ.Invariant J` and `χ(v, Jv) ≥ 0` for every tangent vector `v`, the hypotheses under which
+  Tau Ceti proves `ω_t = TauCeti.SmoothTwoForm.degeneratingKahlerForm χ ω t` Kähler for `t > 0`.
+* `(f, Γ)` satisfies `TauCeti.IsAdmissiblePair Γ f` (`Γ` an open symmetric cone with
+  `Γ_n ⊆ Γ ⊆ Γ_1`; `f` `C¹` on `Γ`, symmetric, homogeneous of degree one, with positive partial
+  derivatives) and `TauCeti.HasStructuralConstant Γ f γ` (`∏_j ∂f/∂λ_j ≥ γ` on `Γ`).
+* The equation is `TauCeti.IsNormalizedSolution ω α Γ f F c φ` with background `α = ω_X` or
+  `α = ω_t`: `c > 0`, `F` continuous, `φ` of class `C²` with `λ ∈ Γ` everywhere,
+  `f(λ) = c e^F` pointwise, `φ ≤ 0` and `φ = 0` somewhere. The eigenvalues are
+  `TauCeti.relEigenvalueFunction E ω α φ x`, those of `α + i∂∂̄φ` relative to `ω_X`.
+* The normalization `∫_X e^{nF} ω_X^n = V` is `TauCeti.IsNormalizedHessianDensity ω F`, the
+  entropy is `TauCeti.hessianEntropy ω p F`, integrals `∫_X g ω^n` are
+  `TauCeti.formPowIntegral ω g`, and `V_t` is
+  `TauCeti.SmoothTwoForm.degeneratingKahlerVolume χ ω t`.
+* The Monge–Ampère equation `(ω_t + i∂∂̄φ)^n = c^n e^{nF} ω_X^n`, `ω_t + i∂∂̄φ > 0`, of
+  Theorem 4 is the equation of the pair `((∏_j λ_j)^{1/n}, Γ_n)`, since
+  `(ω_t + i∂∂̄φ)^n = (∏_j λ_j) ω_X^n`. The Hessian equation
+  `(ω_t + i∂∂̄φ)^k ∧ ω_X^{n-k} = c^k e^{kF} ω_X^n`, `λ ∈ Γ_k`, of Theorem 6 is the equation of the
+  pair `((σ_k / binom(n, k))^{1/k}, Γ_k)`, since
+  `(ω_t + i∂∂̄φ)^k ∧ ω_X^{n-k} = (σ_k(λ) / binom(n, k)) ω_X^n`. The cone `Γ_k` is
+  `TauCeti.hessianCone n k`.
 -/
 
-open MeasureTheory TauCeti TauCeti.SmoothAlmostComplexStructure
+open Module MvPolynomial TauCeti
 open scoped Manifold TauCeti.ComplexManifold
 
 /- The scope `ContDiff` would provide `∞`, but also makes `ω` a token. -/
@@ -51,104 +61,23 @@ noncomputable section
 
 namespace MongeAmpereLInfinity
 
-/-! ### Cones and admissible pairs `(f, Γ)` -/
-
-/-- The cone `Γ_n = {λ : σ_1(λ) > 0, …, σ_n(λ) > 0}`, which is the positive orthant. -/
-def gardingConeTop (n : ℕ) : Set (Fin n → ℝ) := {l | ∀ i, 0 < l i}
-
-/-- The half-space `Γ_1 = {λ : λ_1 + ⋯ + λ_n > 0}`. -/
-def gardingConeOne (n : ℕ) : Set (Fin n → ℝ) := {l | 0 < ∑ i, l i}
-
-/-- The `k`-th elementary symmetric function `σ_k(λ)`. -/
-def sigma {n : ℕ} (k : ℕ) (l : Fin n → ℝ) : ℝ :=
-  MvPolynomial.eval l (MvPolynomial.esymm (Fin n) ℝ k)
-
-/-- The Gårding cone `Γ_k = {λ : σ_1(λ) > 0, …, σ_k(λ) > 0}`. -/
-def hessianCone (n k : ℕ) : Set (Fin n → ℝ) := {l | ∀ j ∈ Finset.Icc 1 k, 0 < sigma j l}
-
-/-- The standing assumptions of Guo–Phong–Tong on `(f, Γ)` and the structural condition (1.4)
-with constant `γ`:
-1. `Γ` is an open symmetric cone with vertex at the origin and `Γ_n ⊆ Γ ⊆ Γ_1`;
-2. `f` is symmetric and homogeneous of degree one on `Γ`;
-3. `f` is elliptic: `∂f/∂λ_j > 0` on `Γ` for each `j`;
-4. `det (∂ f(λ[h]) / ∂ h_{ij}) ≥ γ`, which for symmetric `f` is `∏_j ∂f/∂λ_j ≥ γ` on `Γ`.
-
-The paper states no regularity of `f`; it is taken `C¹` on `Γ`, as in the ComplexHessianEquations
-roadmap. This definition is the same as in `LeanEval.Geometry.FullyNonlinearLInfinity`. The values
-of `f` outside `Γ` are irrelevant. -/
-structure IsAdmissiblePair {n : ℕ} (Γ : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ) (γ : ℝ) :
-    Prop where
-  isOpen : IsOpen Γ
-  smul_mem : ∀ t : ℝ, 0 < t → ∀ l ∈ Γ, t • l ∈ Γ
-  comp_perm_mem : ∀ σ : Equiv.Perm (Fin n), ∀ l ∈ Γ, l ∘ σ ∈ Γ
-  gardingConeTop_subset : gardingConeTop n ⊆ Γ
-  subset_gardingConeOne : Γ ⊆ gardingConeOne n
-  comp_perm : ∀ σ : Equiv.Perm (Fin n), ∀ l ∈ Γ, f (l ∘ σ) = f l
-  homogeneous : ∀ t : ℝ, 0 < t → ∀ l ∈ Γ, f (t • l) = t * f l
-  contDiffOn : ContDiffOn ℝ 1 f Γ
-  partial_pos : ∀ l ∈ Γ, ∀ j, 0 < fderiv ℝ f l (Pi.single j 1)
-  le_prod_partial : ∀ l ∈ Γ, γ ≤ ∏ j, fderiv ℝ f l (Pi.single j 1)
-
-/-! ### Forms, eigenvalues and measures -/
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
 
-/-- The Hermitian quadratic form `v ↦ g_{j kbar} v^j vbar^k = α(v, Jv) / 2` of a real two-form
-`α` on the tangent space `E` at `x`. -/
-def hermitianQuadratic (α : SmoothTwoForm 𝓘(ℝ, E) X) (x : X) (v : E) : ℝ :=
-  α.eval₂ x v (ofComplexManifold E X x v) / 2
-
-/-- `χ` is a smooth closed real (1,1)-form with `χ ≥ 0`: closed, `J`-invariant, and
-`χ(v, Jv) ≥ 0` for every tangent vector `v`. -/
-def IsClosedSemipositive (χ : SmoothTwoForm 𝓘(ℝ, E) X) : Prop :=
-  χ.IsClosed ∧ χ.Invariant (ofComplexManifold E X) ∧ ∀ x v, 0 ≤ hermitianQuadratic χ x v
-
-/-- `l` is an eigenvalue vector at `x` of `α + i ∂ ∂bar φ` relative to `ω`: some complex basis
-`(b_i)` of the tangent space `E` is unitary for `ω` and diagonalises `α + i ∂ ∂bar φ` with
-diagonal entries `l`. For `α = ω_t` this is the paper's `λ[h_{t,φ}]`, the eigenvalues of the
-endomorphism `(h_{t,φ})^j_k = g^{j mbar} (ω_t + i ∂ ∂bar φ)_{mbar k}`, in some order. Both forms
-are Hermitian, so they are determined by their diagonals; the condition is stated on the
-diagonals. -/
-def IsEigenvalueVector {n : ℕ} (ω α : SmoothTwoForm 𝓘(ℝ, E) X) (φ : X → ℝ) (x : X)
-    (l : Fin n → ℝ) : Prop :=
-  ∃ b : Module.Basis (Fin n) ℂ E, ∀ c : Fin n → ℂ,
-    hermitianQuadratic ω x (∑ i, c i • b i) = ∑ i, ‖c i‖ ^ 2 ∧
-      hermitianQuadratic α x (∑ i, c i • b i) +
-          (manifoldLeviForm E φ x (∑ i, c i • b i) (∑ i, c i • b i)).re =
-        ∑ i, l i * ‖c i‖ ^ 2
-
-/-- The measure `α^n` of a semipositive two-form on a manifold of real dimension `2n`. -/
-def omegaPowMeasure [MeasurableSpace X] [BorelSpace X] [LindelofSpace X] (n : ℕ)
-    [Fact (Module.finrank ℝ E = 2 * n)] (α : SmoothTwoForm 𝓘(ℝ, E) X) : Measure X :=
-  (n.factorial : ENNReal) • α.liouvilleMeasure n
-
-/-- The volume `∫_X α^n` of a semipositive two-form. -/
-def formVolume [MeasurableSpace X] [BorelSpace X] [LindelofSpace X] (n : ℕ)
-    [Fact (Module.finrank ℝ E = 2 * n)] (α : SmoothTwoForm 𝓘(ℝ, E) X) : ℝ :=
-  (omegaPowMeasure n α).real Set.univ
-
-/-! ### The statements -/
-
-/-- **Guo–Phong–Tong, Theorem 1** (fixed background), as stated. Let `(X, ω_X)` be a compact
-connected Kähler manifold of complex dimension `n`, `p > n`, `γ > 0` and `K`. There is `C` such
-that for every `(f, Γ)` satisfying the structural condition with constant `γ`, every smooth `F`
-normalised by `∫ e^{nF} ω_X^n = V` with `Ent_p(F) ≤ K`, and every `C²` solution `φ` of
+/-- **Guo–Phong–Tong, Theorem 1** (fixed background). Let `(X, ω_X)` be a compact connected
+Kähler manifold of complex dimension `n`, `p > n`, `γ > 0` and `K` a bound for the entropy. There
+is `C` such that for every admissible pair `(f, Γ)` with structural constant `γ`, every `F` with
+`∫_X e^{nF} ω_X^n = ∫_X ω_X^n` and `Ent_p(F) ≤ K`, and every `C²` solution `φ` of
 `f(λ[h_φ]) = e^F`, `λ[h_φ] ∈ Γ`, `sup_X φ = 0`, we have `sup_X |φ| ≤ C`. -/
 @[eval_problem]
-theorem theorem_1 {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X] [CompactSpace X]
-    [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (p : ℝ) (hp : (n : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (K : ℝ) :
-    ∃ C : ℝ, ∀ (Γ : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ), IsAdmissiblePair Γ f γ →
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      (formVolume n ω)⁻¹ * ∫ x, Real.exp (n * F x) * |F x| ^ p ∂(omegaPowMeasure n ω) ≤ K →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω ω φ x l ∧ l ∈ Γ ∧
-          f l = Real.exp (F x)) →
-        ⨆ x, φ x = 0 →
+theorem theorem_1 [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (p : ℝ) (hp : (finrank ℂ E : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (K : ℝ) :
+    ∃ C : ℝ, ∀ (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ),
+      IsAdmissiblePair Γ f → HasStructuralConstant Γ f γ →
+      ∀ (F φ : X → ℝ), IsNormalizedHessianDensity ω F → hessianEntropy ω p F ≤ K →
+        IsNormalizedSolution ω ω.val Γ f F 1 φ →
         ∀ x, |φ x| ≤ C := by
   sorry
 
@@ -157,131 +86,120 @@ right-hand side is `c e^F` with `F` normalised and `c^n` bounded by `A`. With `c
 `theorem_1`; unlike `theorem_1` it has instances for the Hessian pairs `(σ_k^{1/k}, Γ_k)`,
 `k < n`, which admit no solution with `c = 1` and normalised `F`. -/
 @[eval_problem]
-theorem theorem_1_rescaled {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X]
-    [CompactSpace X] [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (p : ℝ) (hp : (n : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (A K : ℝ) :
-    ∃ C : ℝ, ∀ (Γ : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ), IsAdmissiblePair Γ f γ →
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      (formVolume n ω)⁻¹ * ∫ x, Real.exp (n * F x) * |F x| ^ p ∂(omegaPowMeasure n ω) ≤ K →
-      ∀ c : ℝ, 0 < c → c ^ n ≤ A →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω ω φ x l ∧ l ∈ Γ ∧
-          f l = c * Real.exp (F x)) →
-        ⨆ x, φ x = 0 →
+theorem theorem_1_rescaled [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (p : ℝ) (hp : (finrank ℂ E : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (A K : ℝ) :
+    ∃ C : ℝ, ∀ (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ),
+      IsAdmissiblePair Γ f → HasStructuralConstant Γ f γ →
+      ∀ (F φ : X → ℝ) (c : ℝ), IsNormalizedHessianDensity ω F → hessianEntropy ω p F ≤ K →
+        IsNormalizedSolution ω ω.val Γ f F c φ → c ^ finrank ℂ E ≤ A →
         ∀ x, |φ x| ≤ C := by
   sorry
 
 /-- **Guo–Phong–Tong, Theorem 2** (degenerating backgrounds). Let `(X, ω_X)` be a compact
-connected Kähler manifold of complex dimension `n`, `χ ≥ 0` a smooth closed real (1,1)-form,
+connected Kähler manifold of complex dimension `n`, `χ` a closed semipositive real (1,1)-form,
 `p > n`, `γ > 0`, and `A`, `B`, `K` upper bounds. There is `C` such that for every `t ∈ (0, 1]`,
-every `(f, Γ)` satisfying the structural condition with constant `γ`, every smooth `F` normalised
-by `∫ e^{nF} ω_X^n = V`, every `c > 0` and every `C²` solution `φ` of
-`f(λ[h_{t,φ}]) = c e^F`, `λ[h_{t,φ}] ∈ Γ`, `sup_X φ = 0`, with `c^n / V_t ≤ A`,
-`E_t(φ) ≤ B` and `Ent_p(F) ≤ K`, we have `sup_X |φ| ≤ C`.
-
-On a solution `f(λ[h_{t,φ}])^n = c^n e^{nF}`, so the energy is written with `c^n e^{nF}`. -/
+every admissible pair `(f, Γ)` with structural constant `γ`, every `F` with
+`∫_X e^{nF} ω_X^n = ∫_X ω_X^n`, every `c > 0` and every `C²` solution `φ` of
+`f(λ[h_{t,φ}]) = c e^F`, `λ[h_{t,φ}] ∈ Γ`, `sup_X φ = 0` with `ω_t = χ + t ω_X`, if
+`c^n / V_t ≤ A`, `E_t(φ) = V_t⁻¹ ∫_X (-φ) f(λ[h_{t,φ}])^n ω_X^n ≤ B` and `Ent_p(F) ≤ K`, then
+`sup_X |φ| ≤ C`. -/
 @[eval_problem]
-theorem theorem_2 {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X] [CompactSpace X]
-    [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχ : IsClosedSemipositive χ)
-    (p : ℝ) (hp : (n : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (A B K : ℝ) :
+theorem theorem_2 [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχc : χ.IsClosed)
+    (hχ : χ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (hχ0 : ∀ (x : X) (v : E), 0 ≤ χ.val x ![v, Complex.I • v])
+    (p : ℝ) (hp : (finrank ℂ E : ℝ) < p) (γ : ℝ) (hγ : 0 < γ) (A B K : ℝ) :
     ∃ C : ℝ, ∀ t ∈ Set.Ioc (0 : ℝ) 1,
-      ∀ (Γ : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ), IsAdmissiblePair Γ f γ →
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      (formVolume n ω)⁻¹ * ∫ x, Real.exp (n * F x) * |F x| ^ p ∂(omegaPowMeasure n ω) ≤ K →
-      ∀ c : ℝ, 0 < c → c ^ n / formVolume n (χ + t • ω) ≤ A →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω (χ + t • ω) φ x l ∧ l ∈ Γ ∧
-          f l = c * Real.exp (F x)) →
-        ⨆ x, φ x = 0 →
-        (formVolume n (χ + t • ω))⁻¹ *
-            ∫ x, -φ x * (c * Real.exp (F x)) ^ n ∂(omegaPowMeasure n ω) ≤ B →
+      ∀ (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ),
+      IsAdmissiblePair Γ f → HasStructuralConstant Γ f γ →
+      ∀ (F φ : X → ℝ) (c : ℝ), IsNormalizedHessianDensity ω F → hessianEntropy ω p F ≤ K →
+        IsNormalizedSolution ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val Γ f F c φ →
+        c ^ finrank ℂ E / SmoothTwoForm.degeneratingKahlerVolume χ ω t ≤ A →
+        (SmoothTwoForm.degeneratingKahlerVolume χ ω t)⁻¹ *
+            formPowIntegral ω (fun x ↦ -φ x *
+              f (relEigenvalueFunction E ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val φ x)
+                ^ finrank ℂ E) ≤ B →
         ∀ x, |φ x| ≤ C := by
   sorry
 
 /-- **Guo–Phong–Tong, Theorem 4** (Monge–Ampère on degenerating backgrounds; Kołodziej,
 Eyssidieux–Guedj–Zeriahi, Demailly–Pali). Let `(X, ω_X)` be a compact connected Kähler manifold
-of complex dimension `n`, `χ ≥ 0` a smooth closed real (1,1)-form, `q > n` and `K`. There is `C`
-such that for every `t ∈ (0, 1]`, every smooth `F` normalised by `∫ e^{nF} ω_X^n = V` with
-`V⁻¹ ∫ e^{nF} |F|^q ω_X^n ≤ K`, every `c > 0` and every `C²` solution `φ` of
-`(ω_t + i ∂ ∂bar φ)^n = c^n e^{nF} ω_X^n`, `ω_t + i ∂ ∂bar φ > 0`, `sup_X φ = 0`, we have
-`sup_X |φ| ≤ C`. The equation is written with `(ω_t + i ∂ ∂bar φ)^n / ω_X^n = ∏_j λ_j`. -/
+of complex dimension `n`, `χ` a closed semipositive real (1,1)-form, `q > n` and `K`. There is
+`C` such that for every `t ∈ (0, 1]`, every `F` with `∫_X e^{nF} ω_X^n = ∫_X ω_X^n` and
+`Ent_q(F) ≤ K`, every `c > 0` and every `C²` solution `φ` of
+`(ω_t + i∂∂̄φ)^n = c^n e^{nF} ω_X^n`, `ω_t + i∂∂̄φ > 0`, `sup_X φ = 0`, we have
+`sup_X |φ| ≤ C`. The equation is that of the pair `((∏_j λ_j)^{1/n}, Γ_n)`. -/
 @[eval_problem]
-theorem theorem_4 {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X] [CompactSpace X]
-    [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχ : IsClosedSemipositive χ)
-    (q : ℝ) (hq : (n : ℝ) < q) (K : ℝ) :
+theorem theorem_4 [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχc : χ.IsClosed)
+    (hχ : χ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (hχ0 : ∀ (x : X) (v : E), 0 ≤ χ.val x ![v, Complex.I • v])
+    (q : ℝ) (hq : (finrank ℂ E : ℝ) < q) (K : ℝ) :
     ∃ C : ℝ, ∀ t ∈ Set.Ioc (0 : ℝ) 1,
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      (formVolume n ω)⁻¹ * ∫ x, Real.exp (n * F x) * |F x| ^ q ∂(omegaPowMeasure n ω) ≤ K →
-      ∀ c : ℝ, 0 < c →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω (χ + t • ω) φ x l ∧
-          l ∈ gardingConeTop n ∧ ∏ i, l i = (c * Real.exp (F x)) ^ n) →
-        ⨆ x, φ x = 0 →
+      ∀ (F φ : X → ℝ) (c : ℝ), IsNormalizedHessianDensity ω F → hessianEntropy ω q F ≤ K →
+        IsNormalizedSolution ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val
+          {μ | ∀ i, 0 < μ i} (fun μ ↦ (∏ i, μ i) ^ (finrank ℂ E : ℝ)⁻¹) F c φ →
         ∀ x, |φ x| ≤ C := by
   sorry
 
 /-- **Guo–Phong–Tong, Theorem 5** (fully non-linear equations in `Γ_k` on degenerating
 backgrounds). In the setting of `theorem_2`, fix `1 ≤ k ≤ n`, `q > n / k` and upper bounds `A`,
-`L`. There is `C` such that for every `t ∈ (0, 1]`, every `(f, Γ)` with structural constant `γ`,
-every smooth normalised `F` with `∫ e^{nqF} ω_X^n ≤ L` (the `q`-th power of `‖e^{nF}‖_{L^q}`),
-every `c > 0` with `c^n / V_t ≤ A` and every `C²` solution `φ` of `f(λ[h_{t,φ}]) = c e^F`,
+`L`. There is `C` such that for every `t ∈ (0, 1]`, every admissible pair `(f, Γ)` with
+structural constant `γ`, every `F` with `∫_X e^{nF} ω_X^n = ∫_X ω_X^n` and
+`∫_X e^{nqF} ω_X^n ≤ L` (the `q`-th power of `‖e^{nF}‖_{L^q}`), every `c > 0` with
+`c^n / V_t ≤ A` and every `C²` solution `φ` of `f(λ[h_{t,φ}]) = c e^F`,
 `λ[h_{t,φ}] ∈ Γ ∩ Γ_k`, `sup_X φ = 0`, we have `sup_X |φ| ≤ C`. -/
 @[eval_problem]
-theorem theorem_5 {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X] [CompactSpace X]
-    [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχ : IsClosedSemipositive χ)
-    (γ : ℝ) (hγ : 0 < γ) (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) (q : ℝ) (hq : (n : ℝ) / k < q)
-    (A L : ℝ) :
+theorem theorem_5 [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχc : χ.IsClosed)
+    (hχ : χ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (hχ0 : ∀ (x : X) (v : E), 0 ≤ χ.val x ![v, Complex.I • v])
+    (γ : ℝ) (hγ : 0 < γ) (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ finrank ℂ E) (q : ℝ)
+    (hq : (finrank ℂ E : ℝ) / k < q) (A L : ℝ) :
     ∃ C : ℝ, ∀ t ∈ Set.Ioc (0 : ℝ) 1,
-      ∀ (Γ : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ), IsAdmissiblePair Γ f γ →
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      ∫ x, Real.exp (n * F x) ^ q ∂(omegaPowMeasure n ω) ≤ L →
-      ∀ c : ℝ, 0 < c → c ^ n / formVolume n (χ + t • ω) ≤ A →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω (χ + t • ω) φ x l ∧ l ∈ Γ ∧
-          l ∈ hessianCone n k ∧ f l = c * Real.exp (F x)) →
-        ⨆ x, φ x = 0 →
+      ∀ (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ),
+      IsAdmissiblePair Γ f → HasStructuralConstant Γ f γ →
+      ∀ (F φ : X → ℝ) (c : ℝ), IsNormalizedHessianDensity ω F →
+        formPowIntegral ω (fun x ↦ Real.exp (finrank ℂ E * F x) ^ q) ≤ L →
+        IsNormalizedSolution ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val Γ f F c φ →
+        (∀ x, relEigenvalueFunction E ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val φ x ∈
+          hessianCone (finrank ℂ E) k) →
+        c ^ finrank ℂ E / SmoothTwoForm.degeneratingKahlerVolume χ ω t ≤ A →
         ∀ x, |φ x| ≤ C := by
   sorry
 
 /-- **Guo–Phong–Tong, Theorem 6** (Hessian equations with a big class). Let `(X, ω_X)` be a
-compact connected Kähler manifold of complex dimension `n`, `χ ≥ 0` a smooth closed real
-(1,1)-form with `∫ χ^n > 0`, `1 ≤ k < n`, `q > n / k` and `L`. There is `C` such that for every
-`t ∈ (0, 1]`, every smooth `F` normalised by `∫ e^{nF} ω_X^n = V` with `∫ e^{nqF} ω_X^n ≤ L`,
-every `c > 0` and every `C²` solution `φ` of
-`(ω_t + i ∂ ∂bar φ)^k ∧ ω_X^{n-k} = c^k e^{kF} ω_X^n`, `λ[h_{t,φ}] ∈ Γ_k`, `sup_X φ = 0`, we have
-`sup_X |φ| ≤ C`. The equation is written with
-`(ω_t + i ∂ ∂bar φ)^k ∧ ω_X^{n-k} / ω_X^n = σ_k(λ) / binom(n, k)`. -/
+compact connected Kähler manifold of complex dimension `n`, `χ` a closed semipositive real
+(1,1)-form with `∫_X χ^n > 0`, `1 ≤ k < n`, `q > n / k` and `L`. There is `C` such that for every
+`t ∈ (0, 1]`, every `F` with `∫_X e^{nF} ω_X^n = ∫_X ω_X^n` and `∫_X e^{nqF} ω_X^n ≤ L`, every
+`c > 0` and every `C²` solution `φ` of `(ω_t + i∂∂̄φ)^k ∧ ω_X^{n-k} = c^k e^{kF} ω_X^n`,
+`λ[h_{t,φ}] ∈ Γ_k`, `sup_X φ = 0`, we have `sup_X |φ| ≤ C`. The equation is that of the pair
+`((σ_k / binom(n, k))^{1/k}, Γ_k)`. -/
 @[eval_problem]
-theorem theorem_6 {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)] [T2Space X] [CompactSpace X]
-    [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X]
-    (ω : SmoothTwoForm 𝓘(ℝ, E) X) (hωc : ω.IsClosed)
-    (hω : ω.Compatible (ofComplexManifold E X))
-    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχ : IsClosedSemipositive χ) (hbig : 0 < formVolume n χ)
-    (k : ℕ) (hk : 1 ≤ k) (hkn : k < n) (q : ℝ) (hq : (n : ℝ) / k < q) (L : ℝ) :
+theorem theorem_6 [T2Space X] [CompactSpace X] [ConnectedSpace X]
+    (ω : SmoothTwoForm 𝓘(ℝ, E) X)
+    (hω : ω.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (χ : SmoothTwoForm 𝓘(ℝ, E) X) (hχc : χ.IsClosed)
+    (hχ : χ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X))
+    (hχ0 : ∀ (x : X) (v : E), 0 ≤ χ.val x ![v, Complex.I • v])
+    (hbig : 0 < formPowIntegral χ 1)
+    (k : ℕ) (hk : 1 ≤ k) (hkn : k < finrank ℂ E) (q : ℝ) (hq : (finrank ℂ E : ℝ) / k < q)
+    (L : ℝ) :
     ∃ C : ℝ, ∀ t ∈ Set.Ioc (0 : ℝ) 1,
-      ∀ F : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ F →
-      ∫ x, Real.exp (n * F x) ∂(omegaPowMeasure n ω) = formVolume n ω →
-      ∫ x, Real.exp (n * F x) ^ q ∂(omegaPowMeasure n ω) ≤ L →
-      ∀ c : ℝ, 0 < c →
-      ∀ φ : X → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ →
-        (∀ x, ∃ l : Fin n → ℝ, IsEigenvalueVector ω (χ + t • ω) φ x l ∧
-          l ∈ hessianCone n k ∧ sigma k l / n.choose k = (c * Real.exp (F x)) ^ k) →
-        ⨆ x, φ x = 0 →
+      ∀ (F φ : X → ℝ) (c : ℝ), IsNormalizedHessianDensity ω F →
+        formPowIntegral ω (fun x ↦ Real.exp (finrank ℂ E * F x) ^ q) ≤ L →
+        IsNormalizedSolution ω (SmoothTwoForm.degeneratingKahlerForm χ ω t).val
+          (hessianCone (finrank ℂ E) k)
+          (fun μ ↦ (eval μ (esymm (Fin (finrank ℂ E)) ℝ k) / (finrank ℂ E).choose k) ^
+            (k : ℝ)⁻¹) F c φ →
         ∀ x, |φ x| ≤ C := by
   sorry
 
