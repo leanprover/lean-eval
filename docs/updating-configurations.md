@@ -33,6 +33,24 @@ using exactly its Mathlib revision and transitive dependency pins. A recent
 Mathlib commit alone is insufficient: TauCeti's artifacts must match the complete
 dependency set.
 
+Some solution libraries publish a different compatible Mathlib snapshot on the
+same Lean release. Register these as library variants, preserving the canonical
+four support roles. For example, `stacks` uses the published Lean 4.35.0/Mathlib
+release cache, while canonical `previous-stable` uses TauCeti's later Mathlib pin.
+The registry's `variants` entry assigns a `support_role` and lists any
+`unsupported_modules` requiring unavailable library artifacts.
+Retain all configured solution-library requires: the workspace generator validates
+them even when unused. A variant must use the same
+Lean toolchain as that role. Validate all remaining modules and real solver
+imports with compilation disabled for dependency restoration.
+
+CFSG currently needs no variant: its published Lean 4.35.0 build matches
+canonical `previous-stable`'s Mathlib and TauCeti pins. Update that profile's
+CFSG require and manifest entry together, including `configFile` if upstream
+moves between `lakefile.lean` and `lakefile.toml`. Keep the working core pins;
+a matching Lean version alone is insufficient. CI restores a CFSG module with
+compilation disabled and scores a CFSG-importing submission through both kernels.
+
 The four names describe support roles, not necessarily four distinct versions.
 When adopting a stable release that supersedes the current RC, retire that RC,
 point `rc` at stable, and advance `latest` to the new stable snapshot in the same
@@ -142,8 +160,10 @@ root = pathlib.Path.cwd()
 path = root / "supported-toolchains.json"
 registry = json.loads(path.read_text())
 registry["rc"] = registry["stable"]
+retained = {registry[alias] for alias in ("default", "stable", "previous-stable", "rc", "latest")}
+retained.update(registry.get("variants", {}))
 for key in list(registry["configurations"]):
-    if key not in {registry[alias] for alias in ("default", "stable", "previous-stable", "rc", "latest")}:
+    if key not in retained:
         del registry["configurations"][key]
 path.write_text(json.dumps(registry, indent=2) + "\n")
 stable = root / registry["configurations"][registry["stable"]]
@@ -159,6 +179,10 @@ No selector special case is needed: matching identical snapshots prefer the
 default `latest`, including for problems declared `latest`-only. Keep all existing
 problem support declarations; coincident profiles must not lose support when
 they split again on adoption of the next RC.
+On stable promotion, update variants to their role's new Lean toolchain or
+retire those tied to the release leaving the support window. Archived evaluations
+retain the original variant through their benchmark commit. For a retained
+variant, the compatibility check rejects decreased problem coverage.
 
 Synchronize the root checkout with its default profile, and update the README's
 actual-support table and any release-adoption note:
@@ -196,13 +220,20 @@ breaks an existing problem, repair its statement source, imports, or API usage
 instead of reducing its support. Keep any required statement-revision and
 lifecycle metadata consistent with the catalog's existing rules.
 
+Do not put library-variant names in `supported_configurations`: they inherit the
+assigned role's declaration and apply their registry module restrictions. A new
+problem that omits `previous-stable` also declines `stacks`. Restrictions on a
+library variant do not narrow support on its canonical role.
+
 Keep incompatible declarations in separate source modules: a module must compile
 on every profile needed by any problem in it. The compatibility check rejects
 narrowed declarations, while compilation checks actual compatibility.
 
 ## 4. Validate each profile and its caches
 
-Repeat this sequence for `latest`, `rc`, `stable`, and `previous-stable`:
+Repeat this sequence for `latest`, `rc`, `stable`, `previous-stable`, and registered
+variants, currently `stacks`. Restore libraries only for eligible problem modules
+and submitted imports; a whole-root import scan includes excluded modules too.
 
 ```bash
 configuration=latest
@@ -212,7 +243,9 @@ cd "$validation_root/$configuration"
 python scripts/prepare_ci_dependencies.py
 lake exe cache get
 lake --no-build build Mathlib
-cache_env="$(bash scripts/fetch_dependency_caches.sh --restore .)" && eval "$cache_env"
+if [ "$configuration" != stacks ]; then
+  cache_env="$(bash scripts/fetch_dependency_caches.sh --restore .)" && eval "$cache_env"
+fi
 lake exe lean-eval check-problem-build
 lake exe lean-eval validate-manifest --assume-modules-built
 lake exe lean-eval generate
@@ -223,6 +256,10 @@ keeping catalog validation small. The submission runner still uses full source
 checkouts. Missing dependency caches must fail rather than trigger dependency
 compilation. Mathlib's complete cache and imported TauCeti artifacts must restore
 for the exact selected Lean and dependency pins.
+The restore helper gives the stock archive extractor up to 64 MiB of stack
+(within the host's hard limit). Lean 4.37.0-rc1 needs this for deeply nested
+TauCeti proofs; calling `lake --no-build` directly with the usual 8 MiB stack
+can crash during extraction even when the archive is valid.
 Keep the helper's exported `LAKE_RESTORE_ARTIFACTS=true`: runtime extraction and
 inventory tools need canonical `.olean` paths even when builds reuse a warm
 artifact cache from another checkout or profile.
@@ -230,6 +267,8 @@ artifact cache from another checkout or profile.
 Run Lean unit tests and representative generated workspace builds, including
 problems changed during the upgrade and one importing TauCeti. CI also requires
 cache restoration and comparator sandbox/scoring checks on all four profiles.
+The Stacks variant additionally restores an actual Stacks import from the public
+cache and runs comparator/scoring smoke tests with that import in the submission.
 Unexpected warnings must be fixed; benchmark placeholder `sorry` warnings are
 the existing exception.
 
@@ -259,12 +298,19 @@ After a monitor exits, use `gh run view` or the run's jobs API for exact job sta
 and failure logs. Fix failures before merging. If prerequisite PRs must merge
 first, wait for them before adopting their final commits and caches.
 
-After merge, confirm the main-branch regeneration workflow passes and its
-generated workspaces use the default pins. The main-advance notification then
-triggers the leaderboard's benchmark-snapshot update and site deployment; confirm
-that snapshot records the new benchmark commit and default pins, and verify the
-live site. The submissions pipeline selects the benchmark's pinned configuration;
-this pin update does not require a Worker deployment.
+When default pins or statement sources change, confirm the main-branch
+regeneration workflow passes and its generated workspaces use the default pins.
+The main-advance notification then triggers the leaderboard's benchmark-snapshot
+update and site deployment; confirm the snapshot records the new benchmark
+commit and default pins, and verify the live site.
+
+An update confined to a nondefault profile, such as the CFSG pin in
+`previous-stable`, leaves the default workspaces and site snapshot unchanged;
+the path-filtered regeneration and notification workflows do not run for it.
+Verify the selected profile and real source-archive selection against the merged
+benchmark commit, including the cache-only restoration and scoring checks above.
+The submissions pipeline reads these benchmark-owned profiles directly; this
+pin update does not require a Worker deployment.
 
 Confirm source archive selection records the expected Lean toolchain and resolves
 the exact dependency pins to the intended profile. When checking a new real
