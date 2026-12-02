@@ -36,12 +36,12 @@ rev = "c496df0d9beea9deaeabcea8492605f9a0a2313b"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+rev = "296190d733c671064f8c8d43af27e0cb62562f2f"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 [[require]]
 name = "lean-eval-generator"
