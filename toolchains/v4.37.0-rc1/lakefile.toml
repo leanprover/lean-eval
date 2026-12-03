@@ -36,7 +36,7 @@ rev = "c496df0d9beea9deaeabcea8492605f9a0a2313b"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1ecb9b509a56896eaedec5eaeb327d43ce3bf9b4"
+rev = "177c994bb76a9acb0ab6690b6ff2fda8dae911bf"
 
 [[require]]
 name = "mathlib"
