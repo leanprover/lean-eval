@@ -1,5 +1,5 @@
 import TauCeti.Geometry.Manifold.Riemannian.Scaling
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import EvalTools.Markers
 
