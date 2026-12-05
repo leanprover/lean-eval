@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import resource
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,10 +38,11 @@ class FetchDependencyCachesTests(unittest.TestCase):
         tools.mkdir()
         (tools / "lake").write_text(
             f"#!{sys.executable}\n"
-            "import json,os,sys,pathlib\n"
+            "import json,os,sys,pathlib,resource\n"
             f"calls=pathlib.Path({str(self.calls)!r})\n"
             "previous=calls.read_text().splitlines() if calls.exists() else []\n"
             "with calls.open('a') as f: f.write(json.dumps({'args':sys.argv[1:],"
+            "'stack':resource.getrlimit(resource.RLIMIT_STACK)[0],"
             "'curl':os.environ.get('CURL'), 'config':pathlib.Path(os.environ['LAKE_CONFIG']).read_text()})+'\\n')\n"
             "if 'build' in sys.argv:\n"
             " count=sum('build' in json.loads(p)['args'] for p in previous)\n"
@@ -83,6 +86,20 @@ class FetchDependencyCachesTests(unittest.TestCase):
         self.assertIn("no compilation was permitted", result.stderr)
         calls = [json.loads(line) for line in self.calls.read_text().splitlines()]
         self.assertEqual(sum("build" in c["args"] for c in calls), 2)
+
+    def test_restore_inherits_enough_stack_for_deep_cached_proofs(self):
+        def limited_stack():
+            _, hard = resource.getrlimit(resource.RLIMIT_STACK)
+            resource.setrlimit(resource.RLIMIT_STACK, (8 * 1024 * 1024, hard))
+
+        result = subprocess.run(["bash", str(SCRIPT), "--restore", str(self.project)],
+                                env=self.env, capture_output=True, text=True,
+                                preexec_fn=limited_stack, timeout=90)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = [json.loads(line) for line in self.calls.read_text().splitlines()]
+        restore = next(c for c in calls if "build" in c["args"])
+        self.assertTrue(restore["stack"] == resource.RLIM_INFINITY or
+                        restore["stack"] >= 64 * 1024 * 1024)
 
     def test_pin_mismatch_stops_before_any_lake_command(self):
         (self.project / "lean-toolchain").write_text("leanprover/lean4:v4.34.0\n")
@@ -205,6 +222,43 @@ class FetchDependencyCachesTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("compiled instead of downloaded", result.stderr)
         self.assertFalse(environment.exists())
+
+
+class BenchmarkVariantScanTests(unittest.TestCase):
+    """A benchmark root on a library variant ignores imports of the variant's unsupported problems."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.project = pathlib.Path(directory.name)
+        for name in ["supported-toolchains.json", "toolchains", "manifests/problems"]:
+            (shutil.copytree if (ROOT / name).is_dir() else shutil.copy)(ROOT / name, self.project / name)
+        self.registry = json.loads((ROOT / "supported-toolchains.json").read_text())
+        for path in (ROOT / "manifests/problems").glob("*.toml"):
+            module = tomllib.loads(path.read_text())["module"]
+            if module in self.registry["variants"]["stacks"]["unsupported_modules"]:
+                for source in [self.project.joinpath(*module.split(".")).with_suffix(".lean"),
+                               self.project / "generated" / path.stem / "ChallengeDeps.lean"]:
+                    source.parent.mkdir(parents=True, exist_ok=True)
+                    source.write_text("import TauCeti.Example\n")
+
+    def run_on(self, configuration):
+        profile = self.registry["configurations"][self.registry.get(configuration, configuration)]
+        for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]:
+            shutil.copy(self.project / profile / name, self.project / name)
+        return subprocess.run(["bash", str(SCRIPT), "--restore", str(self.project)],
+                              env=dict(os.environ, GITHUB_ENV=""), capture_output=True,
+                              text=True, check=False, timeout=90)
+
+    def test_stacks_root_skips_unsupported_problem_imports(self):
+        result = self.run_on("stacks")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("nothing to fetch", result.stderr)
+
+    def test_support_roles_still_scan_every_problem(self):
+        result = self.run_on("previous-stable")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TauCeti", result.stderr)
 
 
 if __name__ == "__main__":
