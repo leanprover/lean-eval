@@ -22,6 +22,8 @@ $S^3$*, *J. Eur. Math. Soc.* 25, 1627–1651, Theorem 2; strengthening Ni–Wu 2
 on a nontrivial smooth knot $K \subset S^3$ are purely cosmetic, then their
 preferred-framing surgery coefficients are opposite rationals $\{r, -r\}$ with
 either $|r| = 2$ or $|r| = 1 / q$ for some positive integer $q$.
+Hanselman also shows that $K$ has genus $2$ in the first case and bounds $q$
+in the second; those parts are not stated here.
 
 The statement is `TauCeti.HanselmanCosmeticSurgeryTheorem` spelled out.
 -/
