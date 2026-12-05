@@ -12,14 +12,14 @@ universe u
 # Woodin's Theorem on the Axiom of Determinacy in $L(\mathbb{R})$
 
 W. Hugh Woodin (1988, *Supercompact cardinals, sets of reals, and weakly
-homogeneous trees*, *Proc. Natl. Acad. Sci. USA* 85, 6587–6591; building on
-Martin–Steel 1989, *J. Amer. Math. Soc.* 2, 71–125, and refined to the sharp
-hypothesis of $\omega$ Woodin cardinals below a measurable cardinal — see
-Larson, *The Stationary Tower*, AMS Univ. Lecture Ser. 32, 2004, and Steel,
-*An Outline of Inner Model Theory*, in *Handbook of Set Theory*, Springer,
-2010) proved that if there exist infinitely many Woodin cardinals
+homogeneous trees*, *Proc. Natl. Acad. Sci. USA* 85, 6587–6591, from a
+supercompact cardinal, building on Martin–Steel 1989, *J. Amer. Math. Soc.* 2,
+71–125; later obtained from the weaker hypothesis stated here, see Larson,
+*The Stationary Tower*, AMS Univ. Lecture Ser. 32, 2004, and Neeman,
+*Determinacy in $L(\mathbb{R})$*, in *Handbook of Set Theory*, Springer, 2010)
+proved that if there exist infinitely many Woodin cardinals
 $\delta_0 < \delta_1 < \cdots$ whose supremum lies strictly below a measurable
-cardinal $\kappa$, then Gödel's inner model $L(\mathbb{R})$ (constructed from
+cardinal $\kappa$, then the inner model $L(\mathbb{R})$ (constructed from
 $V_{\omega + 1}$ by iterating first-order definability along the ordinals)
 satisfies the Axiom of Determinacy ($\mathrm{AD}^{L(\mathbb{R})}$): every game
 on $\mathbb{N}$ whose payoff set $A \subseteq \mathbb{N}^{\mathbb{N}}$ belongs
@@ -53,7 +53,7 @@ noncomputable def definablePowerset (s : ZFSet.{u}) : ZFSet.{u} :=
     ∃ (k : ℕ) (φ : setLang.BoundedFormula Empty (k + 1)) (p : Fin k → s.toSet),
       ∀ x : s.toSet, x.1 ∈ y ↔ φ.Realize Empty.elim (Fin.snoc p x)
 
-/-- Transfinite stage $L_\alpha(\mathbb{R})$ of Gödel's inner model
+/-- Transfinite stage $L_\alpha(\mathbb{R})$ of the inner model
 $L(\mathbb{R}) = L(V_{\omega + 1})$ (Jech, *Set Theory*, 3rd Millennium ed.,
 p. 193 & Chapter 33), initialized at $L_0(\mathbb{R}) = V_{\omega + 1}$. -/
 noncomputable def constructibleRealsStage (α : Ordinal.{u}) : ZFSet.{u} :=
@@ -61,7 +61,7 @@ noncomputable def constructibleRealsStage (α : Ordinal.{u}) : ZFSet.{u} :=
     (fun _ s ↦ definablePowerset s)
     (fun o _ IH ↦ ZFSet.iUnion fun β : Iio o ↦ IH β.1 β.2)
 
-/-- Gödel's inner model $L(\mathbb{R}) = \bigcup_{\alpha \in \mathrm{Ord}} L_\alpha(\mathbb{R})$. -/
+/-- The inner model $L(\mathbb{R}) = \bigcup_{\alpha \in \mathrm{Ord}} L_\alpha(\mathbb{R})$. -/
 noncomputable def constructibleReals : Set ZFSet.{u} :=
   ⋃ α : Ordinal.{u}, (constructibleRealsStage.{u} α).toSet
 
