@@ -5,7 +5,7 @@ namespace LeanEval
 namespace GroupTheory
 
 /-!
-# Ivanov's Solution of the Unbounded Burnside Problem for Even Exponents
+# Ivanov's Solution of the Bounded Burnside Problem for Even Exponents
 
 Resolving the long-standing even-exponent case of Burnside's 1902 bounded
 exponent problem (where involutions force fundamentally non-cyclic finite
@@ -15,7 +15,7 @@ Algebra Comput.* 4, 1–308; see also Igor G. Lysenok 1996, *Izv. Math.* 60,
 divisible by $2^9$, the free Burnside group $B(m, n)$ is infinite.
 -/
 
-/-- **Ivanov's solution of the unbounded Burnside problem for even exponents.**
+/-- **Ivanov's solution of the bounded Burnside problem for even exponents.**
 For every $m \ge 2$ and every $n \ge 2^{48}$ divisible by $2^9$, there exists an
 infinite $m$-generated group of exponent dividing $n$. -/
 @[eval_problem]

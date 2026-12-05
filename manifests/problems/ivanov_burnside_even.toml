@@ -1,5 +1,5 @@
 id = "ivanov_burnside_even"
-title = "Ivanov–Lysenok solution of the unbounded Burnside problem for even exponents"
+title = "Ivanov's solution of the bounded Burnside problem for even exponents"
 group = "formalization-evaluation"
 status = "draft"
 visible = true
@@ -8,7 +8,7 @@ tags = []
 module = "LeanEval.GroupTheory.IvanovBurnsideEven"
 holes = ["ivanov_burnside_even"]
 submitter = "Edward Lockhart"
-source = "S. V. Ivanov, The free Burnside groups of sufficiently large even exponents, Internat. J. Algebra Comput. 4 (1994), no. 1–2, 1–308; I. G. Lysenok, Infinite Burnside groups of even period, Izv. Ross. Akad. Nauk Ser. Mat. 60 (1996), no. 3, 3–224 (Izv. Math. 60, 453–654)."
+source = "S. V. Ivanov, The free Burnside groups of sufficiently large exponents, Internat. J. Algebra Comput. 4 (1994), no. 1–2, 1–308; I. G. Lysenok, Infinite Burnside groups of even period, Izv. Ross. Akad. Nauk Ser. Mat. 60 (1996), no. 3, 3–224 (Izv. Math. 60, 453–654)."
 notes = """
 For all m >= 2 and every integer n >= 2^48 divisible by 2^9, there exists an infinite m-generated group of exponent dividing n (equivalently, the free Burnside group B(m, n) is infinite). Stated with zero new definitions on top of Mathlib.
 """
