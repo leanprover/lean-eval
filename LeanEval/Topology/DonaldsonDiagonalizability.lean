@@ -2,8 +2,7 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.LinearAlgebra.BilinearForm.Basic
-import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
-import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
+import TauCeti.AlgebraicTopology.Cohomology.Cup.Pairing
 import EvalTools.Markers
 
 open CategoryTheory
@@ -35,13 +34,7 @@ noncomputable def intersectionForm
     [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
     (o : TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin 4)) 4) :
     LinearMap.BilinForm ℤ ((TopCat.of M).integralCohomology 2) :=
-  LinearMap.mk₂ ℤ
-    (fun α β ↦
-      o.evalFundamentalClass (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4))
-        (ModuleCat.of ℤ ℤ) (ContinuousMap.id M)
-        ((TopCat.of M).integralCup 2 2 4 rfl α β))
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
+  o.cupPairing (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4)) (ContinuousMap.id M) 2 rfl
 
 end DonaldsonDiagonalizability
 
