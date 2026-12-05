@@ -5,7 +5,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Trajectory
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Total
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import EvalTools.Markers
 
 open Bundle CovariantDerivative Filter MeasureTheory Metric Set Topology
@@ -170,8 +170,10 @@ end BrayRiemannianPenrose
 /-- **Bray's Riemannian Penrose inequality.** Let $(M^3, g)$ be a complete,
 connected, boundaryless smooth Riemannian $3$-manifold with nonnegative scalar
 curvature $R_g \ge 0$ and an asymptotically flat end $\Psi$ of order
-$\tau > 1 / 2$ outside radius $R$ having ADM mass $m$. If $\Omega \subseteq M$
-is an open connected exterior region containing $\Psi(\{\|x\| > R\})$ with
+$\tau > 1 / 2$ outside radius $R$, with $|R_g(\Psi(x))| = O(\|x\|^{-q})$ for some
+$q > 3$ (Bray, Definition 21), having ADM mass $m$. If $\Omega \subseteq M$
+is a regular open ($\Omega = \operatorname{int} \overline{\Omega}$) connected
+exterior region containing $\Psi(\{\|x\| > R\})$ with
 $\overline{\Omega} \setminus \Psi(\{\|x\| > R\})$ compact, containing no closed
 smooth embedded minimal surface in $\Omega$, and whose topological boundary
 $\partial \Omega$ is the image of a nonempty compact smooth Riemannian
@@ -192,6 +194,8 @@ theorem bray_riemannian_penrose
     (hR : ∀ x : M, 0 ≤ (leviCivitaConnection I M).scalarCurvature x)
     {R τ m : ℝ} {Ψ : EuclideanSpace ℝ (Fin 3) → M}
     (haf : BrayRiemannianPenrose.IsAsymptoticallyFlatEnd3 I M R τ Ψ)
+    (hRdecay : ∃ C q : ℝ, 3 < q ∧ ∀ x : EuclideanSpace ℝ (Fin 3), R < ‖x‖ →
+      |(leviCivitaConnection I M).scalarCurvature (Ψ x)| ≤ C * ‖x‖ ^ (-q))
     (hm : BrayRiemannianPenrose.HasADMMass I Ψ m)
     {S : Type} [TopologicalSpace S] [T2Space S] [CompactSpace S] [Nonempty S]
     [MeasurableSpace S] [BorelSpace S]
@@ -203,7 +207,8 @@ theorem bray_riemannian_penrose
       (fun x : S ↦ TangentSpace (𝓡 2) x)]
     {f : S → M} (hf : BrayRiemannianPenrose.IsSmoothIsometricEmbedding I f)
     (hmin : ∀ x : S, BrayRiemannianPenrose.surfaceMeanCurvature I f x = 0)
-    {Ω : Set M} (hΩ_open : IsOpen Ω) (hΩ_conn : IsConnected Ω)
+    {Ω : Set M} (hΩ_open : IsOpen Ω) (hΩ_reg : interior (closure Ω) = Ω)
+    (hΩ_conn : IsConnected Ω)
     (hΩ_end : Ψ '' {x : EuclideanSpace ℝ (Fin 3) | R < ‖x‖} ⊆ Ω)
     (hΩ_cpt : IsCompact (closure Ω \ (Ψ '' {x : EuclideanSpace ℝ (Fin 3) | R < ‖x‖})))
     (hΩ_bdry : frontier Ω = range f)
