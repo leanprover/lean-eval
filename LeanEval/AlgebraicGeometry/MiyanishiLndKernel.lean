@@ -9,7 +9,7 @@ namespace AlgebraicGeometry
 
 Masayoshi Miyanishi (1985, *Normal affine subalgebras of a polynomial ring*, in
 *Algebraic and Topological Theories — to the memory of Dr. Takehiko Miyata*,
-Kinokuniya, 37–51; combined with Tatsuji Kambayashi 1975, *J. Algebra* 35, 41–45,
+Kinokuniya, 37–51; combined with Tatsuji Kambayashi 1975, *J. Algebra* 35, 449–456,
 to descend from $\overline{k}$ to arbitrary characteristic-zero ground fields;
 see also Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, 2nd
 ed., Springer, 2017, Theorem 5.1) proved that for every field $k$ of
