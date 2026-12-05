@@ -25,7 +25,7 @@ $$
   \left| \frac{1}{N} \sum_{n=1}^N f(n) \, \overline{\Phi(g(n)\Gamma_m)} \right| \ge c.
 $$
 
-Following Green–Tao–Ziegler Definition 1.1 and Appendix B, the localized
+Following Green–Tao–Ziegler §1 (the definition preceding Question 1.1), the localized
 interval Gowers norm $\|f\|_{U^k[N]}$ is computed by embedding
 $\{1, \dots, N\}$ into a cyclic group $\mathbb{Z} / N' \mathbb{Z}$ with
 $N' = 2^{k+1} N$ and normalizing by
@@ -50,7 +50,7 @@ def intervalExt (N N' : ℕ) (f : ℕ → ℂ) (z : ZMod N') : ℂ :=
   if 1 ≤ z.val ∧ z.val ≤ N then f z.val else 0
 
 /-- The localized Gowers $U^k[N]$ norm of $f$ on $\{1, \dots, N\}$
-(Green–Tao–Ziegler, Appendix B), defined via embedding into
+(Green–Tao–Ziegler, §1), defined via embedding into
 $\mathbb{Z} / (2^{k+1} N)\mathbb{Z}$. -/
 noncomputable def intervalGowersNorm (k N : ℕ) (f : ℕ → ℂ) : ℝ :=
   if h : 1 ≤ k ∧ 1 ≤ N then
@@ -81,7 +81,7 @@ def iterDiscreteDeriv {G : Type} [Group G] : List ℤ → (ℤ → G) → (ℤ �
   | h :: hs, g => discreteDeriv h (iterDiscreteDeriv hs g)
 
 /-- A polynomial sequence $g : \mathbb{Z} \to G$ adapted to a filtration $F$
-(Green–Tao–Ziegler, Definition 1.8): every $k$-fold discrete derivative
+(Green–Tao–Ziegler, Definition 4.1): every $k$-fold discrete derivative
 $\partial_{h_1} \cdots \partial_{h_k} g(n)$ lies in $F_k$. -/
 def IsPolySeq {G : Type} [Group G] (F : ℕ → Subgroup G) (g : ℤ → G) : Prop :=
   ∀ (hs : List ℤ) (n : ℤ), iterDiscreteDeriv hs g n ∈ F hs.length
