@@ -13,9 +13,10 @@ William Thurston (1982, *Bull. Amer. Math. Soc.* (N.S.) 6, 357–381, Problem 18
 asked whether every closed hyperbolic $3$-manifold admits a finite-sheeted
 covering space that fibers over the circle $S^1$. Ian Agol (2013, *Doc. Math.*
 18, 1045–1087), combining his RFRS virtual fibering criterion (2008, *J. Topol.*
-1, 269–284) with Kahn–Markovic (2012), Haglund–Wise special cube complexes, and
-his proof of Wise's malnormal special quotient conjecture, resolved Thurston's
-virtual fibering question in the affirmative.
+1, 269–284) with Kahn–Markovic (2012), Haglund–Wise special cube complexes,
+Wise's malnormal special quotient theorem, and his own theorem that cubulated
+hyperbolic groups are virtually special, resolved Thurston's virtual fibering
+question in the affirmative.
 
 The statement is `TauCeti.VirtualFiberingConjecture.{0}` spelled out against
 Tau Ceti's `IsHyperbolic` and `IsVirtuallyFibered`.
