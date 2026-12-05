@@ -1,8 +1,7 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.BilinearForm.Properties
-import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
-import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
+import TauCeti.AlgebraicTopology.Cohomology.Cup.Pairing
 import EvalTools.Markers
 
 open CategoryTheory
@@ -19,7 +18,9 @@ topological $h$-cobordism theorem and disk-embedding theorem for Casson handles
 that any two closed simply connected oriented topological $4$-manifolds with
 isometric even intersection forms are homeomorphic (including in particular the
 four-dimensional topological Poincaré conjecture when the intersection form is
-zero).
+zero). Freedman's 1982 statement is for manifolds that are smooth away from a
+point; the version for all closed topological $4$-manifolds stated here uses
+Quinn's work and is Freedman–Quinn, *Topology of $4$-Manifolds*, §10.1.
 -/
 
 namespace FreedmanFourManifoldEvenClassification
@@ -31,13 +32,7 @@ noncomputable def intersectionForm
     [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
     (o : TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin 4)) 4) :
     LinearMap.BilinForm ℤ ((TopCat.of M).integralCohomology 2) :=
-  LinearMap.mk₂ ℤ
-    (fun α β ↦
-      o.evalFundamentalClass (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4))
-        (ModuleCat.of ℤ ℤ) (ContinuousMap.id M)
-        ((TopCat.of M).integralCup 2 2 4 rfl α β))
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
+  o.cupPairing (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4)) (ContinuousMap.id M) 2 rfl
 
 end FreedmanFourManifoldEvenClassification
 
