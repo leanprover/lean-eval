@@ -3,7 +3,6 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Total
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import EvalTools.Markers
 
 open Bundle CovariantDerivative Filter MeasureTheory Metric Set Topology
