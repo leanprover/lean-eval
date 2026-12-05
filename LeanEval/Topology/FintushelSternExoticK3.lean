@@ -4,8 +4,7 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
-import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
+import TauCeti.AlgebraicTopology.Cohomology.Cup.Pairing
 import EvalTools.Markers
 
 open CategoryTheory
@@ -18,7 +17,7 @@ namespace Topology
 # Fintushel–Stern Infinitely Many Exotic Smooth Structures on $K3$
 
 Ronald Fintushel and Ronald J. Stern (1998, *Knots, links, and $4$-manifolds*,
-*Invent. Math.* 134, 363–400, Theorem 1.1 and Corollary 1.2) introduced knot
+*Invent. Math.* 134, 363–400, Theorems 1.1 and 1.5 and Corollary 1.4) introduced knot
 surgery along a regular torus fiber of an elliptic fibration on a $K3$ surface,
 constructing for each knot $K \subset S^3$ a closed simply connected smooth
 $4$-manifold $K3_K$ homeomorphic to $K3$ (by Freedman's classification) whose
@@ -38,13 +37,7 @@ noncomputable def intersectionForm
     [ChartedSpace (EuclideanSpace ℝ (Fin 4)) X]
     (o : TauCeti.HomologicalOrientation X (EuclideanSpace ℝ (Fin 4)) 4) :
     LinearMap.BilinForm ℤ ((TopCat.of X).integralCohomology 2) :=
-  LinearMap.mk₂ ℤ
-    (fun α β ↦
-      o.evalFundamentalClass (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4))
-        (ModuleCat.of ℤ ℤ) (ContinuousMap.id X)
-        ((TopCat.of X).integralCup 2 2 4 rfl α β))
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
-    (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
+  o.cupPairing (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4)) (ContinuousMap.id X) 2 rfl
 
 /-- The positive-definite $E_8$ Cartan matrix on `Fin 8`, with chain
 `0 — 1 — 2 — 3 — 4 — 5 — 6` and branch `2 — 7`. -/
