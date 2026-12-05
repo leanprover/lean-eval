@@ -12,8 +12,8 @@ namespace NumberTheory
 James Maynard (2019, *Primes with restricted digits*, *Invent. Math.* 217,
 127–218, Theorem 1.1; Fields Medal 2022) proved that for every decimal digit
 $d \in \{0, 1, \dots, 9\}$, there are infinitely many prime numbers whose
-base-$10$ expansion omits the digit $d$ (with the sharpest asymptotic count
-$\asymp x^{\log 9 / \log 10} / \log x$).
+base-$10$ expansion omits the digit $d$; in fact their number up to $x$ is
+$\asymp x^{\log 9 / \log 10} / \log x$. This file states only the infinitude.
 -/
 
 /-- **Maynard's missing-digit primes theorem.** For every decimal digit
