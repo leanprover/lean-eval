@@ -8,7 +8,7 @@ tags = []
 module = "LeanEval.Topology.TorunczykHilbertSpace"
 holes = ["torunczyk_hilbert_space"]
 submitter = "Edward Lockhart"
-source = "H. Toruńczyk, Characterizing Hilbert space topology, Fund. Math. 111 (1981), no. 3, 247–262; see also C. Bessaga and A. Pełczyński, Selected Topics in Infinite-Dimensional Topology, PWN (1975), and J. van Mill, The Infinite-Dimensional Topology of Function Spaces, North-Holland (2001)."
+source = "H. Toruńczyk, Characterizing Hilbert space topology, Fund. Math. 111 (1981), no. 3, 247–262; H. Toruńczyk, A correction of two papers concerning Hilbert manifolds, Fund. Math. 125 (1985), 89–93; see also C. Bessaga and A. Pełczyński, Selected Topics in Infinite-Dimensional Topology, PWN (1975), and J. van Mill, The Infinite-Dimensional Topology of Function Spaces, North-Holland (2001)."
 notes = """
 A Polish space X that is an absolute retract for metrizable spaces and satisfies Toruńczyk's discrete countable Hilbert-cubes approximation property is homeomorphic to real separable Hilbert space l^2(N, R) (lp (fun _ : N => R) 2). Stated purely in Mathlib.
 """
