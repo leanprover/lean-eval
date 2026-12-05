@@ -9,9 +9,12 @@ namespace Topology
 
 Tadeusz Dobrowolski and Henryk Toruńczyk (1981, *Separable complete ANRs
 admitting a group structure are Hilbert manifolds*, *Topology Appl.* 12,
-229–232, Main Theorem) proved that every non-locally-compact Polish topological
-group that is an absolute retract for metrizable spaces is homeomorphic to the
-real separable Hilbert space $\ell^2(\mathbb{N}, \mathbb{R})$ (vastly
+229–232) proved that every non-locally-compact Polish topological group that is
+an absolute neighborhood retract is an $\ell^2$-manifold. The absolute retract
+case formalized here follows (a contractible $\ell^2$-manifold is homeomorphic to
+$\ell^2$): every non-locally-compact Polish topological group that is an
+absolute retract for metrizable spaces is homeomorphic to the real separable
+Hilbert space $\ell^2(\mathbb{N}, \mathbb{R})$ (vastly
 generalizing the Anderson–Kadec theorem that all infinite-dimensional separable
 Fréchet spaces are homeomorphic to $\ell^2$).
 -/
