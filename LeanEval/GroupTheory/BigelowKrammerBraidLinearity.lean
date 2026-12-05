@@ -20,6 +20,10 @@ $\binom{n}{2}$-dimensional Lawrence–Krammer representation over
 $\mathbb{Z}[q^{\pm 1}, t^{\pm 1}]$ (and hence over $\mathbb{C}$ after choosing
 algebraically independent $q, t \in \mathbb{C}^\times$) is faithful for every
 $n$, establishing that all Artin braid groups are linear.
+
+The Burau representation is faithful for $n \le 3$ and unfaithful for $n \ge 5$;
+its faithfulness for $n = 4$ was settled affirmatively in a 2026 preprint
+(arXiv:2607.05283), which gives another route for $n = 4$ only.
 -/
 
 /-- **Bigelow–Krammer theorem.** For every $n \in \mathbb{N}$, the $n$-strand
