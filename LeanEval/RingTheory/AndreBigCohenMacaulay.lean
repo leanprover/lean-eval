@@ -15,8 +15,8 @@ forms a regular sequence on $B$.
 
 Hochster (1975) and Hochster–Huneke (1992, *Ann. of Math.* 135) established the
 theorem in equal characteristic, and Yves André (2018, *Publ. Math. Inst.
-Hautes Études Sci.* 127, 71–93, Theorem 0.2; see also *J. Amer. Math. Soc.* 31,
-2018) resolved the general mixed-characteristic case using perfectoid spaces
+Hautes Études Sci.* 127, 71–93, Theorem 0.2; see also *J. Amer. Math. Soc.* 33,
+2020) resolved the general mixed-characteristic case using perfectoid spaces
 and his perfectoid Abhyankar lemma (implying in particular Hochster's direct
 summand conjecture).
 
