@@ -19,7 +19,7 @@ Allen–Cahn equation $-\Delta u = u - u^3$ with $|u| \le 1$ and
 $\partial_{x_n} u > 0$ are one-dimensional in dimensions $n \le 8$ (previously
 established for $n = 2$ by Ghoussoub–Gui 1998 and for $n = 3$ by
 Ambrosio–Cabré 2000). Ovidiu Savin (2009, *Regularity of flat level sets in
-phase transitions*, *Ann. of Math.* (2) 169, 41–78, Theorem 1.2) proved
+phase transitions*, *Ann. of Math.* (2) 169, 41–78, Theorem 2.4(a)) proved
 De Giorgi's conjecture for all $1 \le n \le 8$ under the additional asymptotic
 profile condition $\lim_{x_n \to \pm\infty} u(x', x_n) = \pm 1$.
 -/
