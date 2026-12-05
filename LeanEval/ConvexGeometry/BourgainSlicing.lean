@@ -24,10 +24,10 @@ $$
 is bounded above by a universal constant $C > 0$ independent of the dimension
 $n$ and the convex body $K$. Building on Eldan's stochastic localization,
 the Kannan–Lovász–Simonovits (KLS) isoperimetric framework, and Qingyang Guan's
-bound $L_K \le C \log \log n$ (arXiv:2412.09075, 2024), Bo'az Klartag and
+bound $L_K \le C \log \log n$ for $n \ge 3$ (arXiv:2412.09075, 2024), Bo'az Klartag and
 Joseph Lehec (2025, *Affirmative resolution of Bourgain's slicing problem using
 Guan's bound*, *Geom. Funct. Anal.* 35, 1147–1168, arXiv:2412.15044,
-Theorem 1.1) proved that $L_K \le C$ for a universal constant $C > 0$.
+Theorem 1.2, equivalently Theorem 1.1) proved that $L_K \le C$ for a universal constant $C > 0$.
 -/
 
 namespace BourgainSlicing
