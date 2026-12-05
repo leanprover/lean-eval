@@ -5,7 +5,6 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Trajectory
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Total
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Acceleration
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import EvalTools.Markers
 
 open Bundle CovariantDerivative Filter MeasureTheory Metric Set Topology
