@@ -14,11 +14,12 @@ attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
 Cameron McA. Gordon and John Luecke (1989, *Knots are determined by their
 complements*, *J. Amer. Math. Soc.* 2, 371–415, Theorem 1) proved that if two
-smooth (or tame) knots $K_1, K_2$ in $S^3$ have homeomorphic complements
+tame knots $K_1, K_2$ in $S^3$ have homeomorphic complements
 $S^3 \setminus K_1 \cong S^3 \setminus K_2$, then there exists a (possibly
-orientation-reversing) self-diffeomorphism of $S^3$ carrying $K_1$ onto $K_2$
-(equivalently, nontrivial Dehn surgery on a nontrivial knot in $S^3$ never
-yields $S^3$).
+orientation-reversing) self-homeomorphism of $S^3$ carrying $K_1$ onto $K_2$.
+For smooth knots it can be taken to be a diffeomorphism, which is the form
+stated here. The key step (their Theorem 2) is that nontrivial Dehn surgery on
+a nontrivial knot in $S^3$ never yields $S^3$.
 -/
 
 /-- **Gordon–Luecke knot complement theorem.** If two smooth knots
