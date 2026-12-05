@@ -29,7 +29,8 @@ Stated purely in Mathlib.
 namespace HostKraZieglerStructure
 
 /-- Recursive Gowers–Host–Kra box functional $\|f\|_{U^k(X, \mu, T)}^{2^k}$
-(Host–Kra 2005, §1.1, eq. (2)):
+(Host–Kra 2005, §3; the recursion follows from the cube-measure construction
+and the mean ergodic theorem):
 $Q_0(f) = \operatorname{Re} \int_X f\,d\mu$, and
 $Q_{k+1}(f) = \limsup_{H \to \infty} \frac{1}{H} \sum_{h=0}^{H-1}
   Q_k(f \cdot \overline{f \circ T^h})$
