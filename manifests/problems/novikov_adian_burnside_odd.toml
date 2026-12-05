@@ -1,5 +1,5 @@
 id = "novikov_adian_burnside_odd"
-title = "Novikov–Adian solution of the unbounded Burnside problem for odd exponents"
+title = "Novikov–Adian solution of the bounded Burnside problem for odd exponents"
 group = "formalization-evaluation"
 status = "draft"
 visible = true

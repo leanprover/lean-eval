@@ -5,7 +5,7 @@ namespace LeanEval
 namespace GroupTheory
 
 /-!
-# The Novikov–Adian Theorem on the Unbounded Burnside Problem (Odd Exponents)
+# The Novikov–Adian Theorem on the Bounded Burnside Problem (Odd Exponents)
 
 William Burnside asked in 1902 whether every finitely generated periodic group of
 bounded exponent is finite. P. S. Novikov and S. I. Adian (1968, *Izv. Akad. Nauk
@@ -15,7 +15,7 @@ exponents $n$, and Adian (1975/1979, *The Burnside Problem and Identities in
 Groups*, Springer) sharpened the threshold to every odd $n \ge 665$.
 -/
 
-/-- **Novikov–Adian solution of the unbounded Burnside problem for odd
+/-- **Novikov–Adian solution of the bounded Burnside problem for odd
 exponents.** For every $m \ge 2$ and every odd $n \ge 665$, there exists an
 infinite $m$-generated group of exponent dividing $n$. -/
 @[eval_problem]
