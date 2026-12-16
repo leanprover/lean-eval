@@ -131,8 +131,8 @@ instance isDominant_toPartialMap_hom (f : X.PartialIso Y) : IsDominant f.toParti
 
 @[simp]
 lemma Opens.morphismRestrict_ι_aux {X : Scheme.{u}} (U : X.Opens) :
-    U.ι ∣_ U = Scheme.homOfLE _ U.ι_preimage_self.le ≫ (⊤ : Opens U).ι := by
-  simp [← cancel_mono U.ι]
+    U.ι ∣_ U = Scheme.homOfLE _ U.ι_preimage_self.le ≫ (⊤ : Opens U).ι :=
+  (cancel_mono U.ι).mp (by simp)
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma PartialIso.toPartialMap_comp_symm_aux [PreirreducibleSpace X] [Nonempty Y]
