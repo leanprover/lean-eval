@@ -8,6 +8,7 @@ tags = []
 module = "LeanEval.GraphTheory.EmbeddingAndMinor"
 holes = ["four_color"]
 submitter = "Junyan Xu"
+source = "K. Appel and W. Haken, Every planar map is four colorable. Part I: Discharging, Illinois J. Math. 21 (1977), 429–490; K. Appel, W. Haken and J. Koch, Part II: Reducibility, ibid., 491–567; N. Robertson, D. Sanders, P. Seymour and R. Thomas, The four-colour theorem, J. Combin. Theory Ser. B 70 (1997), 2–44."
 
 [[status_history]]
 status = "active"
