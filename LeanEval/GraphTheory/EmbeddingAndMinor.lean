@@ -36,7 +36,8 @@ noncomputable def bdyPtOfReal (r : ℝ) : ClosedUnitDisc :=
 
 /-- The representative orientable surface homeomorphic to a closed orientable genus `p`
 surface with `n` discs removed, obtained by identifying the boundary of a disc in the pattern
-`a₁b₁a₁⁻¹b₁⁻¹⋯aₚbₚaₚ⁻¹bₚ⁻¹c₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`.
+`a₁b₁a₁⁻¹b₁⁻¹⋯aₚbₚaₚ⁻¹bₚ⁻¹c₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`. This holds for `p + n ≥ 1`; for `p = n = 0`
+there is no identification and the quotient is the closed disc.
 Same definition as in `LeanEval.Topology.ClassificationOfSurfaces`. -/
 inductive OrientableRel (p n : ℕ) : ClosedUnitDisc → ClosedUnitDisc → Prop
   | a (x : unitInterval) (i : Fin p) : OrientableRel p n
@@ -51,8 +52,8 @@ inductive OrientableRel (p n : ℕ) : ClosedUnitDisc → ClosedUnitDisc → Prop
 
 /-- The representative non-orientable surface homeomorphic to a connected sum of `p` projective
 planes with `n` discs removed, obtained by identifying the boundary of a disc in the pattern
-`a₁a₁⋯aₚaₚc₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`.
-Same definition as in `LeanEval.Topology.ClassificationOfSurfaces`.-/
+`a₁a₁⋯aₚaₚc₁h₁c₁⁻¹⋯cₙhₙcₙ⁻¹`, for `p ≥ 1`.
+Same definition as in `LeanEval.Topology.ClassificationOfSurfaces`. -/
 inductive NonOrientableRel (p n : ℕ) : ClosedUnitDisc → ClosedUnitDisc → Prop
   | a (x : unitInterval) (i : Fin p) : NonOrientableRel p n
       (bdyPtOfReal <| (2 * i + x) / (2 * p + 3 * n))
