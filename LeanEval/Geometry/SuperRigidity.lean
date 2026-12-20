@@ -42,9 +42,10 @@ smooth `ω`-compatible almost complex structures agreeing with `J_fix` outside `
   (`TauCeti.cauchyRiemannLinearization_comp_right` and the target covariance in
   `TauCeti.Geometry.Symplectic.JHolomorphic.Naturality`). In the charts at the base point the
   tangent identifications are the identity, so the value is a map `T_{z₀} S → T_{u z₀} M`. It is
-  `-J` times Wendl's `D_u η = ∇η + J ∇η ∘ j + (∇_η J) du ∘ j`; kernels, ranges modulo `J`-invariant
-  subspaces and cokernel dimensions are the same for both.
-* The generalized normal bundle `N_u = u*TM / T_u` is not in Tau Ceti. Every statement below
+  `-J` times Wendl's `D_u η = ∇η + J ∇η ∘ j + (∇_η J) du ∘ j`; the two have the same kernel and
+  cokernel dimension, and a form `D_u η` is valued in a `J`-invariant subbundle for one exactly
+  when it is for the other.
+* The statements do not use a generalized normal bundle `N_u = u*TM / T_u`. Every statement below
   about `D_u^N = π_N ∘ D_u` is expressed through `D_u` and the generalized tangent bundle `T_u`:
   `D_u^N (π η) = π (D_u η)`, and every smooth section of `N_u`, or `N_u`-valued `(0,1)`-form,
   lifts to `u*TM`. At an immersed curve `T_u = im du` everywhere. At a general nonconstant curve
@@ -56,8 +57,8 @@ smooth `ω`-compatible almost complex structures agreeing with `J_fix` outside `
   realization.
 * `ind(u) = (n - 3) χ(S) + 2 c₁(u)` is written as `ind(D_u) - 3 χ(S)` (the virtual dimension of
   the moduli space of unparametrized curves), with `ind(D_u) = dim ker D_u - dim coker D_u`; by
-  Riemann–Roch `ind(D_u) = n χ(S) + 2 c₁(u)`, so the two agree. Tau Ceti has no first Chern
-  class of `(TM, J)`.
+  Riemann–Roch `ind(D_u) = n χ(S) + 2 c₁(u)`, so the two agree. The statements do not use a
+  first Chern number.
 * Fredholm regularity is surjectivity of `D_u^N`, by Wendl's Proposition 2.2 (from
   *Automatic transversality and orbifolds of punctured holomorphic curves in dimension four*,
   Corollary 3.13).
@@ -194,7 +195,7 @@ def eulerChar : ℤ := 2 - 2 * (surfaceGenus S : ℤ)
 of dimension `2n`, written as `ind(D_u) - 3 χ(S)`, where `ind(D_u) = dim ker D_u - dim coker D_u`.
 
 Wendl defines `ind(u)` through the first Chern number `c₁(u) = ⟨c₁(TM, J), u_*[S]⟩`, which is not
-available here. By the Riemann–Roch theorem for real Cauchy–Riemann operators on the complex
+used here. By the Riemann–Roch theorem for real Cauchy–Riemann operators on the complex
 vector bundle `u*TM` of rank `n` over the closed surface `S`,
 `ind(D_u) = n χ(S) + 2 c₁(u)`, so `ind(D_u) - 3 χ(S) = (n - 3) χ(S) + 2 c₁(u)`. The definition used
 here is the virtual dimension of the moduli space of unparametrized curves, `ind(D_u)` minus
