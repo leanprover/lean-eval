@@ -38,22 +38,25 @@ The currently available configurations in `supported-toolchains.json` are:
 
 | Configuration | Lean | Mathlib | TauCeti |
 | --- | --- | --- | --- |
-| `stable` | `v4.36.0` | `fc4f59e5` | `d91980bd` |
-| `previous-stable` | `v4.35.0` | `07406378` | `1f9b4414` |
-| `rc` | `v4.36.0` | `fc4f59e5` | `d91980bd` |
-| `latest` (default) | `v4.36.0` | `fc4f59e5` | `d91980bd` |
+| `stable` | `v4.37.0` | `b19a33db` | `8da081f3` |
+| `previous-stable` | `v4.36.0` | `fc4f59e5` | `d91980bd` |
+| `rc` | `v4.37.0` | `b19a33db` | `8da081f3` |
+| `latest` (default) | `v4.37.0` | `b19a33db` | `8da081f3` |
 
-`stable`, `rc`, and `latest` currently use the Mathlib and TauCeti `v4.36.0`
-release commits; `previous-stable` retains the previously supported 4.35.0 pins.
-Lean `v4.37.0-rc1` has been released; `rc` and `latest` remain on stable while
-awaiting compatible Mathlib/TauCeti builds for that toolchain.
-The superseded `v4.36.0-rc2` snapshot is retired from new evaluations.
+`stable` uses the TauCeti `v4.37.0` release commit and its exact Mathlib
+snapshot (Mathlib's `v4.37.0`). Until a `v4.38.0` RC is adopted, `rc` points at
+stable and `latest` uses the same snapshot. `previous-stable` retains the
+previously supported 4.36.0 pins. The superseded `v4.37.0-rc2` snapshot and the
+4.35.0 configurations, including the `stacks` library variant, are retired from
+new evaluations.
 
 The `latest` configuration is the default checkout so it can build the full catalog.
 CI requires each problem to compile on every configuration it declares as supported
 without unexpected warnings; it does not compare their elaborated meanings
 across dependency versions. Cache restoration and sandbox/scoring checks also
 run on all four configurations. Mathlib's published cache must cover every module.
+Registered library variants also run compilation, cache, and scoring checks for
+their compatible problem modules.
 
 Problems may declare one of these support levels in their manifest:
 
@@ -327,10 +330,23 @@ and restores only the imported modules and their transitive dependencies. It use
 Each library must match the workspace's Lean toolchain and all transitive dependency
 pins. Unused libraries require no artifact downloads.
 
-The public CFSG pin still uses v4.35.0-rc3. Stacks uses v4.35.0 with Mathlib
-`56a00585`, while LeanEval's stable configuration uses Mathlib `fc4f59e5` to
-match its pinned TauCeti commit. These library imports fail the cache compatibility
-check until matching dependency builds are published, including the Mathlib pin.
+Stacks imports are currently unavailable. The `stacks` library variant used
+Stacks' published Lean v4.35.0 build and was retired when 4.35.0 left the support
+window. Stacks has no published build cache for a supported toolchain yet; a
+future build can be adopted as a variant once its complete dependency pins and
+published cache have been validated.
+
+CFSG imports are available in `previous-stable`, using CFSG commit `b78a4e29`
+on Lean v4.36.0 with Mathlib `fc4f59e5` and TauCeti `d91980bd`, exactly matching
+its published cache. Prepare it with
+`python scripts/prepare_toolchain.py previous-stable --destination /tmp/lean-eval-cfsg`,
+then generate a problem workspace and add imports such as `import CFSG.Algebra.F4`.
+Run the cache preparation command above in that workspace before building or
+testing it. All problems declaring `previous-stable` support are eligible.
+
+The other configurations retain incompatible pins, so their CFSG and Stacks
+imports fail the cache compatibility check. A future CFSG Lean v4.37.0 build can
+be adopted once its complete dependency pins and published cache have been validated.
 Unused solution libraries do not prevent evaluation on any supported configuration. The helper
 uses the published [CFSG cache](https://cfsg-downloads.axiommath.workers.dev/lake/lake-cache-get-fast.sh)
 and [Stacks cache](https://stacks-cache.axiommath.workers.dev/lake/lake-cache-get-fast.sh)
@@ -502,3 +518,7 @@ There is also an end-to-end workflow self-check:
 ```bash
 lake exe lean-eval check-eval-workflow
 ```
+
+## Acknowledgements
+
+Submissions to LeanEval are evaluated on compute provided by the Beneficial AI Foundation and the Lean FRO.
