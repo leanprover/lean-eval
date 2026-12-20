@@ -60,7 +60,7 @@ smooth `ω`-compatible almost complex structures agreeing with `J_fix` outside `
   leading term of `du` at critical points.
 * Tau Ceti constructs the normal operator `D^N` only for embedded curves
   (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), and the covers `u ∘ φ` in the theorems
-  are not embedded. So the statements express `D^N_w = π_N ∘ D_w` on `N_w = w^*TM / T_w` through
+  are in general not embedded. So the statements express `D^N_w = π_N ∘ D_w` on `N_w = w^*TM / T_w` through
   `D_w` and `T_w`. Tau Ceti proves that `D_w` maps sections of `T_w` to `T_w`-valued forms
   (`TauCeti.normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangentSpace`), so
   `D^N_w (π ξ) = π (D_w ξ)` is well defined, and every smooth section of `N_w`, or `N_w`-valued
