@@ -1,0 +1,17 @@
+id = "reed_solomon_list_decoding_capacity"
+title = "Alrabiah–Guo–Guruswami–Li–Zhang: Reed–Solomon codes achieve list-decoding capacity over linear-sized fields"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ReedSolomonListDecoding"
+holes = ["reed_solomon_list_decoding_capacity"]
+submitter = "Nisarg Patel"
+source = "O. Alrabiah, Z. Guo, V. Guruswami, R. Li, and Z. Zhang, Random Reed–Solomon Codes Achieve List-Decoding Capacity With Linear-Sized Alphabets, Advances in Combinatorics 2025:8, 39 pp. (doi:10.19086/aic.2025.8, arXiv:2304.09445; preliminary versions FOCS 2023 and STOC 2024), Theorem 1.1 (existential corollary). Prior exponential-field breakthrough: J. Brakensiek, S. Gopi, and V. Makam, Generic Reed–Solomon codes achieve list-decoding capacity, STOC 2023 (arXiv:2206.05256). Generalized Singleton bound: C. Shangguan and I. Tamo, Combinatorial list-decoding of Reed–Solomon codes beyond the Johnson radius, STOC 2020 (arXiv:1902.05977)."
+notes = """
+Pure Mathlib statement with zero helper definitions, using Field, Fintype, Polynomial.degree, Fin n ↪ K, and hammingDist. Expresses the existential corollary of Theorem 1.1's average-radius list-decodability guarantee in cleared-denominator form L * (n - k - ε * n) ≤ ∑_{f ∈ S} hammingDist (f ∘ α) y, holding for all finite fields K with |K| ≥ n + k * 2^(10*L/ε) and all 1 ≤ k ≤ n, L ≥ 2, ε ∈ (0, 1). In the small-gap regime ε * n < 2 (where Section 3.8's parameter r = ⌊ε n / 2⌋ vanishes), the field size satisfies q > 2^(5*L*n), which already exceeds Brakensiek–Gopi–Makam's exponential-field threshold for the exact generalized Singleton bound (ε = 0), so the statement holds unconditionally for all 1 ≤ k ≤ n.
+"""
+informal_solution = """
+Alrabiah, Guo, Guruswami, Li, and Zhang (Adv. Comb. 2025:8; arXiv:2304.09445) prove that a uniformly random injective evaluation tuple α : Fin n ↪ K yields an ((L/(L+1))(1 - k/n - ε), L) average-radius list-decodable Reed–Solomon code with probability at least 1 - 2^{-Ln} > 0 whenever |K| ≥ n + k * 2^{10L/ε}. First, any bad list of L + 1 distinct polynomials of degree < k whose average Hamming distance to a received word y is too small induces a collection of L + 1 agreement subsets A_0, ..., A_L ⊆ [n] forming a hypergraph with high edge weight. Using the reduced intersection matrix (RIM) formulation of Brakensiek–Gopi–Makam together with a weakly-partition-connected hypergraph orientation theorem and the GM-MDS theorem (Lovett 2018; Yildiz–Hassibi 2019), a bad agreement pattern forces a linear-algebraic rank drop in the evaluation matrix. Rather than applying a global union bound over all hypergraphs (which requires exponentially large q), the authors sample the n evaluation points α_1, ..., α_n sequentially and bound the probability of bad rank drops using a slack/potential function over the remaining degrees of freedom, showing that a linear field size q ≥ n + k * 2^{10L/ε} suffices for the failure probability to be at most 2^{-Ln} < 1 (and when ε n < 2, q > 2^{5Ln} already exceeds the exponential-field threshold for ε = 0), proving existence of α.
+"""
