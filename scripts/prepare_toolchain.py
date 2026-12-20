@@ -16,31 +16,53 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
+SUPPORT_ROLES = ("latest", "rc", "stable", "previous-stable")
 
 
 def configurations(root: Path) -> tuple[str, dict[str, Path]]:
     data = json.loads((root / "supported-toolchains.json").read_text())
     result = {}
-    for toolchain, relative in data["configurations"].items():
+    for configuration, relative in data["configurations"].items():
         path = (root / relative).resolve()
         if not path.is_relative_to(root.resolve()):
             raise ValueError("toolchain configuration escapes the benchmark")
-        if (path / "lean-toolchain").read_text().strip() != toolchain:
-            raise ValueError(f"toolchain configuration disagrees with its pin: {toolchain}")
+        if configuration.startswith("leanprover/lean4:") and (
+                path / "lean-toolchain").read_text().strip() != configuration:
+            raise ValueError(f"toolchain configuration disagrees with its pin: {configuration}")
         for name in FILES:
             if (path / name).is_symlink() or not (path / name).is_file():
                 raise ValueError(f"missing regular configuration file: {path / name}")
-        result[toolchain] = path
-    if data["default"] not in result or data["stable"] not in result:
-        raise ValueError("default or stable toolchain has no configuration")
+        result[configuration] = path
+    if any(data[alias] not in result
+           for alias in ("default", *SUPPORT_ROLES) if alias in data):
+        raise ValueError("a configured default, stable, previous-stable, rc or latest alias has no configuration")
+    variants = data.get("variants", {})
+    if not isinstance(variants, dict):
+        raise ValueError("configuration variants must be an object")
+    reserved = {"default", *SUPPORT_ROLES, *(data.get(role) for role in SUPPORT_ROLES)}
+    for name, variant in variants.items():
+        if name in reserved or name not in result or not isinstance(variant, dict):
+            raise ValueError(f"invalid configuration variant: {name}")
+        if variant.get("support_role") not in SUPPORT_ROLES or variant["support_role"] not in data:
+            raise ValueError(f"configuration variant {name} has no supported role")
+        canonical = result[data[variant["support_role"]]]
+        if (result[name] / "lean-toolchain").read_text().strip() != (canonical / "lean-toolchain").read_text().strip():
+            raise ValueError(f"configuration variant {name} must use its support role's Lean toolchain")
+        unavailable = variant.get("unsupported_modules", [])
+        if (not isinstance(unavailable, list) or any(not isinstance(m, str) or not m for m in unavailable)
+                or len(set(unavailable)) != len(unavailable)):
+            raise ValueError(f"configuration variant {name} has invalid unsupported modules")
     return data["default"], result
 
 
 def prepare(root: Path, toolchain: str, destination: Path | None = None) -> Path:
     default, supported = configurations(root)
-    stable = json.loads((root / "supported-toolchains.json").read_text())["stable"]
+    registry = json.loads((root / "supported-toolchains.json").read_text())
+    stable = registry["stable"]
     toolchain = {"stable": stable, "default": default,
-                 "rc": default}.get(toolchain, toolchain)
+                 "previous-stable": registry.get("previous-stable", "previous-stable"),
+                 "rc": registry.get("rc", default),
+                 "latest": registry.get("latest", "latest")}.get(toolchain, toolchain)
     if toolchain not in supported:
         raise ValueError(f"unsupported toolchain {toolchain!r}; choose {', '.join(supported)}")
     # Read everything before mutation, including when the chosen configuration

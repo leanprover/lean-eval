@@ -10,11 +10,78 @@ tooling generates one comparator workspace per problem under `generated/`.
 A submission is scored entirely by comparator results: a problem counts as solved iff
 comparator accepts the submitted solution.
 
-LeanEval supports **Lean v4.35.0** and **Lean v4.36.0-rc2**. The latter is the
-default checkout. Each configuration in `supported-toolchains.json` pins its own
-Mathlib, TauCeti, and transitive dependencies. CI requires the shared problem
-statements to compile on both toolchains without unexpected warnings; it does
-not compare their elaborated meanings across dependency versions.
+We support the last two stable releases alongside release-candidate and rolling
+configurations:
+
+| Configuration | Intended versions |
+| --- | --- |
+| `stable` | The most recent stable Lean release, with matching Mathlib and TauCeti pins. |
+| `previous-stable` | The preceding stable Lean release, with a compatible fixed Mathlib/TauCeti snapshot. |
+| `rc` | The most recent supported Lean release candidate newer than stable, with a fixed compatible Mathlib/TauCeti snapshot; otherwise the stable configuration. |
+| `latest` (default) | The same Lean toolchain as `rc`, with compatible Mathlib and TauCeti commits that we try to keep fairly current. It may coincide with `rc` and `stable`. |
+
+To request an update, **@Kim Morrison on [Lean Zulip](https://leanprover.zulipchat.com/)**.
+Updates require compatible published dependency caches and passing CI, so a new
+Lean release can precede our adoption of it. These are four support roles;
+`rc` and `latest` share a Lean version and may differ in library revisions.
+When a stable release supersedes the supported RC, move `rc` to stable and
+advance `latest` to that same snapshot. Keep these names even when configurations
+coincide. Retain the preceding stable snapshot as `previous-stable`. Adopt the
+next RC for `rc` and `latest` together once compatible libraries and caches pass
+validation; retain both stable snapshots meanwhile.
+Every configuration pins exact commits, including all transitive dependencies;
+evaluation never follows a moving branch.
+
+Maintainers: follow the [configuration update runbook](docs/updating-configurations.md).
+
+The currently available configurations in `supported-toolchains.json` are:
+
+| Configuration | Lean | Mathlib | TauCeti |
+| --- | --- | --- | --- |
+| `stable` | `v4.37.0` | `b19a33db` | `8da081f3` |
+| `previous-stable` | `v4.36.0` | `fc4f59e5` | `d91980bd` |
+| `rc` | `v4.37.0` | `b19a33db` | `8da081f3` |
+| `latest` (default) | `v4.37.0` | `b19a33db` | `8da081f3` |
+
+`stable` uses the TauCeti `v4.37.0` release commit and its exact Mathlib
+snapshot (Mathlib's `v4.37.0`). Until a `v4.38.0` RC is adopted, `rc` points at
+stable and `latest` uses the same snapshot. `previous-stable` retains the
+previously supported 4.36.0 pins. The superseded `v4.37.0-rc2` snapshot and the
+4.35.0 configurations, including the `stacks` library variant, are retired from
+new evaluations.
+
+The `latest` configuration is the default checkout so it can build the full catalog.
+CI requires each problem to compile on every configuration it declares as supported
+without unexpected warnings; it does not compare their elaborated meanings
+across dependency versions. Cache restoration and sandbox/scoring checks also
+run on all four configurations. Mathlib's published cache must cover every module.
+Registered library variants also run compilation, cache, and scoring checks for
+their compatible problem modules.
+
+Problems may declare one of these support levels in their manifest:
+
+```toml
+supported_configurations = ["latest"]
+# or ["latest", "rc"]
+# or ["latest", "rc", "stable"]
+# or ["latest", "rc", "stable", "previous-stable"] (the default when omitted)
+```
+
+All problems must support `latest`. Authors can add a problem before it works on
+older configurations. Keep statements that need newer APIs in separate Lean
+modules from problems that must compile on older configurations; Lean compiles
+whole modules, including their imports. CI builds a module on every configuration
+needed by any problem in it.
+
+**Upgrades must preserve or increase each existing problem's supported
+configurations.** Fix problem sources as necessary for new Lean/Mathlib/TauCeti
+versions; do not narrow a problem's support declaration to make an upgrade pass.
+CI compares manifests with the base commit and rejects lost compatibility.
+Generation and submission evaluation enforce the declared support levels.
+New problems may omit `previous-stable` (and other older configurations) by
+declaring one of the shorter support lists above. On each stable release,
+promote the old `stable` snapshot to `previous-stable` and retire the older one;
+keep or repair each problem's declared support on the updated snapshots.
 
 To work on the stable configuration in an isolated directory:
 
@@ -27,13 +94,23 @@ lake exe lean-eval generate --problem two_plus_two
 lake exe lean-eval start-problem two_plus_two
 ```
 
-Use `rc` instead of `stable` for the default configuration. Existing build outputs
-are excluded from these copies. After selecting a configuration, regenerate each
+Use `rc` for the release-candidate snapshot (or its stable fallback), or `latest`
+for the default current library snapshot. Existing build outputs are excluded
+from these copies.
+Use `previous-stable` to prepare the preceding stable release in the same way.
+After selecting a configuration, regenerate each
 workspace you use so its pins and extracted statements match that configuration.
 The submission service reads the closest `lean-toolchain` at or above each
-submitted workspace and selects the corresponding approved configuration. Omit
-the file to use the default. Submit workspaces for different toolchains separately.
-Result verification receipts and archive sidecars record the selected toolchain and exact benchmark commit.
+submitted workspace and its exact Mathlib/TauCeti requirements in `lakefile.toml`
+to select an approved configuration. The dependency pins distinguish `rc` from
+`latest` even when their Lean toolchains are identical. Missing pins use the
+default configuration for the requested toolchain; unsupported combinations
+are rejected. Identical approved snapshots select the default `latest`
+configuration when it matches, so coincident profiles also accept `latest`-only
+problems. Submit workspaces for different configurations separately.
+Result verification receipts and archive sidecars record the selected toolchain
+and exact benchmark commit. The retained source includes the dependency pins,
+so replay selects the same configuration from that benchmark commit.
 
 The main user-facing entrypoint is:
 
@@ -46,6 +123,8 @@ lake exe lean-eval --help
 Use this path if you are adding or editing benchmark problems.
 
 ### 1. Install and fetch dependencies
+
+Install Lean through elan and Python 3.11 or newer, then run:
 
 ```bash
 lake exe cache get
@@ -184,7 +263,7 @@ benchmark files.
 ### 1. Pick a problem
 
 Generated workspaces live under `generated/`, one directory per problem. The current
-catalog is summarized in [`generated/index.json`](/home/kim/lean-evals/generated/index.json).
+catalog is summarized in [`generated/index.json`](generated/index.json).
 
 Examples:
 
@@ -251,11 +330,24 @@ and restores only the imported modules and their transitive dependencies. It use
 Each library must match the workspace's Lean toolchain and all transitive dependency
 pins. Unused libraries require no artifact downloads.
 
-The public CFSG pin still uses v4.35.0-rc3. Stacks uses v4.35.0 with Mathlib
-`56a00585`, while LeanEval's stable configuration uses Mathlib `07406378` to
-match TauCeti's stable release. These library imports fail the cache compatibility
-check until matching dependency builds are published, including the Mathlib pin.
-Unused solution libraries do not prevent evaluation on either toolchain. The helper
+Stacks imports are currently unavailable. The `stacks` library variant used
+Stacks' published Lean v4.35.0 build and was retired when 4.35.0 left the support
+window. Stacks has no published build cache for a supported toolchain yet; a
+future build can be adopted as a variant once its complete dependency pins and
+published cache have been validated.
+
+CFSG imports are available in `previous-stable`, using CFSG commit `b78a4e29`
+on Lean v4.36.0 with Mathlib `fc4f59e5` and TauCeti `d91980bd`, exactly matching
+its published cache. Prepare it with
+`python scripts/prepare_toolchain.py previous-stable --destination /tmp/lean-eval-cfsg`,
+then generate a problem workspace and add imports such as `import CFSG.Algebra.F4`.
+Run the cache preparation command above in that workspace before building or
+testing it. All problems declaring `previous-stable` support are eligible.
+
+The other configurations retain incompatible pins, so their CFSG and Stacks
+imports fail the cache compatibility check. A future CFSG Lean v4.37.0 build can
+be adopted once its complete dependency pins and published cache have been validated.
+Unused solution libraries do not prevent evaluation on any supported configuration. The helper
 uses the published [CFSG cache](https://cfsg-downloads.axiommath.workers.dev/lake/lake-cache-get-fast.sh)
 and [Stacks cache](https://stacks-cache.axiommath.workers.dev/lake/lake-cache-get-fast.sh)
 endpoints by default. Set `STACKS_ARTIFACT_ENDPOINT` and `STACKS_REVISION_ENDPOINT`
@@ -393,13 +485,13 @@ In practice, solvers should normally work in `Submission.lean` and `Submission/`
 
 ## Repository Layout
 
-- [`LeanEval/`](/home/kim/lean-evals/LeanEval): trusted authored problem statements
+- [`LeanEval/`](LeanEval): trusted authored problem statements
 - [`manifests/problems/`](manifests/problems/): one TOML file per problem, named `<id>.toml`
 - [`manifests/tags.toml`](manifests/tags.toml): stable tag registry
 - [`manifests/sets/`](manifests/sets/): versioned and optionally frozen named problem sets
-- [`generated/`](/home/kim/lean-evals/generated): generated comparator workspaces
-- [`scripts/`](/home/kim/lean-evals/scripts): generation, validation, and scoring helpers
-- [`PLAN.md`](/home/kim/lean-evals/PLAN.md): deferred design and roadmap notes
+- [`generated/`](generated): generated comparator workspaces
+- [`scripts/`](scripts): generation, validation, and scoring helpers
+- [`PLAN.md`](PLAN.md): deferred design and roadmap notes
 
 ## End-To-End Repo Checks
 
@@ -426,3 +518,7 @@ There is also an end-to-end workflow self-check:
 ```bash
 lake exe lean-eval check-eval-workflow
 ```
+
+## Acknowledgements
+
+Submissions to LeanEval are evaluated on compute provided by the Beneficial AI Foundation and the Lean FRO.

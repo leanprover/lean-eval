@@ -60,7 +60,9 @@ jobs:
         run: |
           python scripts/check_pipeline_toolchain_contract.py
           python scripts/check_pipeline_toolchain_contract.py \
-            --toolchain-file toolchains/v4.35.0/lean-toolchain
+            --toolchain-file toolchains/v4.37.0/lean-toolchain
+          python scripts/check_pipeline_toolchain_contract.py \
+            --toolchain-file toolchains/v4.36.0/lean-toolchain
 
       # Install the pinned Lean toolchain without building the project. The
       # dependency selector consumes a graph produced by Lean's header parser;
@@ -87,6 +89,11 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
+          if [ "$BASE_SHA" != 0000000000000000000000000000000000000000 ] && [ -n "$BASE_SHA" ]; then
+            python scripts/problem_configurations.py --base "$BASE_SHA"
+          else
+            python scripts/problem_configurations.py
+          fi
           python scripts/select_ci_problems.py \
             --event "$GITHUB_EVENT_NAME" \
             --base "$BASE_SHA" \
@@ -208,7 +215,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        configuration: [rc, stable]
+        configuration: [latest, rc, stable, previous-stable]
     steps:
       - name: Free up disk space
         # jlumbroso/free-disk-space pinned to 54081f13 (= refs/tags/v1.3.1, also main HEAD as of 2026-05-04).
@@ -257,6 +264,12 @@ jobs:
           bwrap_path=$(bash scripts/install_bwrap.sh "$RUNNER_TEMP/lean-eval-bwrap")
           echo "COMPARATOR_BWRAP=$bwrap_path" >> "$GITHUB_ENV"
 
+      - name: Prepare CFSG solver source headers
+        if: matrix.configuration == 'previous-stable'
+        run: |
+          git -C .lake/packages/cfsg sparse-checkout set --no-cone \
+            /lean-toolchain /lakefile.toml /lake-manifest.json /CFSG/Algebra/F4.lean
+
       # These probes stay in the mandatory path. Parallelization must not
       # weaken the submission trust boundary.
       - name: Probe sandbox is engaged
@@ -282,6 +295,38 @@ jobs:
       - name: Run eval workflow smoke test
         run: lake exe lean-eval check-eval-workflow
 
+      - name: Score a submitted proof importing an optional solution library
+        if: matrix.configuration == 'previous-stable'
+        env:
+          SOLUTION_LIBRARY_IMPORT: CFSG.Algebra.F4
+          CFSG_ARTIFACT_ENDPOINT: ${{ vars.CFSG_ARTIFACT_ENDPOINT }}
+          CFSG_REVISION_ENDPOINT: ${{ vars.CFSG_REVISION_ENDPOINT }}
+          STACKS_ARTIFACT_ENDPOINT: ${{ vars.STACKS_ARTIFACT_ENDPOINT }}
+          STACKS_REVISION_ENDPOINT: ${{ vars.STACKS_REVISION_ENDPOINT }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import shutil
+          root = Path.cwd()
+          workspace = root / ".ci/solution-library-workspaces/two_plus_two"
+          shutil.copytree(root / "generated/two_plus_two", workspace,
+                          ignore=shutil.ignore_patterns(".lake"))
+          (workspace / ".lake").mkdir()
+          (workspace / ".lake/packages").symlink_to(root / ".lake/packages", target_is_directory=True)
+          shutil.copyfile(root / "lake-manifest.json", workspace / "lake-manifest.json")
+          submission = workspace / "Submission.lean"
+          content = submission.read_text()
+          assert "  sorry\n" in content
+          submission.write_text("import " + os.environ["SOLUTION_LIBRARY_IMPORT"] + "\n" +
+                                content.replace("  sorry\n", "  norm_num\n", 1))
+          PY
+          cache_env="$(env -u GITHUB_ENV bash scripts/fetch_dependency_caches.sh \
+            --restore .ci/solution-library-workspaces/two_plus_two)"
+          eval "$cache_env"
+          lake env lean --run tests/lean/SolutionLibraryImportSmoke.lean .ci/solution-library-workspaces
+
   security:
     name: Security and scoring smoke tests
     if: always()
@@ -289,7 +334,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Require both toolchain sandbox and scoring checks
+      - name: Require all configuration sandbox and scoring checks
         env:
           RESULT: ${{ needs.security_toolchains.result }}
         run: |
@@ -432,14 +477,16 @@ jobs:
           retention-days: 1
 
   stable_catalog:
-    name: Stable catalog compilation (shard ${{ matrix.shard }}/${{ matrix.shard_count }})
+    name: Catalog compilation (${{ matrix.configuration }}, shard ${{ matrix.shard.shard }}/${{ matrix.shard.shard_count }})
     needs: classify
     if: needs.classify.outputs.run_catalog == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.classify.outputs.matrix) }}
+      matrix:
+        configuration: [rc, stable, previous-stable]
+        shard: ${{ fromJSON(needs.classify.outputs.matrix).include }}
     steps:
       - name: Free up disk space
         # jlumbroso/free-disk-space pinned to 54081f13 (= refs/tags/v1.3.1, also main HEAD as of 2026-05-04).
@@ -460,8 +507,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Select stable toolchain and dependency pins
-        run: python scripts/prepare_toolchain.py stable --apply
+      - name: Select benchmark configuration
+        run: python scripts/prepare_toolchain.py "${{ matrix.configuration }}" --apply
 
       - name: Prepare solution-only package metadata
         run: python scripts/prepare_ci_dependencies.py
@@ -496,10 +543,16 @@ jobs:
 
       - name: Build problem modules without warnings
         env:
-          MODULES: ${{ matrix.modules }}
-          SHARD_INDEX: ${{ matrix.shard }}
+          MODULES: ${{ matrix.shard.modules }}
+          SHARD_INDEX: ${{ matrix.shard.shard }}
+          CONFIGURATION: ${{ matrix.configuration }}
         run: |
           set -euo pipefail
+          MODULES="$(python scripts/problem_configurations.py --configuration "$CONFIGURATION" --modules "$MODULES")"
+          if [ -z "$MODULES" ]; then
+            echo "No problems in this shard support $CONFIGURATION."
+            exit 0
+          fi
           IFS=',' read -r -a modules <<< "$MODULES"
           module_args=()
           for module in "${modules[@]}"; do
