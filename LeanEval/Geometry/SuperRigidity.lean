@@ -13,7 +13,7 @@ import EvalTools.Markers
 # Main statements from "Transversality and super-rigidity for multiply covered holomorphic curves"
 
 We formalise Theorems A, B and C of C. Wendl, *Transversality and super-rigidity for
-multiply covered holomorphic curves*, Ann. of Math. 198 (1) (2023), no. 2,
+multiply covered holomorphic curves*, Ann. of Math. 198 (1) (2023) 93–230,
 https://doi.org/10.4007/annals.2023.198.1.2 (arXiv:1609.09867).
 
 Let `(M, ω)` be a symplectic manifold of dimension `2n ≥ 4`, `J_fix` an `ω`-compatible almost

@@ -9,7 +9,7 @@ module = "LeanEval.Geometry.SuperRigidity"
 holes = ["SuperRigidity.super_rigidity", "SuperRigidity.super_rigidity_four", "SuperRigidity.transversality_unbranched", "SuperRigidity.transversality_branched"]
 supported_configurations = ["latest", "rc", "stable"]
 submitter = "Kim Morrison"
-source = "C. Wendl, `Transversality and super-rigidity for multiply covered holomorphic curves`, Annals of Math, 198 (1) 2023, https://doi.org/10.4007/annals.2023.198.1.2 (arXiv:1609.09867). Theorems A, B and C."
+source = "C. Wendl, `Transversality and super-rigidity for multiply covered holomorphic curves`, Annals of Math, 198 (1) 2023, 93–230, https://doi.org/10.4007/annals.2023.198.1.2 (arXiv:1609.09867). Theorems A, B and C."
 notes = """
 Stated against Tau Ceti. Theorem A is split by dimension: `super_rigidity` (dim M ≥ 6) and
 `super_rigidity_four` (dim M = 4, genus 0 or 1). The linearized Cauchy–Riemann operator D_u is
