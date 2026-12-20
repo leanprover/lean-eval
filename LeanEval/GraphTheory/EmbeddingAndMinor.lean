@@ -5,12 +5,11 @@ import EvalTools.Markers
 ## Theorems in graph theory
 
 This file states the Ringel–Youngs and four color theorems about graph embeddings in surfaces.
-It also defines the graph minor relation and states the Robertson–Seymour theorem.
 -/
 
 namespace SimpleGraph
 
-variable {V V' : Type*} (G : SimpleGraph V)
+variable {V : Type*} (G : SimpleGraph V)
 
 /-- The disjoint union of the vertices and one interval for each unoriented edge. -/
 abbrev VertexEdgeSpace : Type _ :=
@@ -23,23 +22,6 @@ inductive SpaceRel : G.VertexEdgeSpace → G.VertexEdgeSpace → Prop
 
 /-- The topological space associated to a simple graph. -/
 abbrev Space : Type _ := Quot G.SpaceRel
-
-/-- A function is adapted to a graph if it has connected fibers.
-From https://github.com/leanprover-community/mathlib4/pull/36210. -/
-def Adapted (f : V → V') : Prop :=
-  ∀ ⦃x y : V⦄, f x = f y → ∃ p : G.Walk x y, ∀ z ∈ p.support, f z = f x
-
-/-- A graph `G` is a contraction of a graph `G'` if it is the image of `G'` via `SimpleGraph.map`
-through a function `f` that is surjective and has connected fibers. This can in particular be used
-when `f` is a quotient map with connected cosets.
-From https://github.com/leanprover-community/mathlib4/pull/36210. -/
-def IsContraction (G' : SimpleGraph V') : Prop :=
-  ∃ φ : V' → V, φ.Surjective ∧ Adapted G' φ ∧ G = G'.map φ
-
-/-- A graph `G` is a minor of a graph `G'` if it is a contraction of a subgraph of `G'`.
-From https://github.com/leanprover-community/mathlib4/pull/36210. -/
-def IsMinor (G' : SimpleGraph V') : Prop :=
-  ∃ K : Subgraph G', G.IsContraction K.coe
 
 end SimpleGraph
 
@@ -106,18 +88,6 @@ theorem ringel_youngs (g : ℕ+) :
 Rocq proof https://github.com/rocq-community/fourcolor. -/
 @[eval_problem]
 theorem four_color : iSupChromaticNumber (ℝ × ℝ) = 4 := by
-  sorry
-
-/-- The type of finite simple graphs. -/
-structure FiniteSimpleGraph : Type 1 where
-  {Vertex : Type}
-  [finite : Finite Vertex]
-  graph : SimpleGraph Vertex
-
-/-- The **Robertson–Seymour theorem**: finite simple graphs form a well-quasi-ordering under the graph
-minor relationship. See https://en.wikipedia.org/wiki/Robertson%E2%80%93Seymour_theorem. -/
-@[eval_problem]
-theorem robertson_seymour : WellQuasiOrdered fun G H : FiniteSimpleGraph ↦ G.graph.IsMinor H.graph := by
   sorry
 
 end LeanEval.GraphTheory
