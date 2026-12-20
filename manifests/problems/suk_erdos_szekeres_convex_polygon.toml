@@ -1,0 +1,17 @@
+id = "suk_erdos_szekeres_convex_polygon"
+title = "Suk's upper bound for the Erdős–Szekeres convex polygon problem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.ConvexGeometry.ErdosSzekeresConvexPolygon"
+holes = ["suk_erdos_szekeres_convex_polygon"]
+submitter = "Nisarg Patel"
+source = "A. Suk, On the Erdős–Szekeres convex polygon problem, J. Amer. Math. Soc. 30 (2017), no. 4, 1047–1053 (doi:10.1090/jams/869, arXiv:1604.08657), Theorem 1.1. Original problem and bounds: P. Erdős and G. Szekeres, A combinatorial problem in geometry, Compositio Math. 2 (1935), 463–470; P. Erdős and G. Szekeres, On some extremum problems in elementary geometry, Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 3–4 (1960/61), 53–62. Key dependencies: A. Pór and P. Valtr, The partitioned version of the Erdős–Szekeres theorem, Discrete Comput. Geom. 33 (2005), 399–405. Subsequent refinement: A. Holmsen, H. N. Mojarrad, J. Pach, and G. Tardos, Two extensions of the Erdős–Szekeres problem, J. Eur. Math. Soc. 22 (2020), no. 12, 3981–3995 (arXiv:1703.07850)."
+notes = """
+Pure Mathlib statement using EuclideanSpace ℝ (Fin 2), Collinear, and convexHull with two 2-line helper definitions (InGeneralPosition and InConvexPosition, using pure Set difference (Q : Set _) \\ {q} to avoid DecidableEq/Classical). For points in general position, q ∉ convexHull ℝ ((Q : Set _) \\ {q}) for all q ∈ Q is exact for convex position. All logarithms in Suk (2017) are base 2 (Section 1), written explicitly as Real.log n / Real.log 2.
+"""
+informal_solution = """
+Suk (J. Amer. Math. Soc. 30 (2017), 1047–1053; arXiv:1604.08657) improves the 1935 Erdős–Szekeres bound 4^{n - o(n)} to 2^{n + 6 n^{2/3} log₂ n} for sufficiently large n. After rotating the plane so all points have distinct x-coordinates, Suk combines Lemma 2.1 (4-point convex position implies global convex position), Theorem 2.2 (the classical Erdős–Szekeres cups-and-caps theorem), Theorem 2.3 (Hubard et al. on transitive 2-colorings of triples), and Theorem 2.4 (the Pór–Valtr 2005 positive-fraction Erdős–Szekeres theorem, proved via Bárány's selection lemma and support-region partitioning). Applying Pór–Valtr with parameter k ≈ n^{2/3} extracts a k-cup or k-cap of well-separated point clouds Y_1, ..., Y_k, each of size Ω(|P| / 2^{O(k)}) inside disjoint support regions so that convex chains inside the clouds whose orientations match the global cup/cap glue into a single convex polygon. Applying Dilworth's theorem to the ordered clouds and balancing k = ⌊n^{2/3}⌋ against the cups-and-caps binomial entropy loss yields n points in convex position whenever |P| ≥ 2^{n + 6 n^{2/3} log₂ n}.
+"""
