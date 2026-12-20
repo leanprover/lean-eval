@@ -1,8 +1,12 @@
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Topology
-import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
-import TauCeti.Geometry.Symplectic.JHolomorphic.Linearization
+import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Operator
+import TauCeti.Geometry.Symplectic.JHolomorphic.GeneralizedTangent
+import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroOne.Sections
+import TauCeti.Geometry.Manifold.Complex.FundamentalClass
+import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
+import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
 import TauCeti.Analysis.Complex.RiemannSurface.Degree
 import TauCeti.Analysis.Complex.RiemannSurface.LocalMultiplicity
 import TauCeti.AlgebraicTopology.Singular.SurfaceGenus
@@ -29,37 +33,45 @@ smooth `ω`-compatible almost complex structures agreeing with `J_fix` outside `
   `ind(u) ≥ (n - 1) r`, where `r` is the number of critical values of `φ`, is a `C^∞` limit of
   Fredholm regular covers `u_ε ∘ φ_ε` (with the complex structures on both domains perturbed).
 
-## Conventions and inline definitions
+## Conventions and the Tau Ceti objects used
 
 * A closed Riemann surface is a compact connected Hausdorff complex manifold `S` modelled on `ℂ`;
   its almost complex structure is `j = SmoothAlmostComplexStructure.ofComplexManifold ℂ S` on the
   underlying real surface, modelled on `𝓘(ℝ, ℂ)`. `M` is modelled on `𝓘(ℝ, E)`.
-* A `J`-holomorphic curve is a smooth map `u : S → M` with `du ∘ j = J ∘ du`.
-* The linearized operator `D_u` at a `J`-holomorphic curve is computed pointwise in the charts at
-  `z₀` and `u z₀`, from Tau Ceti's local linearization `TauCeti.cauchyRiemannLinearization` of the
-  defect `du ∘ j - J(u) ∘ du`. At a zero of the defect this is the vertical differential of the
-  Cauchy–Riemann section, so it does not depend on the charts
-  (`TauCeti.cauchyRiemannLinearization_comp_right` and the target covariance in
-  `TauCeti.Geometry.Symplectic.JHolomorphic.Naturality`). In the charts at the base point the
-  tangent identifications are the identity, so the value is a map `T_{z₀} S → T_{u z₀} M`. It is
-  `-J` times Wendl's `D_u η = ∇η + J ∇η ∘ j + (∇_η J) du ∘ j`; the two have the same kernel and
-  cokernel dimension, and a form `D_u η` is valued in a `J`-invariant subbundle for one exactly
-  when it is for the other.
-* The statements do not use a generalized normal bundle `N_u = u*TM / T_u`. Every statement below
-  about `D_u^N = π_N ∘ D_u` is expressed through `D_u` and the generalized tangent bundle `T_u`:
-  `D_u^N (π η) = π (D_u η)`, and every smooth section of `N_u`, or `N_u`-valued `(0,1)`-form,
-  lifts to `u*TM`. At an immersed curve `T_u = im du` everywhere. At a general nonconstant curve
-  `T_u = im du` at the regular points, which are dense, and a continuous section of `N_u` that
-  vanishes there vanishes everywhere; so "valued in `T_u`" can be tested at regular points.
-* Smooth sections are smooth maps into the total space (vector fields) or have smooth
-  coordinate expressions in the standard trivializations (forms). Kernels and cokernels are
-  taken on smooth sections; by elliptic regularity they are those of every `W^{k,p}`
-  realization.
-* `ind(u) = (n - 3) χ(S) + 2 c₁(u)` is written as `ind(D_u) - 3 χ(S)` (the virtual dimension of
-  the moduli space of unparametrized curves), with `ind(D_u) = dim ker D_u - dim coker D_u`; by
-  Riemann–Roch `ind(D_u) = n χ(S) + 2 c₁(u)`, so the two agree. The statements do not use a
-  first Chern number.
-* Fredholm regularity is surjectivity of `D_u^N`, by Wendl's Proposition 2.2 (from
+* `n = dim_ℂ G`, where `G` is a complex model fibre with `dim_ℝ E = 2 dim_ℂ G`. It is a parameter
+  of the statements; one exists because `M` is symplectic.
+* A `J`-holomorphic curve is a smooth map `u : S → M` (a `ContMDiffMap`) with `du ∘ j = J ∘ du`
+  (`TauCeti.IsPseudoholomorphic`).
+* `u^*(TM, J)` is Tau Ceti's complex vector bundle
+  `(J.pullbackComplexStructure u).Fiber`, with model fibre `G`.
+* The linearized Cauchy–Riemann operator `D_u` is Tau Ceti's
+  `TauCeti.linearizedCauchyRiemannOperator u J`, acting on sections of `u^*(TM, J)`. At a
+  `J`-curve it is a smooth real Cauchy–Riemann operator
+  (`TauCeti.isRealCauchyRiemannOperator_linearizedCauchyRiemannOperator`,
+  `TauCeti.contMDiffCovariantDerivativeOn_linearizedCauchyRiemannOperator`). Its normalization is
+  `½ J` times the linearization of the defect `du ∘ j - J(u) ∘ du`, which is exactly half of
+  Wendl's `D_u η = ∇η + J ∇η ∘ j + (∇_η J) du ∘ j`. A positive constant factor changes neither
+  the kernel nor the range, nor whether a form is valued in a given subbundle.
+* Smooth sections of `u^*(TM, J)` are Mathlib's `ContMDiffSection`s; smooth `(0,1)`-forms with
+  values in it are Tau Ceti's `TauCeti.smoothZeroOneSections`.
+* The generalized tangent bundle `T_u ⊆ u^*TM` (Wendl, *Automatic transversality and orbifolds
+  of punctured holomorphic curves in dimension four*, §3.3) is Tau Ceti's
+  `TauCeti.generalizedTangentSpace`: the image of `du` at regular points and the line of the
+  leading term of `du` at critical points.
+* Tau Ceti constructs the normal operator `D^N` only for embedded curves
+  (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), and the covers `u ∘ φ` in the theorems
+  are not embedded. So the statements express `D^N_w = π_N ∘ D_w` on `N_w = w^*TM / T_w` through
+  `D_w` and `T_w`. Tau Ceti proves that `D_w` maps sections of `T_w` to `T_w`-valued forms
+  (`TauCeti.normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangentSpace`), so
+  `D^N_w (π ξ) = π (D_w ξ)` is well defined, and every smooth section of `N_w`, or `N_w`-valued
+  `(0,1)`-form, lifts to `w^*TM`. Hence `ker D^N_w = 0` says that `D_w ξ` valued in `T_w` forces
+  `ξ` valued in `T_w`, and `D^N_w` is onto when every smooth `(0,1)`-form is `D_w ξ` modulo a
+  `T_w`-valued form. Kernels and cokernels are taken on smooth sections; by elliptic regularity
+  they are those of every `W^{k,p}` realization.
+* The index is Wendl's `ind(u) = (n - 3) χ(S) + 2 c₁(u)`, where `c₁(u)` is Tau Ceti's first Chern
+  class `TauCeti.firstChernClass` of `u^*(TM, J)` evaluated on the fundamental class of `S` in the
+  complex orientation (`TauCeti.complexHomologicalOrientation`), and `χ(S) = 2 - 2g`.
+* Fredholm regularity is surjectivity of `D^N`, by Wendl's Proposition 2.2 (from
   *Automatic transversality and orbifolds of punctured holomorphic curves in dimension four*,
   Corollary 3.13).
 -/
@@ -115,7 +127,7 @@ instance instTopologicalSpaceCompatibleRel (ω : SmoothTwoForm 𝓘(ℝ, E) M)
     TopologicalSpace (CompatibleRel ω Jfix 𝒰) :=
   @instTopologicalSpaceSubtype _ _ (cInftyTopology 𝓘(ℝ, E) M)
 
-/-! ### Curves, vector fields along curves and the linearized operator -/
+/-! ### Curves, the linearized operator and the index -/
 
 section Curves
 
@@ -127,172 +139,155 @@ abbrev jS : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) S :=
   SmoothAlmostComplexStructure.ofComplexManifold ℂ S
 
 /-- A `J`-holomorphic curve: a smooth map `u : S → M` with `du ∘ j = J ∘ du`. -/
-def IsJCurve (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : Prop :=
-  ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ u ∧ IsPseudoholomorphic (jS S) J u
+def IsJCurve (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) :
+    Prop :=
+  IsPseudoholomorphic (jS S) J u
 
 /-- A curve is simple if it is nonconstant and is not of the form `v ∘ φ` for a `J`-holomorphic
 curve `v` and a holomorphic map `φ` of degree at least two between closed Riemann surfaces. -/
-def IsSimple (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : Prop :=
+def IsSimple (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) :
+    Prop :=
   (∃ z z', u z ≠ u z') ∧
     ∀ (S' : Type) [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold 𝓘(ℂ) ∞ S']
-      [CompactSpace S'] [ConnectedSpace S'] [T2Space S'] (v : S' → M) (φ : S → S'),
-      IsJCurve J v → MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ → u = v ∘ φ → RiemannSurface.degree φ ≤ 1
+      [CompactSpace S'] [ConnectedSpace S'] [T2Space S'] (v : C^∞⟮𝓘(ℝ, ℂ), S'; 𝓘(ℝ, E), M⟯)
+      (φ : S → S'),
+      IsJCurve J v → MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ → ⇑u = v ∘ φ → RiemannSurface.degree φ ≤ 1
 
-/-- A vector field `η` along `u` (a section of `u*TM`) is smooth. -/
-def IsSmoothAlong (u : S → M) (η : (z : S) → TangentSpace 𝓘(ℝ, E) (u z)) : Prop :=
-  ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E).tangent ∞ (fun z ↦ (⟨u z, η z⟩ : TangentBundle 𝓘(ℝ, E) M))
+variable (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
+  [Fact (Module.finrank ℝ E = 2 * Module.finrank ℂ G)]
 
-/-- A section `ζ` of `Hom(TS, u*TM)` is smooth: its coordinate expression in the standard
-trivializations at each point is smooth there. -/
-def IsSmoothFormAlong (u : S → M)
-    (ζ : (z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, E) (u z)) : Prop :=
-  ∀ z₀, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ →L[ℝ] E) ∞
-    (fun z ↦ ContinuousLinearMap.inCoordinates ℂ (TangentSpace 𝓘(ℝ, ℂ) : S → Type) E
-      (TangentSpace 𝓘(ℝ, E) : M → Type) z₀ z (u z₀) (u z) (ζ z)) z₀
+/-- `u^*(TM, J)` as a real vector bundle, by restriction of scalars, as in
+`TauCeti.smoothZeroOneSections`. -/
+local instance (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) :
+    VectorBundle ℝ G (J.pullbackComplexStructure u).Fiber :=
+  VectorBundle.restrictScalars ℝ ℂ G (J.pullbackComplexStructure u).Fiber
 
-/-- A section `ζ` of `Hom(TS, u*TM)` is a `(0,1)`-form: `ζ ∘ j = -J ∘ ζ`. -/
-def IsAntilinearAlong (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M)
-    (ζ : (z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, E) (u z)) : Prop :=
-  ∀ z v, ζ z (jS S z v) = -J (u z) (ζ z v)
+/-- A smooth section `ξ` of `w^*(TM, J)` is a section of the generalized tangent bundle `T_w`. -/
+def IsTangentSection (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (w : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) (ξ : (z : S) → (J.pullbackComplexStructure w).Fiber z) :
+    Prop :=
+  ∀ z, (J.pullbackComplexStructure w).fiberEquiv z (ξ z) ∈
+    generalizedTangentSpace 𝓘(ℝ, E) (⇑w) z
 
-/-- The linearized Cauchy–Riemann operator `D_u η` at `z₀`, computed in the charts at `z₀` and
-`u z₀` as the linearization of the defect `du ∘ j - J(u) ∘ du` in the direction of `η`. In a
-holomorphic chart `j` is multiplication by `i`. -/
-def linearizedOperator (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M)
-    (η : (z : S) → TangentSpace 𝓘(ℝ, E) (u z)) (z₀ : S) :
-    TangentSpace 𝓘(ℝ, ℂ) z₀ →L[ℝ] TangentSpace 𝓘(ℝ, E) (u z₀) :=
-  cauchyRiemannLinearization (ContinuousLinearMap.lsmul ℝ ℂ Complex.I) (J.inChart (u z₀))
-    (writtenInExtChartAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) z₀ u)
-    (fun w ↦ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) (u z₀)
-      ⟨u ((extChartAt 𝓘(ℝ, ℂ) z₀).symm w), η ((extChartAt 𝓘(ℝ, ℂ) z₀).symm w)⟩).2)
-    (extChartAt 𝓘(ℝ, ℂ) z₀ z₀)
+/-- A `w^*(TM, J)`-valued one-form `ζ` takes values in the generalized tangent bundle `T_w`. -/
+def IsTangentForm (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (w : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯)
+    (ζ : (z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (J.pullbackComplexStructure w).Fiber z) : Prop :=
+  ∀ z v, (J.pullbackComplexStructure w).fiberEquiv z (ζ z v) ∈
+    generalizedTangentSpace 𝓘(ℝ, E) (⇑w) z
 
-/-- The real dimension of the kernel of `D_u` on smooth vector fields along `u`. -/
-def kernelDim (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : ℕ :=
-  Module.finrank ℝ (Submodule.span ℝ
-    {η : (z : S) → TangentSpace 𝓘(ℝ, E) (u z) |
-      IsSmoothAlong u η ∧ ∀ z, linearizedOperator J u η z = 0})
-
-/-- The smooth `(0,1)`-forms along `u`, the target of `D_u`. -/
-def formSpace (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) :
-    Submodule ℝ ((z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, E) (u z)) :=
-  Submodule.span ℝ {ζ | IsSmoothFormAlong u ζ ∧ IsAntilinearAlong J u ζ}
-
-/-- The range of `D_u` on smooth vector fields along `u`. -/
-def rangeSpace (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) :
-    Submodule ℝ ((z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, E) (u z)) :=
-  Submodule.span ℝ {ζ | ∃ η, IsSmoothAlong u η ∧ ζ = linearizedOperator J u η}
-
-/-- The real dimension of the cokernel of `D_u`. -/
-def cokernelDim (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : ℕ :=
-  Module.finrank ℝ (formSpace J u ⧸ (rangeSpace J u).comap (formSpace J u).subtype)
+variable [CompactSpace S] [T2Space S]
 
 variable (S) in
 /-- The Euler characteristic `χ(S) = 2 - 2g` of a closed Riemann surface. -/
 def eulerChar : ℤ := 2 - 2 * (surfaceGenus S : ℤ)
 
-/-- The index `ind(u) = (n - 3) χ(S) + 2 c₁(u)` of a closed `J`-holomorphic curve in a manifold
-of dimension `2n`, written as `ind(D_u) - 3 χ(S)`, where `ind(D_u) = dim ker D_u - dim coker D_u`.
+/-- The first Chern number `c₁(u) = ⟨c₁(u^*(TM, J)), [S]⟩` of a curve: Tau Ceti's first Chern class
+of the complex vector bundle `u^*(TM, J)`, evaluated on the fundamental class of `S` in its complex
+orientation. -/
+def chernNumber (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) : ℤ :=
+  ((complexHomologicalOrientation S).evalFundamentalClass Complex.finrank_real_complex
+    (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id S)
+    (firstChernClass G (J.pullbackComplexStructure u).Fiber)).down
 
-Wendl defines `ind(u)` through the first Chern number `c₁(u) = ⟨c₁(TM, J), u_*[S]⟩`, which is not
-used here. By the Riemann–Roch theorem for real Cauchy–Riemann operators on the complex
-vector bundle `u*TM` of rank `n` over the closed surface `S`,
-`ind(D_u) = n χ(S) + 2 c₁(u)`, so `ind(D_u) - 3 χ(S) = (n - 3) χ(S) + 2 c₁(u)`. The definition used
-here is the virtual dimension of the moduli space of unparametrized curves, `ind(D_u)` minus
-`3 χ(S) = dim Aut(S) - dim T(S)` (automorphisms of `S` minus Teichmüller space); it agrees with the
-paper's index by Riemann–Roch, which is a theorem rather than the paper's definition. -/
-def index (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : ℤ :=
-  (kernelDim J u : ℤ) - cokernelDim J u - 3 * eulerChar S
+/-- The index `ind(u) = (n - 3) χ(S) + 2 c₁(u)` of a closed `J`-holomorphic curve in a manifold of
+dimension `2n` (Wendl, §1.1), the virtual dimension of the moduli space of unparametrized curves. -/
+def index (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) : ℤ :=
+  ((Module.finrank ℂ G : ℤ) - 3) * eulerChar S + 2 * chernNumber G J u
 
 /-- A closed, connected, simple `J`-holomorphic curve `u` is super-rigid (Wendl, Definition 2.3)
 if `ind(u) = 0`, `u` is an immersion, and for every holomorphic map `φ : S' → S` of positive
-degree from a closed connected Riemann surface, `D^N_{u ∘ φ}` is injective. Since `u` is
-immersed, `T_{u ∘ φ} = φ*(im du)`, so a section `η` of `(u ∘ φ)*TM` with `D_{u ∘ φ} η` valued in
-`T_{u ∘ φ}` must itself be valued in `T_{u ∘ φ}`. -/
-structure IsSuperRigid (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (u : S → M) : Prop where
-  index_eq_zero : index J u = 0
+degree from a closed connected Riemann surface, the normal operator `D^N_{u ∘ φ}` is injective:
+a smooth section `ξ` of `(u ∘ φ)^*(TM, J)` with `D_{u ∘ φ} ξ` valued in `T_{u ∘ φ}` is itself a
+section of `T_{u ∘ φ}`. -/
+structure IsSuperRigid (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) : Prop where
+  index_eq_zero : index G J u = 0
   injective_mfderiv : ∀ z, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z)
   normal_injective :
     ∀ (S' : Type) [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold 𝓘(ℂ) ∞ S']
-      [CompactSpace S'] [ConnectedSpace S'] [T2Space S'] (φ : S' → S),
+      [CompactSpace S'] [ConnectedSpace S'] [T2Space S'] (φ : C^∞⟮𝓘(ℝ, ℂ), S'; 𝓘(ℝ, ℂ), S⟯),
       MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ → 0 < RiemannSurface.degree φ →
-      ∀ η : (z : S') → TangentSpace 𝓘(ℝ, E) (u (φ z)), IsSmoothAlong (u ∘ φ) η →
-        (∀ z, LinearMap.range (linearizedOperator J (u ∘ φ) η z).toLinearMap ≤
-          LinearMap.range (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u (φ z)).toLinearMap) →
-        ∀ z, η z ∈ LinearMap.range (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u (φ z)).toLinearMap
+      ∀ ξ : Cₛ^∞⟮𝓘(ℝ, ℂ); G, (J.pullbackComplexStructure (u.comp φ)).Fiber⟯,
+        IsTangentForm J (u.comp φ) (linearizedCauchyRiemannOperator (u.comp φ) J ξ) →
+        IsTangentSection J (u.comp φ) ξ
 
 /-- A closed `J`-holomorphic curve `w` is Fredholm regular, in the form of Wendl's
-Proposition 2.2: `D^N_w` is surjective. Every smooth `(0,1)`-form `ζ` along `w` is `D_w η`
-modulo `T_w`-valued forms, tested at the regular points of `w`. -/
-def IsFredholmRegular (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (w : S → M) : Prop :=
-  ∀ ζ : (z : S) → TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, E) (w z),
-    IsSmoothFormAlong w ζ → IsAntilinearAlong J w ζ →
-    ∃ η, IsSmoothAlong w η ∧ ∀ z, Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) w z) →
-      LinearMap.range (linearizedOperator J w η z - ζ z).toLinearMap ≤
-        LinearMap.range (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) w z).toLinearMap
+Proposition 2.2: `D^N_w` is surjective. Every smooth `(0,1)`-form `ζ` with values in
+`w^*(TM, J)` is `D_w ξ` for a smooth section `ξ`, modulo a form valued in `T_w`. -/
+def IsFredholmRegular (J : SmoothAlmostComplexStructure 𝓘(ℝ, E) M)
+    (w : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯) : Prop :=
+  ∀ ζ ∈ smoothZeroOneSections G (J.pullbackComplexStructure w).Fiber,
+    ∃ ξ : Cₛ^∞⟮𝓘(ℝ, ℂ); G, (J.pullbackComplexStructure w).Fiber⟯,
+      IsTangentForm J w (linearizedCauchyRiemannOperator w J ξ - ⇑ζ)
 
 end Curves
 
 /-! ### The main theorems -/
 
 variable [T2Space M] [SecondCountableTopology M]
+  (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
+  [Fact (Module.finrank ℝ E = 2 * Module.finrank ℂ G)]
 
 /-- **Theorem A (super-rigidity), dimension at least six.** For generic
 `J ∈ J(M, ω; 𝒰, J_fix)`, every simple `J`-holomorphic curve of index `0` that meets `𝒰` is
-super-rigid. -/
+super-rigid. Here `n = dim_ℂ G ≥ 3`. -/
 @[eval_problem]
 theorem super_rigidity (ω : SmoothTwoForm 𝓘(ℝ, E) M) (hω : ω.IsSymplectic)
     (Jfix : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (hJfix : ω.Compatible Jfix)
     (𝒰 : Set M) (h𝒰 : IsOpen 𝒰) (h𝒰c : IsCompact (closure 𝒰))
-    (hdim : 6 ≤ Module.finrank ℝ E) :
+    (hdim : 3 ≤ Module.finrank ℂ G) :
     ∀ᶠ J in residual (CompatibleRel ω Jfix 𝒰),
       ∀ (S : Type) [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
-        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : S → M),
-        IsJCurve J.1 u → IsSimple J.1 u → index J.1 u = 0 → (∃ z, u z ∈ 𝒰) →
-          IsSuperRigid J.1 u := by
+        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯),
+        IsJCurve J.1 u → IsSimple J.1 u → index G J.1 u = 0 → (∃ z, u z ∈ 𝒰) →
+          IsSuperRigid G J.1 u := by
   sorry
 
 /-- **Theorem A (super-rigidity), dimension four.** For generic `J ∈ J(M, ω; 𝒰, J_fix)`,
 every simple `J`-holomorphic curve of index `0` and genus `0` or `1` that meets `𝒰` is
-super-rigid. -/
+super-rigid. Here `n = dim_ℂ G = 2`. -/
 @[eval_problem]
 theorem super_rigidity_four (ω : SmoothTwoForm 𝓘(ℝ, E) M) (hω : ω.IsSymplectic)
     (Jfix : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (hJfix : ω.Compatible Jfix)
     (𝒰 : Set M) (h𝒰 : IsOpen 𝒰) (h𝒰c : IsCompact (closure 𝒰))
-    (hdim : Module.finrank ℝ E = 4) :
+    (hdim : Module.finrank ℂ G = 2) :
     ∀ᶠ J in residual (CompatibleRel ω Jfix 𝒰),
       ∀ (S : Type) [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
-        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : S → M),
+        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯),
         surfaceGenus S ≤ 1 →
-        IsJCurve J.1 u → IsSimple J.1 u → index J.1 u = 0 → (∃ z, u z ∈ 𝒰) →
-          IsSuperRigid J.1 u := by
+        IsJCurve J.1 u → IsSimple J.1 u → index G J.1 u = 0 → (∃ z, u z ∈ 𝒰) →
+          IsSuperRigid G J.1 u := by
   sorry
 
 /-- **Theorem B (transversality, unbranched).** For generic `J ∈ J(M, ω; 𝒰, J_fix)`, every
 unbranched holomorphic cover `u ∘ φ` of a simple `J`-holomorphic curve `u` that meets `𝒰` is
 Fredholm regular. An unbranched cover is a holomorphic map with local multiplicity one
-everywhere. -/
+everywhere. Here `n = dim_ℂ G ≥ 2`. -/
 @[eval_problem]
 theorem transversality_unbranched (ω : SmoothTwoForm 𝓘(ℝ, E) M) (hω : ω.IsSymplectic)
     (Jfix : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (hJfix : ω.Compatible Jfix)
     (𝒰 : Set M) (h𝒰 : IsOpen 𝒰) (h𝒰c : IsCompact (closure 𝒰))
-    (hdim : 4 ≤ Module.finrank ℝ E) :
+    (hdim : 2 ≤ Module.finrank ℂ G) :
     ∀ᶠ J in residual (CompatibleRel ω Jfix 𝒰),
       ∀ (S : Type) [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
-        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : S → M),
+        [CompactSpace S] [ConnectedSpace S] [T2Space S] (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯),
         IsJCurve J.1 u → IsSimple J.1 u → (∃ z, u z ∈ 𝒰) →
         ∀ (S' : Type) [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold 𝓘(ℂ) ∞ S']
-          [CompactSpace S'] [ConnectedSpace S'] [T2Space S'] (φ : S' → S),
+          [CompactSpace S'] [ConnectedSpace S'] [T2Space S']
+          (φ : C^∞⟮𝓘(ℝ, ℂ), S'; 𝓘(ℝ, ℂ), S⟯),
           MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ → (∀ z, RiemannSurface.localMultiplicity φ z = 1) →
-            IsFredholmRegular J.1 (u ∘ φ) := by
+            IsFredholmRegular G J.1 (u.comp φ) := by
   sorry
 
 /-- **Theorem C (transversality, branched).** For generic `J ∈ J(M, ω; 𝒰, J_fix)`: let `u` be a
-simple `J`-holomorphic curve meeting `𝒰` with `ind(u) ≥ (n - 1) r` (here `2n = dim M`, and the
-inequality is doubled), and `φ : S' → S` a holomorphic branched cover with `r` distinct critical
-values. Then there are `J`-holomorphic `u_ε : (S, j_ε) → M` and holomorphic
-`φ_ε : (S', j'_ε) → (S, j_ε)` with `j_ε, j'_ε, u_ε, φ_ε` arbitrarily `C^∞`-close to
-`j, j', u, φ`, such that `u_ε ∘ φ_ε` is Fredholm regular.
+simple `J`-holomorphic curve meeting `𝒰` with `ind(u) ≥ (n - 1) r` (here `n = dim_ℂ G ≥ 2`), and
+`φ : S' → S` a holomorphic branched cover with `r` distinct critical values. Then there are
+`J`-holomorphic `u_ε : (S, j_ε) → M` and holomorphic `φ_ε : (S', j'_ε) → (S, j_ε)` with
+`j_ε, j'_ε, u_ε, φ_ε` arbitrarily `C^∞`-close to `j, j', u, φ`, such that `u_ε ∘ φ_ε` is Fredholm
+regular.
 
 A complex structure `j_ε` on the smooth surface underlying `S` is a Riemann surface `S_ε` with a
 diffeomorphism `h : S ≃ S_ε`; then `j_ε = h^* j_{S_ε}`, and `u_ε`, `φ_ε` are read on `S` and `S'`
@@ -301,16 +296,16 @@ through `h` and `h'`. -/
 theorem transversality_branched (ω : SmoothTwoForm 𝓘(ℝ, E) M) (hω : ω.IsSymplectic)
     (Jfix : SmoothAlmostComplexStructure 𝓘(ℝ, E) M) (hJfix : ω.Compatible Jfix)
     (𝒰 : Set M) (h𝒰 : IsOpen 𝒰) (h𝒰c : IsCompact (closure 𝒰))
-    (hdim : 4 ≤ Module.finrank ℝ E) :
+    (hdim : 2 ≤ Module.finrank ℂ G) :
     ∀ᶠ J in residual (CompatibleRel ω Jfix 𝒰),
       ∀ (S : Type) [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
         [CompactSpace S] [ConnectedSpace S] [T2Space S]
-        (u : ContMDiffMap 𝓘(ℝ, ℂ) 𝓘(ℝ, E) S M ∞),
+        (u : C^∞⟮𝓘(ℝ, ℂ), S; 𝓘(ℝ, E), M⟯),
         IsJCurve J.1 u → IsSimple J.1 u → (∃ z, u z ∈ 𝒰) →
-        ∀ r : ℕ, ((Module.finrank ℝ E : ℤ) - 2) * r ≤ 2 * index J.1 u →
+        ∀ r : ℕ, ((Module.finrank ℂ G : ℤ) - 1) * r ≤ index G J.1 u →
         ∀ (S' : Type) [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold 𝓘(ℂ) ∞ S']
           [CompactSpace S'] [ConnectedSpace S'] [T2Space S']
-          (φ : ContMDiffMap 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) S' S ∞),
+          (φ : C^∞⟮𝓘(ℝ, ℂ), S'; 𝓘(ℝ, ℂ), S⟯),
           MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ → (∃ z z', φ z ≠ φ z') →
           (φ '' {z | 2 ≤ RiemannSurface.localMultiplicity φ z}).ncard = r →
           ∀ Wj ∈ @nhds _ (cInftyTopology 𝓘(ℝ, ℂ) S) (jS S),
@@ -323,13 +318,13 @@ theorem transversality_branched (ω : SmoothTwoForm 𝓘(ℝ, E) M) (hω : ω.Is
             (_ : IsManifold 𝓘(ℂ) ∞ S'ε)
             (h : Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) S Sε ∞)
             (h' : Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) S' S'ε ∞)
-            (uε : ContMDiffMap 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Sε M ∞)
-            (φε : ContMDiffMap 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) S'ε Sε ∞),
+            (uε : C^∞⟮𝓘(ℝ, ℂ), Sε; 𝓘(ℝ, E), M⟯)
+            (φε : C^∞⟮𝓘(ℝ, ℂ), S'ε; 𝓘(ℝ, ℂ), Sε⟯),
             IsJCurve J.1 uε ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φε ∧
             (jS Sε).pullback h ∈ Wj ∧ (jS S'ε).pullback h' ∈ Wj' ∧
             uε.comp h.toContMDiffMap ∈ Wu ∧
             (h.symm.toContMDiffMap.comp (φε.comp h'.toContMDiffMap)) ∈ Wφ ∧
-            IsFredholmRegular J.1 (uε ∘ φε) := by
+            IsFredholmRegular G J.1 (uε.comp φε) := by
   sorry
 
 end SuperRigidity
