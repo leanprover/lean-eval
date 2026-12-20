@@ -1,0 +1,17 @@
+id = "sudakov_tomon_log_rank_submatrix"
+title = "Sudakov–Tomon: monochromatic submatrix bound for low-rank binary matrices"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.ComputerScience.LogRankMonochromaticSubmatrix"
+holes = ["sudakov_tomon_log_rank_submatrix"]
+submitter = "Nisarg Patel"
+source = "B. Sudakov and I. Tomon, Matrix discrepancy and the log-rank conjecture, Math. Program. 212 (2025), 567–579 (doi:10.1007/s10107-024-02117-9, arXiv:2311.18524), Theorem 1.1. Earlier bound: S. Lovett, Communication is bounded by root of rank, J. ACM 63 (2016), no. 1, Art. 1 (arXiv:1306.1877). Original conjecture: L. Lovász and M. Saks, Lattices, Möbius functions and communication complexity, FOCS 1988, pp. 81–90."
+notes = """
+Pure Mathlib statement with zero helper definitions, using Matrix (Fin m) (Fin n) ℝ, Matrix.rank, Finset, Real.rpow, and Real.sqrt. Quantifying c > 0 before m, n, r, M prevents trivialization by inflating c. Edge cases m = 0 (X = ∅, Y = Finset.univ), n = 0 (X = Finset.univ, Y = ∅), and r = 0 (zero matrix, full submatrix) hold unconditionally.
+"""
+informal_solution = """
+Sudakov and Tomon (Math. Program. 212 (2025), 567–579; arXiv:2311.18524) first prove a sparse matrix discrepancy lower bound (Theorem 1.2): for any m × n binary matrix M of rank at most r and density p = |M|/(mn) ≤ 1/2, there exist X ⊂ [m], Y ⊂ [n] such that ||M[X × Y]| - p|X||Y|| ≥ c₀ mn · min{p, √(p/r)}. Using Grothendieck's inequality (Lemma 2.4), they relate combinatorial cut discrepancy to a semidefinite-programming vector discrepancy pdisc(M) (Claims 2.1–2.6). After bipartite degree regularization (Lemmas 3.3–3.4) and a positive-semidefinite spectral decomposition (Lemma 3.1), they prove the spectral cubic-sum bound pdisc(M) ≥ (1/Δ) ∑_{i=2}^n λ_i^3 (Lemma 3.2), which combines with Cauchy–Schwarz and rank(M) ≤ r to establish Theorem 1.2 (via tensor-product blowup in Corollary 3.5). To deduce Theorem 1.1, replace M by J - M if p > 1/2 (increasing rank by at most 1) and apply an iterative density-decrement argument (Lemma 4.1 / Theorem 4.2): whenever a current submatrix has density p > 0, Theorem 1.2 yields a large submatrix whose density drops by a factor of (1 - Ω(1/√(pr))) (or rises, handled symmetrically via complementation). Summing the logarithmic losses in row and column sizes across dyadic density scales yields a geometric series bounded by O(√r), terminating in a monochromatic submatrix of size at least (m / 2^{c√r}) × (n / 2^{c√r}).
+"""
