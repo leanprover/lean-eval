@@ -1,0 +1,13 @@
+id = "kovari_sos_turan_c4_bipartite"
+title = "Kővári–Sós–Turán bound for C4-free bipartite graphs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.KovariSosTuran"
+holes = ["kovari_sos_turan_c4_bipartite"]
+submitter = "Aatman Prajapati"
+notes = "C4-free (K_{2,2}-free) bipartite graph edge bound."
+source = "Kővári, Sós, and Turán (1954)"
+informal_solution = "Double-count cherries (paths of length 2 centered in A) and apply Cauchy-Schwarz to the vertex degrees in A."
