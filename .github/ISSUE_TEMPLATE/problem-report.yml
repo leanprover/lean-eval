@@ -13,8 +13,9 @@ body:
         is unprovable as stated, imports are missing, or the intended
         interpretation is ambiguous.
 
-        For submission instructions, use the supported authenticated path at
-        https://lean-lang.org/eval/submit/.
+        Submissions go only through the submission service at
+        https://lean-lang.org/eval/submit/. The GitHub issue submission route
+        has been retired.
 
         Scheduled release is recommended for authenticated intake, while you
         may keep accepted source private instead. Once selected, scheduled

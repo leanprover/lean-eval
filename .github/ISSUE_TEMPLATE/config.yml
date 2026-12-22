@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Submit a benchmark solution
     url: https://lean-lang.org/eval/submit/
-    about: Supported authenticated submission path.
+    about: The only submission route. The GitHub issue submission route has been retired.
   - name: Discussion on Zulip
     url: https://leanprover.zulipchat.com/#narrow/channel/583341-Model-comparisons-for-Lean/topic/LeanEval/with/594108910
     about: General questions and discussion about lean-eval happen in the #Model-comparisons-for-Lean > LeanEval topic on the Lean Zulip.

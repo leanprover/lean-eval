@@ -421,7 +421,8 @@ For current instructions to **submit a solution**, start at the stable page:
 
 > **[lean-lang.org/eval/submit/](https://lean-lang.org/eval/submit/)**
 
-That page is the supported authenticated submission path. The application
+Submissions go only through this submission service; the GitHub issue
+submission route has been retired, and issues are not evaluated. The application
 itself is at `https://lean-eval-submission-server.lean-eval.workers.dev/`;
 this change of origin is expected.
 

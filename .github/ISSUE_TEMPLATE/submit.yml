@@ -12,7 +12,9 @@ body:
 
         **https://lean-lang.org/eval/submit/**
 
-        That page is the supported authenticated submission path.
+        Submissions go only through that submission service. The GitHub issue
+        submission route has been retired, and issues filed anywhere are not
+        evaluated.
 
         Scheduled release is recommended for authenticated intake, while you
         may keep accepted source private instead. Once selected, scheduled
