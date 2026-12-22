@@ -503,6 +503,23 @@
     "generated_path": "generated/annals_fully_nonlinear_l_infinity"
   },
   {
+    "id": "annals_gaussian_multi_bubble",
+    "title": "The Gaussian multi-bubble theorem",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [
+      "annals"
+    ],
+    "submitter": "Kim Morrison",
+    "module": "LeanEval.Geometry.GaussianMultiBubble",
+    "holes": [
+      "GaussianMultiBubble.gaussian_multi_bubble"
+    ],
+    "generated_path": "generated/annals_gaussian_multi_bubble"
+  },
+  {
     "id": "annals_good_lt_codes",
     "title": "Good Locally Testable Codes",
     "group": "formalization-evaluation",
@@ -552,6 +569,23 @@
       "theorem_1_1"
     ],
     "generated_path": "generated/annals_hessian_estimates"
+  },
+  {
+    "id": "annals_hormander_mikhlin_schur_multipliers",
+    "title": "H\u00f6rmander\u2013Mikhlin criterion for Schur multipliers on Schatten classes",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [
+      "annals"
+    ],
+    "submitter": "Kim Morrison",
+    "module": "LeanEval.Analysis.HormanderMikhlinSchur",
+    "holes": [
+      "HormanderMikhlinSchur.schurMultiplierNorm_le_hmsNorm"
+    ],
+    "generated_path": "generated/annals_hormander_mikhlin_schur_multipliers"
   },
   {
     "id": "annals_improved_bounds_sunflower_lemma",
@@ -964,6 +998,23 @@
       "theorem_1_2"
     ],
     "generated_path": "generated/annals_reverse_minkowski"
+  },
+  {
+    "id": "annals_shafarevich_hypersurfaces",
+    "title": "The Shafarevich conjecture for hypersurfaces in abelian varieties",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [
+      "annals"
+    ],
+    "submitter": "Kim Morrison",
+    "module": "LeanEval.AlgebraicGeometry.ShafarevichHypersurfaces",
+    "holes": [
+      "LawrenceSawin.finite_hypersurfaces"
+    ],
+    "generated_path": "generated/annals_shafarevich_hypersurfaces"
   },
   {
     "id": "annals_simplicity_conjecture",

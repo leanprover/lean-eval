@@ -1,0 +1,12 @@
+{
+  "id": "annals_hormander_mikhlin_schur_multipliers",
+  "module": "LeanEval.Analysis.HormanderMikhlinSchur",
+  "holes": [
+    {
+      "name": "HormanderMikhlinSchur.schurMultiplierNorm_le_hmsNorm",
+      "basename": "schurMultiplierNorm_le_hmsNorm",
+      "kind": "theorem",
+      "body": "/-- **Conde-Alonso, Gonz\u00e1lez-P\u00e9rez, Parcet, Tablate, Theorem A.** There is a constant `C`\ndepending only on `n` such that, for `1 < p < \u221e` and every essentially bounded symbol `M` of class\n`C^{[n/2]+1}` off the diagonal of `\u211d\u207f \u00d7 \u211d\u207f`, the Schur multiplier `S_M` satisfies\n`\u2016S_M : S_p \u2192 S_p\u2016 \u2264 C p\u00b2/(p - 1) |||M|||_HMS`. -/\ntheorem schurMultiplierNorm_le_hmsNorm (n : \u2115) :\n    \u2203 C : \u211d\u22650, \u2200 (p : \u211d\u22650\u221e) [Fact (1 \u2264 p)], 1 < p \u2192 p < \u221e \u2192\n      \u2200 (M : EuclideanSpace \u211d (Fin n) \u00d7 EuclideanSpace \u211d (Fin n) \u2192 \u2102)\n        (hM : MemLp M \u221e (volume.prod volume)),\n        ContDiffOn \u211d (n / 2 + 1 : \u2115) M {z | z.1 \u2260 z.2} \u2192\n          schurMultiplierNorm p (hM.toLp M) \u2264 C * (p ^ 2 / (p - 1)) * hmsNorm M := by\n  sorry"
+    }
+  ]
+}
