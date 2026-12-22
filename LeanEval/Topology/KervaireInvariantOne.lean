@@ -20,7 +20,9 @@ filtration at most 2 is `h₆²`. So `h₆²` survives if and only if some eleme
 We use maps of spheres and spaces in place of spectra. For `m ≥ 256` the group `π_{m+126}(𝕊ᵐ)` is
 stable. A stable factorization can be taken through finite complexes whose cells have dimension
 between `m` and `m + 128`, where maps of spaces and maps of spectra agree up to homotopy. In the
-other direction, every factorization through spaces gives one through their suspension spectra.
+other direction, a factorization through arbitrary spaces gives one through reduced suspension
+spectra, after restricting each space to the path component that the sphere lands in and
+replacing it by a CW approximation.
 
 The statement that `π_{m+126}(𝕊ᵐ)` is not zero would be weaker: that group also contains
 3-torsion.
