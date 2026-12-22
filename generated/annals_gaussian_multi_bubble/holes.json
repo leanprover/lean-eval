@@ -1,0 +1,12 @@
+{
+  "id": "annals_gaussian_multi_bubble",
+  "module": "LeanEval.Geometry.GaussianMultiBubble",
+  "holes": [
+    {
+      "name": "GaussianMultiBubble.gaussian_multi_bubble",
+      "basename": "gaussian_multi_bubble",
+      "kind": "theorem",
+      "body": "/-- **Milman\u2013Neeman, Theorems 1.1 and 1.2.** Let `2 \u2264 q \u2264 n + 1` and let `v` be a point of the\nopen simplex `int \u0394^{(q-1)}`. Then there is a simplicial `q`-cluster in `\u211d\u207f` of Gaussian measure\n`v`, and a `q`-cluster of Gaussian measure `v` has the least Gaussian perimeter among all such\nclusters if and only if it agrees up to null sets with a simplicial cluster. -/\ntheorem gaussian_multi_bubble (n q : \u2115) (hq : 2 \u2264 q) (hqn : q \u2264 n + 1) (v : Fin q \u2192 \u211d)\n    (hv : \u2200 i, 0 < v i) (hsum : \u2211 i, v i = 1) :\n    (\u2203 \u03a9 : Cluster (gaussianWeight (EuclideanSpace \u211d (Fin n))) q,\n      IsSimplicial \u03a9 \u2227 HasMeasure \u03a9 v) \u2227\n    \u2200 \u03a9 : Cluster (gaussianWeight (EuclideanSpace \u211d (Fin n))) q, HasMeasure \u03a9 v \u2192\n      (\u03a9.perimeter = isoperimetricProfile (gaussianWeight (EuclideanSpace \u211d (Fin n))) q v \u2194\n        \u2203 \u03a9', IsSimplicial \u03a9' \u2227 \u03a9.IsEquivalent \u03a9') := by\n  sorry"
+    }
+  ]
+}

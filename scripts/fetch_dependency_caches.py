@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import shlex
 import subprocess
 import sys
@@ -42,7 +43,28 @@ def manifest(path: Path) -> dict[str, dict]:
     return {p["name"].strip("«»"): p for p in data["packages"]}
 
 
-def imported_modules(project: Path) -> dict[str, list[str]]:
+def variant_exclusions(project: Path) -> tuple[Path, ...]:
+    """Sources of problems the benchmark's configuration variant does not provide.
+
+    A variant such as `stacks` cannot build its `unsupported_modules`; scanning their imports would
+    demand caches the variant cannot use. Other projects and support roles scan everything.
+    """
+    if not (project / "supported-toolchains.json").is_file():
+        return ()
+    sys.path.insert(0, str(SCRIPTS))
+    from problem_configurations import configuration_policy, current_configuration, load_problems
+    sys.path.pop(0)
+    try:
+        _, unavailable = configuration_policy(project, current_configuration(project))
+    except ValueError:
+        return ()
+    return tuple(path.resolve() for name, problem in load_problems(project).items()
+                 if problem["module"] in unavailable
+                 for path in (project.joinpath(*problem["module"].split(".")).with_suffix(".lean"),
+                              project / "generated" / name))
+
+
+def imported_modules(project: Path, excluded: tuple[Path, ...] = ()) -> dict[str, list[str]]:
     paths = []
 
     def unreadable(error: OSError) -> None:
@@ -51,6 +73,8 @@ def imported_modules(project: Path) -> dict[str, list[str]]:
     for directory, subdirs, files in os.walk(project, onerror=unreadable):
         subdirs[:] = sorted(d for d in subdirs if d not in {".lake", ".git"})
         paths.extend(str(Path(directory) / f) for f in sorted(files) if f.endswith(".lean"))
+    paths = [p for p in paths if not any(e == Path(p).resolve() or e in Path(p).resolve().parents
+                                         for e in excluded)]
     with tempfile.TemporaryDirectory(prefix="lean-eval-imports-") as temporary:
         source_list = Path(temporary) / "paths.json"
         source_list.write_text(json.dumps(paths), encoding="utf-8")
@@ -93,7 +117,7 @@ def prepare(project: Path, restore: bool) -> dict[str, str]:
         print("fetch_dependency_caches: no supported packages in the manifest; nothing to fetch",
               file=sys.stderr)
         return {}
-    modules = imported_modules(project)
+    modules = imported_modules(project, variant_exclusions(project))
     for module, parts in list(modules.items()):
         library = next((lib for lib in available if belongs(module, lib)), None)
         if library is None:
@@ -179,6 +203,16 @@ def prepare(project: Path, restore: bool) -> dict[str, str]:
                    "--repo", library.repo, "--package", library.package,
                    "--rev", packages[library.package]["rev"], "--mappings-only"], project, env, 3)
         if restore:
+            # leantar's recursive decoder needs more than the usual 8 MiB for
+            # TauCeti.Algebra.Lie.F4.ModularLattice on Lean 4.37.0-rc1.
+            # Raise only this helper's soft limit; Lake and its extractor inherit
+            # it. Respect a finite hard limit and never lower a larger allowance.
+            soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+            stack = 64 * 1024 * 1024
+            if hard != resource.RLIM_INFINITY:
+                stack = min(stack, hard)
+            if soft != resource.RLIM_INFINITY and soft < stack:
+                resource.setrlimit(resource.RLIMIT_STACK, (stack, hard))
             targets = sorted({m for m in modules if any(belongs(m, lib) for lib in needed)})
             print(f"fetch_dependency_caches: restoring {len(targets)} imported library module(s) "
                   "and their dependencies", file=sys.stderr)
