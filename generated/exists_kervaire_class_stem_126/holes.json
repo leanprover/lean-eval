@@ -1,0 +1,12 @@
+{
+  "id": "exists_kervaire_class_stem_126",
+  "module": "LeanEval.Topology.KervaireInvariantOne",
+  "holes": [
+    {
+      "name": "LeanEval.Topology.KervaireInvariantOne.exists_kervaire_class_stem_126",
+      "basename": "exists_kervaire_class_stem_126",
+      "kind": "theorem",
+      "body": "/-- **The Kervaire class `\u03b8\u2086` exists** (Lin\u2013Wang\u2013Xu). In the stable range there is a map\n`\ud835\udd4a\u1d50\u207a\u00b9\u00b2\u2076 \u2192 \ud835\udd4a\u1d50` which is not homotopic to a composite of three maps that are zero on mod 2\nhomology. Equivalently, `h\u2086\u00b2` survives the Adams spectral sequence. -/\ntheorem exists_kervaire_class_stem_126 (m : \u2115) (hm : 256 \u2264 m) :\n    \u2203 f : C(Metric.sphere (0 : EuclideanSpace \u211d (Fin (m + 126 + 1))) 1,\n        Metric.sphere (0 : EuclideanSpace \u211d (Fin (m + 1))) 1),\n      \u00ac AdamsFiltrationAtLeast 3 f := by\n  sorry"
+    }
+  ]
+}

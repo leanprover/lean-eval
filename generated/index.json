@@ -2413,6 +2413,21 @@
     "generated_path": "generated/exists_complementary_polynomial_on_unit_circle"
   },
   {
+    "id": "exists_kervaire_class_stem_126",
+    "title": "Lin\u2013Wang\u2013Xu: the Kervaire class in the 126-stem exists",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "Konrad V\u00f6lkel",
+    "module": "LeanEval.Topology.KervaireInvariantOne",
+    "holes": [
+      "exists_kervaire_class_stem_126"
+    ],
+    "generated_path": "generated/exists_kervaire_class_stem_126"
+  },
+  {
     "id": "exists_nonisotopic_knots",
     "title": "Existence of a non-isotopic pair of oriented knots",
     "group": "formalization-evaluation",
