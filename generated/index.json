@@ -3106,6 +3106,21 @@
     "generated_path": "generated/hadwiger"
   },
   {
+    "id": "haiman_n_factorial",
+    "title": "Haiman's n! theorem for Garsia\u2013Haiman modules",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "Edward Lockhart",
+    "module": "LeanEval.RepresentationTheory.HaimanNFactorial",
+    "holes": [
+      "haiman_n_factorial"
+    ],
+    "generated_path": "generated/haiman_n_factorial"
+  },
+  {
     "id": "halmos_generic_weak_mixing",
     "title": "Halmos's generic weak-mixing theorem",
     "group": "formalization-evaluation",

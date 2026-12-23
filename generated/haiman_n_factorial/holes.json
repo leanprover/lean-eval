@@ -1,0 +1,12 @@
+{
+  "id": "haiman_n_factorial",
+  "module": "LeanEval.RepresentationTheory.HaimanNFactorial",
+  "holes": [
+    {
+      "name": "LeanEval.RepresentationTheory.haiman_n_factorial",
+      "basename": "haiman_n_factorial",
+      "kind": "theorem",
+      "body": "/-- **Haiman's $n!$ theorem for Garsia\u2013Haiman modules.** For every Young diagram\n$\\mu$ of size $n = |\\mu|$ and every enumeration $e$ of its cells, the Garsia\u2013Haiman\nmodule $H_\\mu$ with the diagonal $S_n$-action is isomorphic as a $\\mathbb{Q}[S_n]$-representation\nto the left regular representation of $S_n$ (in particular, $\\dim_{\\mathbb{Q}} H_\\mu = n!$). -/\ntheorem haiman_n_factorial (\u03bc : YoungDiagram) (e : Fin \u03bc.card \u2243 \u03bc) :\n    Nonempty ((HaimanNFactorial.garsiaHaimanRep \u03bc e).Equiv\n      (Representation.leftRegular \u211a (Equiv.Perm (Fin \u03bc.card)))) := by\n  sorry"
+    }
+  ]
+}
