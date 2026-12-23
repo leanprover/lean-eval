@@ -1,0 +1,12 @@
+{
+  "id": "annals_shafarevich_hypersurfaces",
+  "module": "LeanEval.AlgebraicGeometry.ShafarevichHypersurfaces",
+  "holes": [
+    {
+      "name": "LawrenceSawin.finite_hypersurfaces",
+      "basename": "finite_hypersurfaces",
+      "kind": "theorem",
+      "body": "/-- **Lawrence\u2013Sawin, Theorem 1.1.** Let `S` be a finite set of primes of a number field `K`, `A`\nan abelian variety of dimension at least `4` over `K` with a model `\ud835\udc9c` over the `S`-integers that\nis an abelian scheme, and `L` an ample class in `Pic(A)`. There is a finite set `T` of closed\nsubschemes of `A` such that every smooth hypersurface `H \u2286 A` with the N\u00e9ron\u2013Severi class of `L`\nand with good reduction outside `S` is a translate of a member of `T` by a point of `A(K)`. -/\ntheorem finite_hypersurfaces {K : Type} [Field K] [NumberField K]\n    (S : Set (HeightOneSpectrum (\ud835\udcde K))) (hS : S.Finite)\n    (A : AbelianVariety K) (hA : 4 \u2264 A.dim)\n    (\ud835\udc9c : AbelianScheme (Spec (.of (S.integer K))))\n    (e : (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap (S.integer K) K)))).obj\n      \ud835\udc9c.toOver \u2245 A.toOver)\n    (L : LineBundleClass A.toScheme) (hL : L.IsAmple) :\n    \u2203 T : Set A.toScheme.IdealSheafData, T.Finite \u2227\n      \u2200 (H : A.toScheme.IdealSheafData) (hH : H.IsEffectiveCartier),\n        Smooth (H.subscheme\u03b9 \u226b A.toOver.hom) \u2192\n        hypersurfaceClass hH = TauCeti.GroupScheme.MumfordQuotient.mk L \u2192\n        H.HasGoodReduction \ud835\udc9c.toOver.hom (e.inv.left \u226b pullback.fst _ _) \u2192\n        \u2203 H\u2080 \u2208 T, \u2203 x : \ud835\udfd9_ (Over (Spec (.of K))) \u27f6 A.toOver,\n          H = H\u2080.comap (TauCeti.leftTranslation x).hom.left := by\n  sorry"
+    }
+  ]
+}
