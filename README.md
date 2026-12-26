@@ -40,12 +40,13 @@ The currently available configurations in `supported-toolchains.json` are:
 | --- | --- | --- | --- |
 | `stable` | `v4.37.0` | `b19a33db` | `8da081f3` |
 | `previous-stable` | `v4.36.0` | `fc4f59e5` | `d91980bd` |
-| `rc` | `v4.38.0-rc2` | `3b556f81` | `234714a1` |
-| `latest` (default) | `v4.38.0-rc2` | `3b556f81` | `234714a1` |
+| `rc` | `v4.38.0-rc2` | `3b556f81` | `f4d86a5a` |
+| `latest` (default) | `v4.38.0-rc2` | `3b556f81` | `f4d86a5a` |
 
 `stable` uses the TauCeti `v4.37.0` release commit and its exact Mathlib
-snapshot (Mathlib's `v4.37.0`). `rc` and `latest` use the TauCeti
-`v4.38.0-rc2` release commit and its exact Mathlib snapshot. `previous-stable`
+snapshot (Mathlib's `v4.37.0`). `rc` and `latest` use a TauCeti
+commit later than its `v4.38.0-rc2` release, with the same Lean toolchain and
+Mathlib snapshot. `previous-stable`
 retains the previously supported 4.36.0 pins. The superseded `v4.37.0-rc2` snapshot and the
 4.35.0 configurations, including the `stacks` library variant, are retired from
 new evaluations.

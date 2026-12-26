@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.MetricSpace.HolderNorm
-import TauCeti.Dynamics.Entropy.Pressure.Flow.Equilibrium
+import TauCeti.Dynamics.Entropy.Pressure.Flow
+import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
+import TauCeti.Dynamics.Flow.InvariantProbabilities.Basic
 import TauCeti.Dynamics.Flow.TopologicalMixing
 import TauCeti.Dynamics.HyperbolicSet.Flow.Basic
 import EvalTools.Markers
@@ -27,7 +29,7 @@ respect to the equilibrium measure of any Hölder potential and all Hölder test
   Ceti's `TauCeti.IsAnosovFlow`, for the norms of the Riemannian metric.
 * Hölder functions are Hölder for the Riemannian distance (Mathlib's `MemHolder`). It suffices
   to take exponents in `(0, 1]`, since `C^β ⊆ C^{β'}` for `β' ≤ β`.
-* An equilibrium measure of a continuous potential `F` is Tau Ceti's
+* An equilibrium measure of a continuous potential `F` is defined as in Tau Ceti's
   `Flow.IsFlowEquilibriumState`: a flow-invariant probability whose time-one entropy plus mean
   of `F` equals the topological pressure of `F`.
 * Topological mixing is Tau Ceti's `Flow.IsTopologicallyMixing`: for nonempty open `U`, `V`, the
@@ -57,6 +59,16 @@ def IsExponentiallyMixingHolder {X : Type*} [PseudoEMetricSpace X] [MeasurableSp
           (∫ x, A x ∂(ν : Measure X)) * ∫ x, B x ∂(ν : Measure X)| <
         C * Real.exp (-(κ * t))
 
+/-- An equilibrium measure of the potential `F`: a flow-invariant probability whose time-one entropy
+plus mean potential equals the flow's topological pressure. This is Tau Ceti's
+`Flow.IsFlowEquilibriumState`, restated because its module has a different name in the supported
+Tau Ceti versions. -/
+def IsEquilibriumMeasure {X : Type*} [UniformSpace X] [MeasurableSpace X]
+    (g : Flow ℝ X) (F : C(X, ℝ)) (ν : ProbabilityMeasure X) : Prop :=
+  ν ∈ g.flowInvariantProbabilities ∧
+    (measureEntropy (ν : Measure X) (g 1) : EReal) + (∫ x, F x ∂(ν : Measure X)) =
+      flowTopologicalPressure g F
+
 /-- **Tsujii–Zhang, Theorem 1.1, (1) ⇒ (2).** A topologically mixing `C^∞` Anosov flow `g` on a
 compact three-dimensional Riemannian manifold `M` is exponentially mixing, for Hölder test
 functions, with respect to every equilibrium measure of every Hölder potential `F`. -/
@@ -71,7 +83,7 @@ theorem exponentially_mixing {M : Type*} [EMetricSpace M] [CompactSpace M]
       (Function.uncurry g.toFun))
     (hAnosov : IsAnosovFlow 𝓘(ℝ, Model) g) (hmix : g.IsTopologicallyMixing)
     (θ : ℝ≥0) (hθ : 0 < θ) (F : C(M, ℝ)) (hF : MemHolder θ F)
-    (ν : ProbabilityMeasure M) (hν : Flow.IsFlowEquilibriumState g F ν) :
+    (ν : ProbabilityMeasure M) (hν : IsEquilibriumMeasure g F ν) :
     IsExponentiallyMixingHolder g ν := by
   sorry
 
