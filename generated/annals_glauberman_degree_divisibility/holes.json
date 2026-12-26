@@ -1,0 +1,12 @@
+{
+  "id": "annals_glauberman_degree_divisibility",
+  "module": "LeanEval.RepresentationTheory.GlaubermanDegreeDivisibility",
+  "holes": [
+    {
+      "name": "HartleyTurullGeck.glauberman_degree_divisibility",
+      "basename": "glauberman_degree_divisibility",
+      "kind": "theorem",
+      "body": "/-- **Hartley\u2013Turull, Geck: Glauberman degree-divisibility.** Let a finite solvable group `S` act by\nautomorphisms on a finite group `\u0393` of order coprime to `|S|`. If the `S`-invariant irreducible\ncharacter `\u03b8` of `\u0393` and the irreducible character `\u03b8'` of `C_\u0393(S)` correspond to each other under\nthe Glauberman correspondence, then `\u03b8'(1)` divides `\u03b8(1)`. -/\ntheorem glauberman_degree_divisibility (\u0393 S : Type) [Group \u0393] [Finite \u0393] [Group S] [Finite S]\n    [Group.IsSolvable S] [MulDistribMulAction S \u0393] (hcop : (Nat.card \u0393).Coprime (Nat.card S))\n    (s : GroupCompositionSeries S)\n    (\u03b8 : \u0393 \u2192 \u2102) (h\u03b8 : \u03b8 \u2208 invariantIrreducibleCharacters \u2102 S \u0393)\n    (\u03b8' : FixedPoints.subgroup S \u0393 \u2192 \u2102)\n    (h\u03b8' : \u03b8' \u2208 irreducibleCharacters \u2102 (FixedPoints.subgroup S \u0393))\n    (hcorr : s.glaubermanLift \u03b8' = \u03b8) :\n    \u2203 q : \u2115, \u03b8 1 = q * \u03b8' 1 := by\n  sorry"
+    }
+  ]
+}

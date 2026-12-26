@@ -520,6 +520,23 @@
     "generated_path": "generated/annals_gaussian_multi_bubble"
   },
   {
+    "id": "annals_glauberman_degree_divisibility",
+    "title": "Glauberman degree-divisibility",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [
+      "annals"
+    ],
+    "submitter": "Kim Morrison",
+    "module": "LeanEval.RepresentationTheory.GlaubermanDegreeDivisibility",
+    "holes": [
+      "HartleyTurullGeck.glauberman_degree_divisibility"
+    ],
+    "generated_path": "generated/annals_glauberman_degree_divisibility"
+  },
+  {
     "id": "annals_good_lt_codes",
     "title": "Good Locally Testable Codes",
     "group": "formalization-evaluation",
