@@ -16,6 +16,6 @@ on a finite group Γ of coprime order. If an S-invariant irreducible complex cha
 irreducible character θ* of the fixed subgroup C_Γ(S) correspond to each other, then θ*(1) divides
 θ(1). The correspondence is `TauCeti.GroupCompositionSeries.glaubermanLift`, Glauberman's
 construction along a composition series of S, in the direction from θ* to θ. Hartley and Turull
-reduced the theorem to a congruence condition on Green functions of finite groups of Lie type, which
-the paper proves; that condition is not part of the statement.
+reduced the theorem to a congruence condition on Green functions of finite groups of Lie type, whose
+proof the paper completes; that condition is not part of the statement.
 """

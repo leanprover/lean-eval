@@ -18,7 +18,8 @@ other, then `θ*(1)` divides `θ(1)`.
 
 Hartley and Turull (J. reine angew. Math. 451 (1994), Theorem A) reduced this, using the
 classification of finite simple groups, to a congruence condition on the Green functions of finite
-groups of Lie type. The paper proves that condition, which is not part of the statement below.
+groups of Lie type. The paper completes the proof of that condition, which is not part of the
+statement below.
 
 ## Conventions
 
@@ -28,8 +29,8 @@ groups of Lie type. The paper proves that condition, which is not part of the st
 * The correspondence is Glauberman's construction in the direction `θ* ↦ θ`, Tau Ceti's
   `TauCeti.GroupCompositionSeries.glaubermanLift`. It goes down a composition series of `S`, whose
   factors are cyclic of prime order, and applies the inverse of the correspondence for a cyclic
-  group at each step. The resulting bijection does not depend on the series, and the theorem is
-  stated for every series.
+  group at each step. Glauberman (1968) shows that the lift does not depend on the series and maps
+  `Irr(C_Γ(S))` onto `Irr_S(Γ)`; the theorem is stated for every series.
 * The degrees `θ(1)` and `θ*(1)` are complex numbers that are positive integers, so divisibility is
   stated with a natural number as quotient.
 -/
