@@ -1,0 +1,21 @@
+id = "annals_glauberman_degree_divisibility"
+title = "Glauberman degree-divisibility"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = ["annals"]
+module = "LeanEval.RepresentationTheory.GlaubermanDegreeDivisibility"
+holes = ["HartleyTurullGeck.glauberman_degree_divisibility"]
+supported_configurations = ["latest", "rc", "stable"]
+submitter = "Kim Morrison"
+source = "M. Geck, `Green functions and Glauberman degree-divisibility`, Annals of Math, 192 (1) 2020, 229–249, https://doi.org/10.4007/annals.2020.192.1.4 (arXiv:1904.04586). §1, Glauberman degree-divisibility."
+notes = """
+Stated against Tau Ceti's Glauberman correspondence. A finite solvable group S acts by automorphisms
+on a finite group Γ of coprime order. If an S-invariant irreducible complex character θ of Γ and an
+irreducible character θ* of the fixed subgroup C_Γ(S) correspond to each other, then θ*(1) divides
+θ(1). The correspondence is `TauCeti.GroupCompositionSeries.glaubermanLift`, Glauberman's
+construction along a composition series of S, in the direction from θ* to θ. Hartley and Turull
+reduced the theorem to a congruence condition on Green functions of finite groups of Lie type, which
+the paper proves; that condition is not part of the statement.
+"""
