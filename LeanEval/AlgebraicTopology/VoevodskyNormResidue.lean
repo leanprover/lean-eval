@@ -200,10 +200,12 @@ noncomputable def toTateTwistOne (m : ℕ) :
       rw [PiTensorProduct.subsingletonEquiv_symm_apply',
         PiTensorProduct.subsingletonEquiv_symm_apply', tateTwist_smul_tprod])
 
+-- Mathlib renames `ContinuousCohomology.map` to `resMap`; the supported versions share the old name.
+set_option linter.deprecated false in
 /-- Degree-$1$ Kummer class in $H_{\mathrm{cont}}^1(G_F, \mu_m^{\otimes 1})$. -/
 noncomputable def kummerClassOne (m : ℕ) (hm : IsUnit (m : F)) (u : Fˣ) :
     continuousCohomology 1 (tateTwistRep F m 1) :=
-  (TauCeti.ContinuousCohomology.coeffMap (toTateTwistOne F m) 1).hom
+  (ContinuousCohomology.map (ContinuousMonoidHom.id _) (toTateTwistOne F m) 1).hom
     (Multiplicative.toAdd (TauCeti.kummerMapCanonical F m hm u))
 
 /-- The iterated cup product $\kappa(u_0) \smile \cdots \smile \kappa(u_{n-1}) \in
