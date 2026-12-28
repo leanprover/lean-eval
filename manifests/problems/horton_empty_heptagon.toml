@@ -1,0 +1,17 @@
+id = "horton_empty_heptagon"
+title = "Horton's sets with no empty convex heptagons (Erdős Problem 216)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.ConvexGeometry.HortonEmptyHeptagon"
+holes = ["horton_empty_heptagon"]
+submitter = "C. M. Hong (OrchestrationAI.com)"
+source = "J. D. Horton, Sets with No Empty Convex 7-Gons, Canadian Mathematical Bulletin 26 (1983), no. 4, 482–484, https://doi.org/10.4153/CMB-1983-077-8. Related problem: https://www.erdosproblems.com/216."
+notes = """
+The target is the exact power-of-two construction stated on page 482 of the original paper, not the full determination of all empty-polygon Ramsey numbers. In general position, a nonvertex point on the boundary of a polygon would be collinear with two vertices, so the closed-hull condition is equivalent to the usual interior-empty condition. The determinant is zero exactly for collinear triples. The problem uses only Mathlib geometry and finite sets. The related formal statement in google-deepmind/formal-conjectures (ErdosProblems/216.lean, variant horton) concerns the same negative result but is not imported here.
+"""
+informal_solution = """
+Horton constructs 2^k points by placing each integer index on the horizontal axis and taking its reversed binary digits as the digits of its vertical coordinate in base 2^k+1. This makes the odd and even classes separated by lines through pairs in the opposite class and recursively affinely similar to smaller copies. The proof reduces an empty convex polygon to one intersecting both classes. Horton's digit comparison then forces the ordinate of every intermediate point in a class to be below both endpoints (or, by reflection, above both endpoints in the upper class), ruling out four vertices from either class. Thus an empty convex polygon can have at most six vertices. See the complete argument on pages 482–483.
+"""
