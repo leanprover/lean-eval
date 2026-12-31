@@ -1,0 +1,17 @@
+id = "diagonal_ramsey_exponential_improvement"
+title = "Exponential improvement for diagonal Ramsey numbers"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.DiagonalRamseyExponential"
+holes = ["diagonal_ramsey_exponential_improvement"]
+submitter = "AIandLabor"
+source = "M. Campos, S. Griffiths, R. Morris, and J. Sahasrabudhe, An exponential improvement for diagonal Ramsey, arXiv:2303.09521 (2023/2026), Theorem 1.1, https://arxiv.org/abs/2303.09521."
+notes = """
+Theorem 1.1 of Campos, Griffiths, Morris, and Sahasrabudhe: there exists ε > 0 such that R(k) ≤ (4 - ε)^k for all sufficiently large k, giving the first exponential improvement over the 1935 Erdős–Szekeres bound R(k) ≤ 4^k. Following LeanEval.Combinatorics.Ramsey, a 2-colouring of K_n is encoded as a SimpleGraph on Fin n, with red edges in G and blue edges in Gᶜ, so ¬ G.CliqueFree k ∨ ¬ Gᶜ.CliqueFree k expresses the presence of a monochromatic k-clique. The statement asks for existence of some ε > 0 rather than a specific constant (the paper proves ε = 2^(-7), later improved by Gupta–Ndiaye–Norin–Wei).
+"""
+informal_solution = """
+Campos, Griffiths, Morris, and Sahasrabudhe introduce the 'book algorithm' to build a large monochromatic book (a clique A together with a large common neighbourhood B in one colour) inside any 2-colouring of K_n with no monochromatic K_k. By interleaving density-boost steps (keeping track of red density p in a bipartite reservoir X × Y) with degree-regularization steps, they show that the red density cannot drop too quickly without creating a large blue clique, beating the 4^k Erdős–Szekeres recursion by an exponential factor (4 - ε)^k for ε = 2^(-7).
+"""
