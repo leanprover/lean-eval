@@ -4,11 +4,13 @@ import EvalTools.Markers
 /-!
 # Deterministic nonbipartite Ramanujan graphs in every fixed degree
 
-A simple `d`-regular graph is Ramanujan when every adjacency eigenvalue other
-than the trivial eigenvalue `d` has absolute value at most `2 * √(d - 1)`.
-Huang, McKenzie and Yau (2024) proved that nonbipartite Ramanujan graphs exist
-for every fixed degree `d ≥ 3` and every sufficiently large order, by showing
-that a positive proportion of random `d`-regular graphs are Ramanujan.
+A simple `d`-regular graph is Ramanujan when every adjacency eigenvalue on the
+orthogonal complement of the constant vector has absolute value at most
+`2 * √(d - 1)`. Huang, McKenzie and Yau (2024) proved that nonbipartite
+Ramanujan graphs exist for every fixed degree `d ≥ 3` and every sufficiently
+large order `n` with `d * n` even, by showing that a positive proportion of
+random `d`-regular graphs are Ramanujan; a continuity argument gives the same
+for the strict bound.
 
 The statement below is the existence consequence of a deterministic
 construction: for every fixed `d ≥ 3` and every sufficiently large even order
