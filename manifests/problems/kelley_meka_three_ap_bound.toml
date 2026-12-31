@@ -1,0 +1,17 @@
+id = "kelley_meka_three_ap_bound"
+title = "Kelley–Meka bound for sets without 3-term arithmetic progressions"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.KelleyMekaThreeAP"
+holes = ["kelley_meka_three_ap_bound"]
+submitter = "AIandLabor"
+source = "Z. Kelley and R. Meka, Strong bounds for 3-progressions, Proc. 64th IEEE FOCS (2023), arXiv:2302.05537, Theorem 1.1, https://arxiv.org/abs/2302.05537."
+notes = """
+Theorem 1.1 of Kelley and Meka: there exist absolute constants β > 0 and c > 0 such that for all sufficiently large N, every subset A ⊆ {1, ..., N} containing no nontrivial 3-term arithmetic progression (a, a + d, a + 2d with d > 0) satisfies |A| ≤ N · exp(-c (log N)^β). The paper establishes β = 1/12 (later improved to β = 1/9 by Bloom and Sisask); the statement here follows Theorem 1.1 in asking for some absolute exponent β > 0. The threshold N₀ avoids the trivial edge case N = 2 where A = {1, 2} has density 1 and no 3-AP. Mathlib has Roth's qualitative 3-AP theorem (roth_3ap_theorem_nat) but not the Kelley–Meka quasi-polynomial bound.
+"""
+informal_solution = """
+Kelley and Meka replace the traditional Fourier-analytic L^2 density increment with an L^p-sifting and physical-space almost-periodicity argument. Starting from a 3-AP-free set A of density α, they use a spectral positivity argument on higher moments of the balanced function 1_A - α to find a low-codimension Bohr set (or subspace in the finite-field model) where A has a large density increment, via a sifting step inspired by Schoen–Sisask almost-periodicity. Iterating the density increment O((log(1/α))^11) times yields α ≤ exp(-c (log N)^(1/12)).
+"""
