@@ -11,8 +11,8 @@ with minimum out-degree at least `d` is bounded below by the directed Moore boun
 
 For `d, k ≥ 2`, no digraph achieves the directed Moore bound (Plesník–Znám 1974; Bridges–Toueg
 1980). A `k`-geodetic digraph of minimum out-degree `d` and order `M(d, k) + 1` is called an
-*excess-one* (or `(d, k; +1)`-) digraph. Extending earlier non-existence results for `d = 2` and
-`k ≤ 4`, Slobodan Filipovski, Arnau Messegué, Josep M. Miret, and James Tuite proved that no
+*excess-one* (or `(d, k; +1)`-) digraph. Extending earlier non-existence results for `d = 2` (Sillasen 2014)
+and, separately, for `k ≤ 4` (Miller, Miret and Sillasen 2018; Tuite 2024), Slobodan Filipovski, Arnau Messegué, Josep M. Miret, and James Tuite proved that no
 excess-one digraphs exist for any `d ≥ 2` and `k ≥ 2`.
 
 ## Reference
@@ -20,6 +20,8 @@ excess-one digraphs exist for any `d ≥ 2` and `k ≥ 2`.
   *There are no excess one digraphs*,
   arXiv:2512.02827v1 (2 December 2025).
 -/
+
+set_option autoImplicit false
 
 namespace NoExcessOneDigraphs
 
