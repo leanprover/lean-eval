@@ -1,0 +1,17 @@
+id = "primes_of_form_p_sq_plus_n_q_sq"
+title = "Primes of the form p^2 + n q^2"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.PrimesOfFormPSqPlusNQSq"
+holes = ["primes_of_form_p_sq_plus_n_q_sq"]
+submitter = "AIandLabor"
+source = "B. Green and M. Sawhney, Primes of the form p^2 + nq^2, arXiv:2410.04189 (2024/2025), Theorem 1.1, https://arxiv.org/abs/2410.04189."
+notes = """
+Infinitude consequence of Theorem 1.1 of Green and Sawhney. For every positive integer n with n ≡ 0 or n ≡ 4 (mod 6), there are infinitely many primes r of the form p^2 + n q^2 where both p and q are prime. The congruence condition n ≡ 0, 4 (mod 6) is exact: n must be even so p^2 + n q^2 can be odd for odd primes p, q, and n ≢ 2 (mod 3) so p^2 + n q^2 is not forced to be divisible by 3 when 3 ∤ p, q. In particular, n = 4 resolves the Gaussian primes conjecture of Friedlander and Iwaniec. The benchmark asks for the infinitude statement rather than the full weighted asymptotic with smooth cutoff W.
+"""
+informal_solution = """
+Green and Sawhney establish an asymptotic formula for the weighted sum ∑_{x,y} Λ(x) Λ(y) Λ(x^2 + n y^2) W(x/N, y/N) via Type I and Type II sums in the imaginary quadratic field ℚ(√(-n)). The main innovation in the Type II estimate uses quantitative inverse theorems for Gowers norms (following Leng–Sah–Sawhney) and rough-number majorants in the ring of integers of ℚ(√(-n)), showing that the main term κ_n N^2 ∫ W has strictly positive singular series κ_n > 0 whenever n > 0 and n ≡ 0, 4 (mod 6).
+"""
