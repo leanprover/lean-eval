@@ -1,0 +1,12 @@
+{
+  "id": "deterministic_nonbipartite_ramanujan_graphs",
+  "module": "LeanEval.Combinatorics.NonbipartiteRamanujanGraphs",
+  "holes": [
+    {
+      "name": "LeanEval.Combinatorics.NonbipartiteRamanujanGraphs.deterministic_nonbipartite_ramanujan_graphs",
+      "basename": "deterministic_nonbipartite_ramanujan_graphs",
+      "kind": "theorem",
+      "body": "/-- **Nonbipartite Ramanujan graphs in every fixed degree** (Theorem 1.1,\nexistence form). For every integer `d \u2265 3` there is a threshold `n\u2080` such that\nevery even `n \u2265 n\u2080` carries a simple connected `d`-regular nonbipartite graph\nwhose adjacency eigenvalues are either `d` or lie strictly between\n`-2 * \u221a(d - 1)` and `2 * \u221a(d - 1)`. -/\ntheorem deterministic_nonbipartite_ramanujan_graphs (d : \u2115) (hd : 3 \u2264 d) :\n    \u2203 n\u2080 : \u2115, \u2200 n : \u2115, n\u2080 \u2264 n \u2192 Even n \u2192\n      \u2203 G : SimpleGraph (Fin n),\n        G.Connected \u2227\n        G.IsRegularOfDegree d \u2227\n        \u00ac G.IsBipartite \u2227\n        \u2200 i : Fin n,\n          (G.isHermitian_adjMatrix \u211d).eigenvalues i = (d : \u211d) \u2228\n            (-2 * Real.sqrt ((d : \u211d) - 1) < (G.isHermitian_adjMatrix \u211d).eigenvalues i \u2227\n              (G.isHermitian_adjMatrix \u211d).eigenvalues i < 2 * Real.sqrt ((d : \u211d) - 1)) := by\n  sorry"
+    }
+  ]
+}

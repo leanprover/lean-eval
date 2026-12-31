@@ -1,0 +1,12 @@
+{
+  "id": "binary_shuffle_squares",
+  "module": "LeanEval.Combinatorics.BinaryShuffleSquares",
+  "holes": [
+    {
+      "name": "BinaryShuffleSquares.binary_shuffle_squares_asymptotic",
+      "basename": "binary_shuffle_squares_asymptotic",
+      "kind": "theorem",
+      "body": "/-- **He\u2013Post (2025), Theorem 1.2**: The number of binary shuffle squares of length `2 * n`\nsatisfies `|\ud835\udcae\u2082(n)| = (1 / 2 - o(n ^ (-1 / 15))) * 2 ^ (2 * n)` as `n \u2192 \u221e`, i.e.,\n`n ^ (1 / 15) * (1 / 2 - |\ud835\udcae\u2082(n)| / 2 ^ (2 * n)) \u2192 0` as `n \u2192 \u221e`. -/\ntheorem binary_shuffle_squares_asymptotic :\n    Tendsto\n      (fun n : \u2115 =>\n        (n : \u211d) ^ ((1 : \u211d) / 15) *\n          ((1 : \u211d) / 2 - (binaryShuffleSquareCount n : \u211d) / (2 : \u211d) ^ (2 * n)))\n      atTop (\ud835\udcdd 0) := by\n  sorry"
+    }
+  ]
+}

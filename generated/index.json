@@ -1521,6 +1521,21 @@
     "generated_path": "generated/bigelow_krammer_braid_linearity"
   },
   {
+    "id": "binary_shuffle_squares",
+    "title": "He\u2013Post: asymptotically half of binary words are shuffle squares",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.BinaryShuffleSquares",
+    "holes": [
+      "BinaryShuffleSquares.binary_shuffle_squares_asymptotic"
+    ],
+    "generated_path": "generated/binary_shuffle_squares"
+  },
+  {
     "id": "boone_higman_embedding",
     "title": "Boone\u2013Higman theorem (easy direction)",
     "group": "formalization-evaluation",
@@ -2172,6 +2187,21 @@
       "keevash_sah_sawhney"
     ],
     "generated_path": "generated/designs_exist"
+  },
+  {
+    "id": "deterministic_nonbipartite_ramanujan_graphs",
+    "title": "Deterministic nonbipartite Ramanujan graphs in every fixed degree",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.NonbipartiteRamanujanGraphs",
+    "holes": [
+      "deterministic_nonbipartite_ramanujan_graphs"
+    ],
+    "generated_path": "generated/deterministic_nonbipartite_ramanujan_graphs"
   },
   {
     "id": "dimitrov",
@@ -3756,6 +3786,21 @@
     "generated_path": "generated/kronheimer_mrowka_property_p"
   },
   {
+    "id": "kttt_free_independent_set",
+    "title": "Dhawan\u2013Janzer\u2013Methuku: independent sets in K_{t,t,t}-free graphs",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.KtttFreeIndependentSet",
+    "holes": [
+      "KtttFreeIndependentSet.kttt_free_independent_set"
+    ],
+    "generated_path": "generated/kttt_free_independent_set"
+  },
+  {
     "id": "landsberg_schaar",
     "title": "The Landsberg\u2013Schaar relation",
     "group": "formalization-evaluation",
@@ -4359,6 +4404,21 @@
     "generated_path": "generated/nikolov_segal"
   },
   {
+    "id": "no_excess_one_digraphs",
+    "title": "Filipovski\u2013Messegu\u00e9\u2013Miret\u2013Tuite: there are no excess-one digraphs",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.NoExcessOneDigraphs",
+    "holes": [
+      "NoExcessOneDigraphs.no_excess_one_digraphs"
+    ],
+    "generated_path": "generated/no_excess_one_digraphs"
+  },
+  {
     "id": "noncomputable_hole_example",
     "title": "noncomputable-hole minimal example",
     "group": "formalization-evaluation",
@@ -4870,6 +4930,21 @@
       "posSemidef_map_exp"
     ],
     "generated_path": "generated/posSemidef_map_exp"
+  },
+  {
+    "id": "primes_of_form_p_sq_plus_n_q_sq",
+    "title": "Primes of the form p^2 + n q^2",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.PrimesOfFormPSqPlusNQSq",
+    "holes": [
+      "primes_of_form_p_sq_plus_n_q_sq"
+    ],
+    "generated_path": "generated/primes_of_form_p_sq_plus_n_q_sq"
   },
   {
     "id": "q_tspp",
@@ -5923,6 +5998,21 @@
       "weak_goldbach"
     ],
     "generated_path": "generated/weak_goldbach"
+  },
+  {
+    "id": "weak_inhomogeneous_duffin_schaeffer",
+    "title": "Weak inhomogeneous Duffin\u2013Schaeffer conjecture",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.WeakInhomogeneousDuffinSchaeffer",
+    "holes": [
+      "weak_inhomogeneous_duffin_schaeffer"
+    ],
+    "generated_path": "generated/weak_inhomogeneous_duffin_schaeffer"
   },
   {
     "id": "weak_morse_inequality",

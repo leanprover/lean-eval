@@ -1,0 +1,12 @@
+{
+  "id": "weak_inhomogeneous_duffin_schaeffer",
+  "module": "LeanEval.NumberTheory.WeakInhomogeneousDuffinSchaeffer",
+  "holes": [
+    {
+      "name": "LeanEval.NumberTheory.WeakInhomogeneousDuffinSchaeffer.weak_inhomogeneous_duffin_schaeffer",
+      "basename": "weak_inhomogeneous_duffin_schaeffer",
+      "kind": "theorem",
+      "body": "/-- **Weak inhomogeneous Duffin\u2013Schaeffer** (Theorem 1.1). Fix `\u03b3 : \u211d` and a\nnonnegative `\u03c8 : \u2115 \u2192 \u211d`. If `\u2211_{q \u2265 1} \u03c6(q) \u03c8(q) / q` diverges, then for\nLebesgue-almost every `x : \u211d` there are infinitely many positive integers `q`\nwith `\u2016q x - \u03b3\u2016 < \u03c8(q)`. -/\ntheorem weak_inhomogeneous_duffin_schaeffer (\u03b3 : \u211d) (\u03c8 : \u2115 \u2192 \u211d) (h\u03c8 : \u2200 q, 0 \u2264 \u03c8 q)\n    (hdiv : \u00ac Summable (fun q : \u2115 =>\n      if q = 0 then 0 else (Nat.totient q : \u211d) * \u03c8 q / (q : \u211d))) :\n    \u2200\u1d50 x \u2202(volume : Measure \u211d),\n      {q : \u2115 | 1 \u2264 q \u2227 nearestIntegerDist ((q : \u211d) * x - \u03b3) < \u03c8 q}.Infinite := by\n  sorry"
+    }
+  ]
+}

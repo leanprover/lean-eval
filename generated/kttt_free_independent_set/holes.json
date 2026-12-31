@@ -1,0 +1,12 @@
+{
+  "id": "kttt_free_independent_set",
+  "module": "LeanEval.Combinatorics.KtttFreeIndependentSet",
+  "holes": [
+    {
+      "name": "KtttFreeIndependentSet.kttt_free_independent_set",
+      "basename": "kttt_free_independent_set",
+      "kind": "theorem",
+      "body": "/-- **Dhawan\u2013Janzer\u2013Methuku (2025), Theorem 1.6**: For every `\u03b5 > 0` and `t \u2265 1`, there exists\n`d\u2080 : \u2115` such that every `K_{t,t,t}`-free simple graph `G` on `n` vertices of average degree\n`d \u2265 d\u2080` contains an independent set of size at least `(1 - \u03b5) * n * log d / d`. -/\ntheorem kttt_free_independent_set\n    (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (t : \u2115) (ht : 1 \u2264 t) :\n    \u2203 d\u2080 : \u2115, \u2200 (n : \u2115) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : \u211d),\n      (d\u2080 : \u211d) \u2264 d \u2192\n      (\u2211 v : Fin n, (G.degree v : \u211d)) = d * (n : \u211d) \u2192\n      \u00ac HasKttt t G \u2192\n      \u2203 I : Finset (Fin n),\n        G.IsIndepSet (I : Set (Fin n)) \u2227\n        (1 - \u03b5) * ((n : \u211d) * Real.log d / d) \u2264 (I.card : \u211d) := by\n  sorry"
+    }
+  ]
+}

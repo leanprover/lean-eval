@@ -1,0 +1,12 @@
+{
+  "id": "no_excess_one_digraphs",
+  "module": "LeanEval.Combinatorics.NoExcessOneDigraphs",
+  "holes": [
+    {
+      "name": "NoExcessOneDigraphs.no_excess_one_digraphs",
+      "basename": "no_excess_one_digraphs",
+      "kind": "theorem",
+      "body": "/-- **Filipovski\u2013Messegu\u00e9\u2013Miret\u2013Tuite (2025)**: For all integers `d \u2265 2` and `k \u2265 2`, there is\nno loopless `k`-geodetic digraph of order `M(d, k) + 1` with minimum out-degree at least `d`. -/\ntheorem no_excess_one_digraphs (d k : \u2115) (hd : 2 \u2264 d) (hk : 2 \u2264 k) :\n    \u00ac \u2203 (adj : Fin (directedMooreBound d k + 1) \u2192 Fin (directedMooreBound d k + 1) \u2192 Prop),\n      IsLoopless adj \u2227\n      IsKGeodetic adj k \u2227\n      \u2200 u, d \u2264 Nat.card { v // adj u v } := by\n  sorry"
+    }
+  ]
+}

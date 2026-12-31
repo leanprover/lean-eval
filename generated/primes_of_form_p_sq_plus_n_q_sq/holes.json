@@ -1,0 +1,12 @@
+{
+  "id": "primes_of_form_p_sq_plus_n_q_sq",
+  "module": "LeanEval.NumberTheory.PrimesOfFormPSqPlusNQSq",
+  "holes": [
+    {
+      "name": "LeanEval.NumberTheory.PrimesOfFormPSqPlusNQSq.primes_of_form_p_sq_plus_n_q_sq",
+      "basename": "primes_of_form_p_sq_plus_n_q_sq",
+      "kind": "theorem",
+      "body": "/-- **Green\u2013Sawhney theorem on primes of the form `p^2 + n q^2`** (Theorem 1.1,\ninfinitude consequence). For every positive integer `n` with `n % 6 = 0` or\n`n % 6 = 4`, there are infinitely many prime numbers of the form\n`p ^ 2 + n * q ^ 2` with both `p` and `q` prime. -/\ntheorem primes_of_form_p_sq_plus_n_q_sq (n : \u2115) (hn : 0 < n)\n    (hmod : n % 6 = 0 \u2228 n % 6 = 4) :\n    Set.Infinite\n      {r : \u2115 | Nat.Prime r \u2227 \u2203 p q : \u2115, Nat.Prime p \u2227 Nat.Prime q \u2227 r = p ^ 2 + n * q ^ 2} := by\n  sorry"
+    }
+  ]
+}
