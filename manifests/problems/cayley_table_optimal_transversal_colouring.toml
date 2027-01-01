@@ -1,0 +1,15 @@
+id = "cayley_table_optimal_transversal_colouring"
+title = "Tang: optimal partial-transversal colourings of Cayley tables of finite groups"
+module = "LeanEval.GroupTheory.CayleyTableColouring"
+holes = ["CayleyTableColouring.cayley_table_optimal_transversal_colouring"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Mulin Tang, Optimal colourings of Cayley tables of finite groups, arXiv:2612.49833v1 (31 December 2026), Theorem 1.1. Resolves the Latin-square partial-transversal colouring conjecture χ(L) ≤ N + 2 for Cayley tables of all finite groups (complementing the Hall–Paige theorem for trivial or noncyclic Sylow 2-subgroups)."
+notes = "A partial transversal of L_G is a subset T ⊆ G × G with pairwise distinct first coordinates, second coordinates, and products. Since P is a nontrivial Sylow 2-subgroup, N = Fintype.card G is even and ≥ 2, so N * (N - 1) + 2 * (N / 2) = N^2 and Nat.card counts the exact finite colour-class sizes without requiring DecidablePred instances."
+informal_solution = """
+Tang (arXiv:2612.49833v1, Theorem 1.1) proves that for every finite group G of order N with a nontrivial cyclic Sylow 2-subgroup P, the Cayley table L_G can be partitioned into N near transversals of size N - 1 and two partial transversals of size N / 2 (giving χ(L_G) ≤ N + 2, while χ(L_G) ≥ N + 2 follows because L_G has no full transversal so N + 1 partial transversals cover at most (N + 1)(N - 1) = N^2 - 1 cells). By Burnside's normal p-complement theorem, G has a normal Hall 2'-subgroup K of odd order with cyclic 2-group quotient G / K ≅ P. Building on 2-plex decompositions and product/quotient constructions for group tables, Tang constructs an explicit (N + 2)-colouring with the stated class sizes for all such extensions K ⋊ P.
+"""
