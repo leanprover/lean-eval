@@ -1,0 +1,15 @@
+id = "herrero_hyponormal_nilpotent_distance"
+title = "Yang: Herrero's conjecture on the distance from hyponormal operators to nilpotents"
+module = "LeanEval.Analysis.HerreroNilpotentDistance"
+holes = ["HerreroNilpotentDistance.herrero_hyponormal_nilpotent_distance"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Shanshan Yang, Herrero's conjecture and the distance from self-adjoint matrices to nilpotents, arXiv:2612.45082v1 (28 December 2026), Theorem 1.1 (hyponormal case, proving D. A. Herrero's Conjecture 2.29 with optimal constant C = 1)."
+notes = "A bounded linear operator A : H →L[ℂ] H on a complex Hilbert space is hyponormal if ‖A^* x‖ ≤ ‖A x‖ for all x ∈ H (equivalently A^* A ≥ A A^*). Operator powers T ^ m use the standard ring structure on H →L[ℂ] H. Equality holds for m = 2 and a rank-one orthogonal projection in M_2(ℂ) (Corollary 2.2 of Yang 2026). The statement also holds trivially when H is zero-dimensional since both sides equal 0."
+informal_solution = """
+Following Section 2 of Yang (arXiv:2612.45082v1), let P_j (0 ≤ j ≤ m) be the orthogonal projection onto ker(T^j), giving an increasing chain 0 = P_0 ≤ P_1 ≤ ... ≤ P_m = I with (I - P_{j-1}) T P_j = 0 for all 1 ≤ j ≤ m. Since A is hyponormal (A A^* ≤ A^* A), every orthogonal projection P satisfies ‖P A‖^2 = ‖P A A^* P‖ ≤ ‖P A^* A P‖ = ‖A P‖^2. Using the orthogonality of the ranges of P_{j-1} A P_j and (I - P_{j-1}) A P_j, induction on k yields Lemma 2.1: ‖A P_k‖^2 ≤ ∑_{j=1}^k ‖(I - P_{j-1}) A P_j‖^2. At k = m (where P_m = I), each summand satisfies ‖(I - P_{j-1}) A P_j‖ = ‖(I - P_{j-1}) (A - T) P_j‖ ≤ ‖A - T‖, giving ‖A‖^2 ≤ m ‖A - T‖^2 and hence ‖A‖ / √m ≤ ‖A - T‖.
+"""
