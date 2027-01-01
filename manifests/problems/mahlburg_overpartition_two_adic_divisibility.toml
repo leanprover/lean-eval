@@ -1,0 +1,15 @@
+id = "mahlburg_overpartition_two_adic_divisibility"
+title = "Kim: Mahlburg's conjecture on 2-adic divisibility of overpartitions"
+module = "LeanEval.NumberTheory.MahlburgOverpartitionDivisibility"
+holes = ["MahlburgOverpartitionDivisibility.mahlburg_overpartition_two_adic_divisibility"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Byungchan Kim, 2-adic divisibility of half-integral weight modular forms and Mahlburg's conjecture, arXiv:2612.38939v1 (23 December 2026), Corollary 1.2. Proves Karl Mahlburg's 2004 conjecture that for every positive integer ℓ, almost all values of the overpartition function p̄(n) are divisible by 2^ℓ."
+notes = "overpartitionCount n is defined via Mathlib's Nat.Partition n as ∑ p : Nat.Partition n, 2 ^ p.parts.toFinset.card, matching p̄(n) = ∑_{λ ⊢ n} 2^{d(λ)} (e.g., 1, 2, 4, 8, 14 for n = 0, 1, 2, 3, 4). The theorem states the natural density limit lim_{X → ∞} #{1 ≤ n ≤ X : 2^ℓ ∣ p̄(n)} / X = 1."
+informal_solution = """
+Kim (arXiv:2612.38939v1) first proves Theorem 1.1: for every nonnegative integer k, positive integer N divisible by 4, even real Dirichlet character ψ modulo N, positive integer ℓ, and 0 < ε < 1, there exist an odd squarefree D coprime to N and a subset R ⊆ (Z/D^2 Z) minus {0} with |R|/D^2 > 1 - ε such that every holomorphic half-integral weight modular form g ∈ M_{k+1/2}(Γ₀(N), ψ) ∩ Z[[q]] has Fourier coefficients b_g(n) ≡ 0 (mod 2^ℓ) whenever n mod D^2 ∈ R. The proof proceeds by induction on ℓ: given complete residue classes modulo D^2 on which 2^j divides b_g(n), multiplying g(z) by the dilated theta series θ(D^2 z) preserves those residue classes modulo 2^{j+1} while producing an integral-weight modular form, to which Serre's theorem on Hecke operators supplies arithmetic progressions of divisibility by 2^{j+1}. For overpartitions, the generating function satisfies ∑_{n ≥ 0} (-1)^n p̄(n) q^n = θ(q)^{-1}, which after a suitable modular weight shift reduces to a form in the lattice of Theorem 1.1, yielding Corollary 1.2 (Mahlburg's conjecture) for every ℓ ≥ 1.
+"""
