@@ -10,8 +10,8 @@ function
 which satisfies the pantograph equation `F_z(z, q) = F(q z, q)` with `F(0, q) = 1`.
 
 Alan Sokal conjectured that for `|q| < 1` all zeros of `F(·, q)` are simple and have distinct
-moduli, which (by the Schwarz lemma) implies separation by a factor of `|q|` (`|x_k(q)| < |q| *
-|x_{k+1}(q)|`); he suggested both also hold for `|q| = 1`. Eremenko and
+moduli, which (by the Schwarz lemma) implies separation by a factor of `|q|`
+(`|x_k(q)| < |q| * |x_{k+1}(q)|`); he suggested both also hold for `|q| = 1`. Eremenko and
 Ostrovskii asked whether the deformed exponential can have a multiple zero on `|q| = 1`.
 Guiyu Xie and Cheng Zhang proved Sokal's conjectures on simplicity and modulus separation for
 all `0 < |q| ≤ 1`, `q ≠ 1`, answering Eremenko and Ostrovskii's question as well.
