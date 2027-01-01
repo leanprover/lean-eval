@@ -10,10 +10,12 @@ Let `K ⊆ ℝ^d` be a *convex body* (a compact convex set with nonempty interio
 Let `p_n(K)` denote the probability that `Z₁, …, Z_n` are in convex position, and let `B^d`
 be the closed unit ball in `ℝ^d`.
 
-Generalizing Sylvester's four-point problem (1864) and Blaschke's theorem (1917) for `d = 2, n = 4`,
-Matthias Irlbeck and Zakhar Kabluchko proved that for every dimension `d ≥ 2` and every sample
-size `n ≥ d + 2`, every convex body `K ⊆ ℝ^d` satisfies `p_n(K) ≤ p_n(B^d)`, with equality
-if and only if `K` is an ellipsoid (the image of `B^d` under an invertible affine map).
+Sylvester's four-point problem (1864) asks for `p_4(K)` when `d = 2`; Blaschke (1917) proved that
+ellipses maximize it, and Groemer (1973) proved the case `n = d + 2` in every dimension. Matthias
+Irlbeck and Zakhar Kabluchko proved that for every dimension `d ≥ 2` and every sample size
+`n ≥ d + 2`, every convex body `K ⊆ ℝ^d` satisfies `p_n(K) ≤ p_n(B^d)`, with equality if and only
+if `K` is an ellipsoid (the image of `B^d` under an invertible affine map). For `n ≤ d + 1` the
+points are almost surely affinely independent, so `p_n(K) = 1` and that case is excluded.
 
 ## Reference
 * Matthias Irlbeck and Zakhar Kabluchko, *Ellipsoids maximize the probability of convex position*,
