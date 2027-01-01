@@ -1,0 +1,15 @@
+id = "squarefree_legendre_symbol_low_moments"
+title = "Nosal: low moments of squarefree sums of the Legendre symbol"
+module = "LeanEval.NumberTheory.SquarefreeLegendreMoments"
+holes = ["SquarefreeLegendreMoments.squarefree_legendre_symbol_low_moments"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Paweł Nosal, On the expected size of squarefree sums of the Legendre symbol, arXiv:2612.46707v1 (29 December 2026), Theorem 1. Extends A. J. Harper's low-moment method for Dirichlet character sums and Rademacher random multiplicative functions."
+notes = "Since R ≥ R₀ ≥ 3, every prime r ∈ [R, 2R] is odd, so Mathlib's jacobiSym (n : ℤ) r coincides with the Legendre symbol (n / r) without requiring a [Fact r.Prime] instance inside the sum. Restricting to 3 ≤ x ensures Real.log (Real.log x) > 0 everywhere on the domain. When q = 0, Real.rpow_zero gives 1 on both sides, matching Chebyshev's upper bound π(2R) - π(R) ≪ R / log R."
+informal_solution = """
+Nosal (arXiv:2612.46707v1, Theorem 1) adapts Harper's low-moment methodology for Rademacher random multiplicative functions and character sums to the family of quadratic characters (· / r) indexed by primes r ∈ [R, 2R]. Splitting the squarefree sum according to the largest prime factor of n, applying quadratic reciprocity and the Polya–Vinogradov / Burgess / large-sieve orthogonality estimates on the range x ≤ R^{0.49} to pass from prime-modulus averages to Rademacher-like Euler product moments, and bounding the resulting multiplicative chaos integrals via tilting and barrier arguments yields the saving (1 + (1 - q) √(log log x))^{-q}.
+"""
