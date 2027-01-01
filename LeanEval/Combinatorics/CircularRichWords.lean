@@ -9,10 +9,14 @@ of distinct nonempty palindromic factors of `w`. For the circular word (conjugac
 cyclic rotation) `[w]`, let `pal([w]) = ⋃_{v ∈ [w]} pal(v)` and `Pal([w]) = |pal([w])|`.
 Let `M_q(n) = max_{|w| = n} Pal([w])` be the maximum number of distinct nonempty palindromic
 factors attainable by a circular word of length `n` over `Fin q`. A circular word `[w]` is
-*circularly rich* if `Pal([w]) = M_q(n)`.
+*circularly rich* if `Pal([w]) = M_q(n)`. This is Simpson's maximality notion for circular
+words, not classical palindromic richness of linear words. For `q ≥ 2` and `n ≥ 11`,
+`M_q(n)` equals the paper's alphabet-free `M(n) = ⌊5n/3⌋ - 2` (Li and Song), since binary
+words attain that value.
 
-Shuo Li proved that every circularly rich word of length `n ≥ 17` uses exactly two distinct
-letters, gave a bijective parametrization via terminal circular words and Sturmian morphisms,
+Shuo Li proved that for `q ≥ 2` every circularly rich word of length `n ≥ 17` uses exactly two
+distinct letters, gave a bijective parametrization via terminal circular words and Sturmian
+morphisms,
 and deduced an exact closed formula for the number `E_q(n)` of circularly rich conjugacy
 classes of length `n` over a `q`-letter alphabet (`q ≥ 2`).
 
@@ -63,7 +67,8 @@ instance (q n : ℕ) : DecidablePred (IsCircularRich q n) :=
 def circularRichClassCount (q n : ℕ) : ℕ :=
   (((Finset.univ : Finset (Fin n → Fin q)).filter (IsCircularRich q n)).image conjugacyClass).card
 
-/-- The binary circular rich word count `E_2(n)` from Shuo Li's Corollary 2. -/
+/-- The closed formula for the binary count `E_2(n)` from Shuo Li's Corollary 2, valid for
+`n ≥ 17` (the paper gives `E_2(16) = 107`, while this formula gives `8`). -/
 def binaryCircularRichFormula (n : ℕ) : ℕ :=
   if n % 3 = 0 then 2 * Nat.totient (n / 3)
   else if n % 3 = 2 then 4
