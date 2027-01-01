@@ -42,8 +42,9 @@ noncomputable def lowerOneDensity {H : Type*} [NormedAddCommGroup H] [InnerProdu
     (nhdsWithin 0 (Set.Ioi 0))
 
 /-- **Wang–Zhao (2026), Theorem 1.1** (the Hilbert-space form of Besicovitch's `1/2`
-conjecture): Let `H` be a real Hilbert space and `E ⊆ H` a Borel set with `ℋ¹(E) < ∞`. If `Θ_*¹(E, x) > 1 / 2` for
-`ℋ¹`-almost every `x ∈ E`, then `E` is countably `1`-rectifiable. -/
+conjecture): Let `H` be a real Hilbert space and `E ⊆ H` a Borel set with `ℋ¹(E) < ∞`.
+If `Θ_*¹(E, x) > 1 / 2` for `ℋ¹`-almost every `x ∈ E`, then `E` is countably
+`1`-rectifiable. -/
 @[eval_problem]
 theorem besicovitch_half_problem_hilbert
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
