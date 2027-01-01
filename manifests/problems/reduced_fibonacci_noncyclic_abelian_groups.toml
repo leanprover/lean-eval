@@ -1,0 +1,15 @@
+id = "reduced_fibonacci_noncyclic_abelian_groups"
+title = "Brown et al.: reduced Fibonacci sequences in finite non-cyclic abelian groups"
+module = "LeanEval.GroupTheory.ReducedFibonacciAbelianGroups"
+holes = ["ReducedFibonacciAbelianGroups.reduced_fibonacci_noncyclic_abelian_groups"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Khubilai Brown, Vivaan Daxini, Benjamin Goldlust, Mohammad Javaheri, Nazlee Khalili, Steven J. Miller, Vishal Muthuvel, and Yunxi Zhang, Cyclic Fibonacci sequences, arXiv:2612.51022v1 (26 December 2026), Theorem 5.4. Classifies all finite non-cyclic abelian groups admitting a reduced Fibonacci sequence (a Fibonacci sequence whose terms are precisely the non-identity elements)."
+notes = "Written additively using [AddCommGroup G] [Fintype G] and ¬ IsAddCyclic G so that ZMod 2 × ZMod 2 and ZMod 3 × ZMod 3 carry their standard AddCommGroup structures. For ZMod 2 × ZMod 2, (1,0), (0,1), (1,1) repeats with period 3; for ZMod 3 × ZMod 3, (1,0), (0,1), (1,1), (1,2), (2,0), (0,2), (2,2), (2,1) repeats with period 8."
+informal_solution = """
+Brown et al. (arXiv:2612.51022v1, Theorem 5.4) prove that among finite non-cyclic abelian groups, only Z/2Z × Z/2Z and Z/3Z × Z/3Z admit a reduced Fibonacci sequence (a sequence g_{n+2} = g_n + g_{n+1} whose set of terms is precisely G minus {0}). Sufficiency is given by explicit reduced Fibonacci sequences of periods 3 and 8 starting at ((1,0), (0,1)) in Z/2Z × Z/2Z and Z/3Z × Z/3Z respectively. For necessity, write G ≅ Z_{n_1} × ... × Z_{n_k} with k ≥ 2, 1 < n_1, and n_i | n_{i+1}. Because a reduced Fibonacci sequence in G projects to a complete Fibonacci sequence in G/N for every proper nontrivial subgroup N, Knox's theorem forces G/N to be cyclic for every proper nontrivial N, which implies k = 2 and n_1 = n_2 = p for a prime p (so G ≅ Z_p × Z_p). Since the quotient Z_p admits a complete Fibonacci sequence, the Burr–Knox theorem (Theorem 1.5) restricts p to {2, 3, 5, 7}. Finally, every Fibonacci sequence in Z_p × Z_p has least period dividing the Pisano period π(p), and π(5) = 20 < 24 = 5^2 - 1 and π(7) = 16 < 48 = 7^2 - 1 rule out p = 5 and p = 7.
+"""
