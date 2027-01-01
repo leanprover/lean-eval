@@ -12,7 +12,7 @@ matching the single-weight case `N = 1`.
 
 Shiao Liu proved this conjecture (together with the strict-exceedance bound for `0 < p < 1 / 3`
 and the exact characterization of equality cases). The threshold `p = 1 / 3` is sharp: for
-`1 / 3 < p < 1 / 2`, three equal weights give `ℙ(S ≥ 𝔼 S) = 3 p² - 2 p³ < p`.
+`1 / 3 < p < 1 / 2`, three equal weights give `ℙ(S ≥ 𝔼 S) = 3 p² - 2 p³ < p` (Corollary 1.2).
 
 ## Reference
 * Shiao Liu, *A sharp bound for weighted Bernoulli sums at their means*,
