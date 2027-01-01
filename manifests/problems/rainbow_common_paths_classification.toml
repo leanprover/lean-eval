@@ -1,0 +1,15 @@
+id = "rainbow_common_paths_classification"
+title = "Dionigi–Zucal: classification of rainbow-common path graphs"
+module = "LeanEval.Combinatorics.RainbowCommonPaths"
+holes = ["RainbowCommonPaths.rainbow_common_paths_classification"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Pierfrancesco Dionigi and Giulio Zucal, Rainbow Commonness and Uncommonness of Paths, arXiv:2612.51107v1 (31 December 2026), Theorem A. Classifies all rainbow-common path graphs P_ℓ (ℓ = m + 1 ≥ 2), proving De Silva et al.'s conjecture that P_4 is 3-rainbow common and disproving Bates et al.'s conjecture that all forests are rainbow common."
+notes = "Indexed by the number of edges m ≥ 1 so that P_{m+1} has m + 1 vertices and i : Fin m indexes edges (i.castSucc, i.succ) directly without Fin casts. By averaging over uniform random symmetric q-edge-colourings of K_n, max_c rainbowPathDensity m n q c ≥ (q)_m / q^m for all n ≥ m + 1, so lim_{n → ∞} max_c rainbowPathDensity m n q c = (q)_m / q^m is equivalent to the ε-N₀ upper bound in IsQRainbowCommonPath."
+informal_solution = """
+Dionigi and Zucal (arXiv:2612.51107v1, Theorem A) work in the edge-coloured probability graphon framework, where a q-colour probability graphon W : [0, 1]^2 → Δ_{q-1} has rainbow P_{m+1}-density given by the integral over [0, 1]^{m+1} of the sum over all injective colourings of the m edges. For m ≤ 3 (paths P_2, P_3, P_4), they prove that the rainbow homomorphism density is maximized by the constant uniform graphon (1/q, ..., 1/q) for every q ≥ m, using Cauchy–Schwarz / Blakley–Roy-type spectral and convexity inequalities for the colour transition operators (settling the 3-colour case for P_4 conjectured by De Silva et al.). For every m ≥ 4 (ℓ = m + 1 ≥ 5) at q = m, they construct explicit blow-up / step-function m-colourings of K_n whose asymptotic rainbow P_{m+1}-density strictly exceeds m! / m^m = (m)_m / m^m, establishing m-rainbow uncommonness for all P_{m+1} with m ≥ 4 and refuting Bates et al.'s conjecture that all forests are rainbow common.
+"""
