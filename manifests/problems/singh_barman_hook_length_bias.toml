@@ -1,0 +1,15 @@
+id = "singh_barman_hook_length_bias"
+title = "Lin–Zang: Singh–Barman conjecture on 2-hook biases in t-regular partitions"
+module = "LeanEval.Combinatorics.SinghBarmanHookBias"
+holes = ["SinghBarmanHookBias.singh_barman_hook_length_bias"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Hongshu Lin and Wenston J. T. Zang, Proof of Singh and Barman's conjecture on hook length biases, arXiv:2510.19185v2 (19 November 2025), Theorem 1.5. Conjecture posed by G. Singh and R. Barman (2024); t = 3 proved by R. Barman, P. J. Mahanta, and G. Singh; asymptotic case proved by E. Kim."
+notes = "Partitions of n are represented by Young diagrams d : YoungDiagram with d.card = n. A diagram is t-regular if no nonzero row length d.rowLen r is divisible by t. The hook length of a cell (r, c) ∈ d is (d.rowLen r - c) + (d.colLen c - r) - 1, and b_{t, 2}(n) (twoHookCount t n) is defined via Nat.card over pairs (d, cell) of a t-regular diagram of size n and a 2-hook cell in d (finite since Young diagrams of size n biject with Nat.Partition n). The condition t ≥ 3 is sharp because b_{3, 2}(3) = 1 < 2 = b_{2, 2}(3)."
+informal_solution = """
+Lin and Zang (arXiv:2510.19185v2, Theorem 1.5) prove b_{t+1, 2}(n) ≥ b_{t, 2}(n) for all t ≥ 3 and n ≥ 0 by decomposing the generating function of b_{t+1, 2}(n) - b_{t, 2}(n) into six components with explicit combinatorial interpretations in terms of integer partitions. For odd t ≥ 3 (Section 2), three explicit injections between the six combinatorial sets establish non-negativity of every coefficient. For even t ≥ 6 (Section 3), an analogous decomposition and three injections complete the proof, with a minor modification to the third injection handling the remaining case t = 4.
+"""
