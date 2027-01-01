@@ -1,0 +1,15 @@
+id = "partite_hypergraph_matching_stability"
+title = "Cao–Lu–Zhang: matching stability in balanced partite hypergraphs"
+module = "LeanEval.Combinatorics.PartiteHypergraphMatchingStability"
+holes = ["PartiteHypergraphMatchingStability.partite_hypergraph_matching_stability"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Mengyu Cao, Mei Lu, and Haixiang Zhang, Matching Stability in Balanced Partite Hypergraphs, arXiv:2612.50945v1 (31 December 2026), Theorem 1.2. Determines m₀(s, n; r) = max{|F| : F ⊆ [n]^r, ν(F) ≤ s < τ(F)} for all r ≥ 3, 1 ≤ s < n, and n ≥ n₀ (for an absolute constant n₀ independent of r and s), proving the Lu–Ma conjecture for 1 ≤ s ≤ n - 2 and correcting the endpoint s = n - 1."
+notes = "Edges of a balanced r-partite r-uniform hypergraph with n vertices per part are modeled directly as vectors e : Fin r → Fin n, and vertex covers as Finset (Fin r × Fin n). Since s ≥ 1, r ≥ 3, and n ≥ 3, s * n^(r - 1) > (n - 1)^(r - 1) so Nat subtraction in target never truncates. The maximum m₀(s, n; r) = target is expressed directly as an upper bound over all admissible families together with attainment by an admissible family."
+informal_solution = """
+Cao, Lu, and Zhang (arXiv:2612.50945v1, Theorem 1.2) establish an absolute constant n₀ ≥ 3 independent of both r and s such that for all n ≥ n₀, r ≥ 3, and 1 ≤ s < n, the maximum size m₀(s, n; r) of a family F ⊆ [n]^r with ν(F) ≤ s < τ(F) is s n^{r-1} - (n - 1)^{r-1} + n - s for 1 ≤ s ≤ n - 2 (attained by the Lu–Ma family E_s) and (n - 1) n^{r-1} - (n - 1)^{r-1} + n - 1 for s = n - 1 (attained by the cross-intersecting family D_1). The lower bounds come from explicit constructions E_s and D_1. For the upper bound, the authors develop switching and matching arguments (Sections 3–4) to prove a structural approximation (Proposition 2.1, Section 5) showing that any large family with ν(F) ≤ s < τ(F) is close to s full stars (or, at s = n - 1, to a family forbidding a pair of vertices from being jointly covered by a matching), and then deduce exactness of the extremal bound by local degree and link analysis (Section 2).
+"""
