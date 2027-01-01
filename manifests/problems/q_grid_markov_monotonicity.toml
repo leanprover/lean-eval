@@ -1,0 +1,15 @@
+id = "q_grid_markov_monotonicity"
+title = "Oğuz–Sagan: coefficientwise monotonicity of q-grid Markov numbers"
+module = "LeanEval.Combinatorics.QGridMarkovMonotonicity"
+holes = ["QGridMarkovMonotonicity.q_grid_markov_monotonicity"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Ezgi Kantarcı Oğuz and Bruce E. Sagan, A q-analogue of the grid Markov numbers and monotonicity results, arXiv:2612.50545v1 (31 December 2026), Theorem 1.4. Proves coefficientwise polynomial monotonicity in ℤ[q] for q-grid Markov numbers gm_q(x, y) in the fixed-numerator, fixed-denominator, and fixed-sum directions, refining Aigner's three monotonicity conjectures."
+notes = "The generalized Christoffel word c_{x, y} steps i = 0, ..., x - 1 with one East step followed by floor((i+1)y/x) - floor(iy/x) North steps (or y North steps when x = 0), and gm_q(x, y) is the (0, 1)-entry (1-indexed (1, 2)-entry) of the product of A(q) and B(q) along c_{x, y}. Verified directly against all 9 entries of Figure 2 in the paper for 0 ≤ x, y ≤ 2."
+informal_solution = """
+Oğuz and Sagan (arXiv:2612.50545v1, Theorem 1.4) establish the three coefficientwise monotonicity inequalities for gm_q(x, y) = (M(q)^{c_{x, y}})_{1, 2} using both matrix algebra over ℤ[q] and a combinatorial interpretation via order ideals of fence posets (Sections 3–5). Using the commutation matrix U(q) = [[0, -1], [q, 0]], they show A(q) B(q) - B(q) A(q) = (1 + q^3) U(q), A(q) U(q) A(q) = B(q) U(q) B(q) = q^2 U(q), A(q) U(q) B(q) ≥ 0, and B(q) U(q) A(q) ≤ 0 entrywise in ℤ[q] (Lemma 3.1). By comparing Christoffel words c_{x, y} with c_{x, y+1}, c_{x+1, y}, and c_{x+1, y-1} via run decompositions and an explicit sequence of local path-deformation / matrix-positivity steps (together with the fence-poset generating function model), they show that every difference of the corresponding (1, 2)-entries is a nonzero polynomial in ℕ[q].
+"""
