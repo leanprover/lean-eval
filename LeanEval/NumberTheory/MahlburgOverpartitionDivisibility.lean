@@ -12,8 +12,10 @@ parts of a partition `λ` of `n`, the overpartition function `p̄(n)` satisfies
 
 Mahlburg (2004) proved that `64 ∣ p̄(n)` for almost all `n` and conjectured that for every
 positive integer `ℓ`, `2^ℓ ∣ p̄(n)` for almost all `n` (in natural density). Byungchan Kim
-proved Mahlburg's conjecture in full as a consequence of a uniform 2-adic divisibility theorem
-for holomorphic half-integral weight modular forms on `Γ₀(N)` with even real character.
+(2008) proved this for `2^7 = 128` and X. Xiong (2017) for `2^8 = 256`. Kim (2026) proved
+the conjecture in full, as a consequence of a uniform 2-adic divisibility theorem for
+holomorphic modular forms of half-integral weight on `Γ₀(N)`, `4 ∣ N`, with even real character
+and integral Fourier coefficients.
 
 ## Reference
 * Byungchan Kim, *2-adic divisibility of half-integral weight modular forms and Mahlburg's
