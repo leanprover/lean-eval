@@ -1,0 +1,15 @@
+id = "cyclic_difference_basis_asymptotic"
+title = "Li–Li–Luo: asymptotically optimal difference bases in cyclic groups"
+module = "LeanEval.Combinatorics.CyclicDifferenceBasis"
+holes = ["CyclicDifferenceBasis.cyclic_difference_basis_asymptotic"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Shitao Li, Yang Li, and Gaojun Luo, Asymptotically Optimal Difference Bases in Finite Abelian Groups, arXiv:2612.50646v1 (31 December 2026), Theorem 1.1. Settles the 1989 conjecture of J. Kilian, S. Kipnis, and C. E. Leiserson that Δ(C_n) = (1 + o(1)) √n."
+notes = "A g-difference basis of C_n = ZMod n is a Finset A such that every z : ZMod n has at least g ordered representations z = x - y with x, y ∈ A. Since |A|^2 = |A × A| ≥ g n holds for every g-difference basis, the upper bound |A| ≤ √(g n) * (1 + K * exp(-c √(log n))) is equivalent to η_g(C_n) = √(g n) * (1 + O_c(exp(-c √(log n)))). The condition 2 ≤ N₀ ensures Real.log n > 0."
+informal_solution = """
+Li, Li, and Luo (arXiv:2612.50646v1, Theorem 1.1) construct near-optimal g-difference bases in C_n by combining products of Singer difference sets with a carry/borrow digit-representation technique in mixed radix (Section 2). For odd moduli q > 1, translating the digit set and selecting representing pairs so that fewer than half the digits allow an incoming borrow to influence the outgoing borrow ensures that borrow dependence persists across k digits on fewer than a 2^{-k} fraction of strings. This allows changing the modulus from Singer-type smooth products to arbitrary n while incurring only an O_c(exp(-c √(log n))) relative overhead, uniformly for 1 ≤ g ≤ n.
+"""
