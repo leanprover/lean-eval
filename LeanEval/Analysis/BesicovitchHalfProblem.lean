@@ -10,14 +10,14 @@ subset `E ⊆ ℝ²` of finite `1`-dimensional Hausdorff measure `ℋ¹(E) < ∞
 `Θ_*¹(E, x) = liminf_{r → 0⁺} ℋ¹(E ∩ B_r(x)) / (2r)`
 exceeds `1 / 2` for `ℋ¹`-almost every `x ∈ E` must be countably `1`-rectifiable.
 
-Zhouzhe Wang and Shiliang Zhao proved this theorem for every real or complex Hilbert space `H`
-(settling Besicovitch's `1/2` conjecture in the plane as a special case). Since every complex
-Hilbert space is in particular a real Hilbert space with the same metric and Hausdorff measure,
-the real Hilbert space formulation covers both cases.
+Zhouzhe Wang and Shiliang Zhao (preprint, December 2026) give a proof for every real or complex
+Hilbert space `H`, which in the plane would settle Besicovitch's `1/2` conjecture. Since every
+complex Hilbert space is in particular a real Hilbert space with the same metric and Hausdorff
+measure, the real Hilbert space formulation covers both cases.
 
 ## Reference
 * Zhouzhe Wang and Shiliang Zhao, *Besicovitch's `1/2` problem in Hilbert spaces*,
-  arXiv:2612.46731v2 (29 December 2026), Theorem 1.1.
+  arXiv:2612.46731v2 (31 December 2026), Theorem 1.1.
 -/
 
 namespace BesicovitchHalfProblem
@@ -41,8 +41,8 @@ noncomputable def lowerOneDensity {H : Type*} [NormedAddCommGroup H] [InnerProdu
     (fun r : ℝ => Measure.hausdorffMeasure 1 (E ∩ Metric.ball x r) / ENNReal.ofReal (2 * r))
     (nhdsWithin 0 (Set.Ioi 0))
 
-/-- **Wang–Zhao (2026), Theorem 1.1** (settling Besicovitch's `1/2` conjecture): Let `H` be a
-real Hilbert space and `E ⊆ H` a Borel set with `ℋ¹(E) < ∞`. If `Θ_*¹(E, x) > 1 / 2` for
+/-- **Wang–Zhao (2026), Theorem 1.1** (the Hilbert-space form of Besicovitch's `1/2`
+conjecture): Let `H` be a real Hilbert space and `E ⊆ H` a Borel set with `ℋ¹(E) < ∞`. If `Θ_*¹(E, x) > 1 / 2` for
 `ℋ¹`-almost every `x ∈ E`, then `E` is countably `1`-rectifiable. -/
 @[eval_problem]
 theorem besicovitch_half_problem_hilbert
