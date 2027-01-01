@@ -9,10 +9,12 @@ subset `T ⊆ G × G` whose elements have pairwise distinct first coordinates, p
 second coordinates, and pairwise distinct products `g * h`. Let `χ(L_G)` denote the least
 number of partial transversals needed to partition `G × G`.
 
-When a Sylow `2`-subgroup `P` of `G` is trivial or noncyclic, the Hall–Paige theorem
-(proved by Wilcox, Evans, and Bray) implies that `L_G` admits a partition into `N` full
-transversals, so `χ(L_G) = N`. When `P` is nontrivial and cyclic, `L_G` has no full
-transversal, so `χ(L_G) ≥ N + 2`. Mulin Tang proved that in this case `χ(L_G) = N + 2`, and
+By the Hall–Paige theorem (conjectured by Hall and Paige, who proved necessity, and completed
+by Wilcox, Evans, and Bray et al.), `L_G` has a transversal if and only if a Sylow
+`2`-subgroup `P` of `G` is trivial or noncyclic. A transversal gives a partition into `N`
+transversals, so then `χ(L_G) = N`. When `P` is nontrivial and cyclic, every partial
+transversal has at most `N - 1` cells, so `χ(L_G) ≥ N + 2`. Mulin Tang proved that in this
+case `χ(L_G) = N + 2`, and
 constructed a partition of `G × G` into `N` near transversals (of size `N - 1`) and two
 partial transversals of size `N / 2`.
 
@@ -37,7 +39,8 @@ and it can be partitioned into `N + 2` partial transversals consisting of `N` ne
 of size `N - 1` and two partial transversals of size `N / 2`. In particular, `χ(L_G) = N + 2`. -/
 @[eval_problem]
 theorem cayley_table_optimal_transversal_colouring
-    (G : Type*) [Group G] [Fintype G] (hSylow : ∃ P : Sylow 2 G, (P : Subgroup G) ≠ ⊥ ∧ IsCyclic P) :
+    (G : Type*) [Group G] [Fintype G]
+    (hSylow : ∃ P : Sylow 2 G, (P : Subgroup G) ≠ ⊥ ∧ IsCyclic P) :
     (∀ k < Fintype.card G + 2, ¬ ∃ c : G × G → Fin k,
       ∀ i : Fin k, IsPartialTransversal (c ⁻¹' {i})) ∧
     (∃ c : G × G → Fin (Fintype.card G + 2),
