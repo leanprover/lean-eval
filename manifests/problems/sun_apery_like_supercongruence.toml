@@ -1,0 +1,15 @@
+id = "sun_apery_like_supercongruence"
+title = "Li–Sun: Sun's Conjecture 2.3 on supercongruences for Apéry-like numbers S_n"
+module = "LeanEval.NumberTheory.SunAperyLikeSupercongruence"
+holes = ["SunAperyLikeSupercongruence.sun_apery_like_supercongruence"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Yu-Tian Li and Zhi-Hong Sun, Proofs of two conjectures on Apéry-like numbers S_n, arXiv:2612.50681v1 (31 December 2026), Theorem 1.2. Resolves Conjecture 2.3 of Z.-H. Sun, International Journal of Number Theory 13 (2017), 835–851."
+notes = "S_n is defined directly as the integer sum ∑_{k=0}^{n} C(n, k) C(2k, k) C(2(n-k), n-k). Since p ≡ 5 or 7 (mod 8), p is odd, so p^2 - 1 and p^r - 1 are even and natural-number division by 2 is exact. Note that for r = 2, S_{(p^2-1)/2} ≡ p^2 (mod p^3) is strictly stronger than p^2 ∣ S_{(p^2-1)/2}."
+informal_solution = """
+Li and Sun (arXiv:2612.50681v1, Theorem 1.2) rewrite S_n via the duplication formula for rising factorials (eq. (1.8)) and apply a terminating Watson hypergeometric identity together with elementary factorial congruences in ℤ_p. For primes p ≡ 5, 7 (mod 8), showing that every coefficient of an auxiliary polynomial is divisible by p yields the sharper supercongruence S_{(p^2 - 1)/2} ≡ p^2 (mod p^3). For general r ≥ 1, applying Delaygue's digit-divisibility theorem for Apéry-like sequences establishes p^r ∣ S_{(p^r - 1)/2}.
+"""
