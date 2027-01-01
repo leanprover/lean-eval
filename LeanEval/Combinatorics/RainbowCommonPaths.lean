@@ -20,10 +20,10 @@ it is `q`-rainbow common for every admissible `q ≥ m`.
 
 Pierfrancesco Dionigi and Giulio Zucal proved that a path `P_ℓ` (`ℓ = m + 1 ≥ 2`) is rainbow
 common if and only if `ℓ ≤ 4` (`m ≤ 3`), and that every longer path `P_ℓ` (`ℓ ≥ 5`, `m ≥ 4`)
-is `(ℓ - 1)`-rainbow uncommon. This proves the conjecture of De Silva et al. that `P_4` is `3`-rainbow common and disproves
-the conjecture of Bates et al. that every forest is rainbow common. (Uncommonness at `q = m`
-does not propagate to larger `q`: Dionigi and Zucal also show in Theorem B that `P_5` is
-`4`-rainbow uncommon yet `q`-rainbow common for every `q ≥ 5`.)
+is `(ℓ - 1)`-rainbow uncommon. This proves the conjecture of De Silva et al. that `P_4` is
+`3`-rainbow common and disproves the conjecture of Bates et al. that every forest is rainbow
+common. (Uncommonness at `q = m` need not persist at larger `q`: Dionigi and Zucal also show in
+Theorem B that `P_5` is `4`-rainbow uncommon yet `q`-rainbow common for every `q ≥ 5`.)
 
 ## Reference
 * Pierfrancesco Dionigi and Giulio Zucal, *Rainbow Commonness and Uncommonness of Paths*,
