@@ -7,7 +7,7 @@ import EvalTools.Markers
 The Apéry-like numbers `S_n` are defined by
 `S_n = ∑_{k=0}^{n} C(n, k) * C(2k, k) * C(2n - 2k, n - k)`,
 and satisfy the recurrence `S_0 = 1`, `S_1 = 4`,
-`(n + 1)² S_{n+1} = 4 (3n(n + 1) + 1) S_n - 32 n² S_{n-1}`.
+`(n + 1)² S_{n+1} = 4 (3n(n + 1) + 1) S_n - 32 n² S_{n-1}` for `n ≥ 1`.
 
 In 2017, Zhi-Hong Sun conjectured (Conjecture 2.3) that for every prime `p ≡ 5, 7 (mod 8)`,
 `S_{(p² - 1)/2} ≡ p² (mod p³)` and `p^r ∣ S_{(p^r - 1)/2}` for every integer `r ≥ 1`.
