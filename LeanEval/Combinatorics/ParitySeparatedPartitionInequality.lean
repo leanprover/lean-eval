@@ -37,7 +37,7 @@ noncomputable def oddPartitionsCount (n : ℕ) : ℕ :=
 /--
 **Parity-separated partition inequality and odd-part comparison**
 (Haijun Li and Wenxia Qu, *A bijective proof of an inequality for partitions with parts separated
-by parity*, arXiv:2612.50656v1, 2026, Theorem 1.1 & Corollary 1.2).
+by parity*, arXiv:2612.50656v1, 2026, Theorem 1.1 and Corollary 5.1).
 
 For every positive integer `n`:
 1. `p_{eu}^{od}(n) ≤ p_{ed}^{ou}(n)`, with equality if and only if `n = 1` or `n = 4`.
