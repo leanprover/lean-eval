@@ -1,0 +1,15 @@
+id = "holt_schur_multiplier_solvable"
+title = "Holt: every finite abelian group is the Schur multiplier of a finite solvable group"
+module = "LeanEval.GroupTheory.HoltSchurMultiplier"
+holes = ["HoltSchurMultiplier.holt_schur_multiplier_solvable"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Derek F. Holt, Finite abelian groups are Schur multipliers of finite solvable groups, arXiv:2610.01312v1 (1 October 2026), Theorem 1.1. The Schur multiplier is H₂(G, ℤ). The same theorem implies that every finite abelian group is the knot group of some extension of number fields."
+notes = "The Schur multiplier is Mathlib's `groupHomology (Rep.trivial ℤ G ℤ) 2`. The additive group `A` is the finite abelian group of the theorem. The stronger form recorded after Theorem 1.1 is included: `G` has a normal nilpotent subgroup of class at most 2 with cyclic quotient, and `M(G)` is additively isomorphic to `A`. For finite `G`, `H₂(G, ℤ)` is finite, so this matches Holt's identification of `M(G)` with `H²(G, ℂˣ)`."
+informal_solution = """
+Holt (arXiv:2610.01312v1) first treats an elementary abelian `p`-group `A` of order `p^k` by taking `N ≅ A × A` and letting a cyclic group of order `p^k - 1` (or order 5 when `p^k = 4`) act by inverse multiplications on the two factors. The `p`-part of the Schur multiplier of the resulting semidirect product is computed from the induced action on `M(N) ≅ M(A) × M(A) × (A ⊗ A)`, and the only eigenvalue 1 contribution has order `|A|`. The same eigenvalue count lifts to homocyclic `p`-groups and then to arbitrary abelian `p`-groups by passing to a Schur cover and quotienting by a subgroup of the multiplier. Distinct primes are assembled by a direct product of the nilpotent kernels and a cyclic group whose order is the lcm of the local orders; Sylow restriction identifies each primary part of the multiplier.
+"""
