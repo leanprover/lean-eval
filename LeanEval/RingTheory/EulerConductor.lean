@@ -18,7 +18,7 @@ the specialization `R = k[[x₁, …, xₙ]]` and `I = J_f`, obtained later as C
 
 namespace EulerConductor
 
-universe u
+universe u v
 
 /-- Theorem 1.2 of Zhang–Zuo (arXiv:2610.09833v1): let `k` be a field of characteristic
 zero, let `R` be a commutative `k`-algebra, and let `I ⊊ R` be an ideal such that
@@ -26,7 +26,7 @@ zero, let `R` be a commutative `k`-algebra, and let `I ⊊ R` be an ideal such t
 `I : f ⊈ (I, f)`. -/
 @[eval_problem]
 theorem euler_conductor_colon_not_le
-    {k R : Type u} [Field k] [CharZero k] [CommRing R] [Algebra k R]
+    {k : Type u} {R : Type v} [Field k] [CharZero k] [CommRing R] [Algebra k R]
     (I : Ideal R) (hI : I ≠ ⊤) [IsNoetherianRing (R ⧸ I)] (f : R)
     (hnil : IsNilpotent (Ideal.Quotient.mk I f))
     (hd : KaehlerDifferential.D k (R ⧸ I) (Ideal.Quotient.mk I f) = 0) :
