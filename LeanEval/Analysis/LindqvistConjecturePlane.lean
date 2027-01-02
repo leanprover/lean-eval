@@ -4,15 +4,15 @@ import EvalTools.Markers
 /-!
 # Lindqvist’s conjecture for the first eigenfunction in the plane
 
-This module formalizes Theorem 1.1 from:
-Marco Gallo and Riccardo Moraschi, *Lindqvist’s conjecture for the first eigenfunction in the plane*, 
-arXiv:2612.50898v1 (31 December 2026).
+This module formalizes the case p = 2 of Theorem 1.1 of Marco Gallo and Riccardo Moraschi,
+*Lindqvist’s conjecture for the first eigenfunction in the plane*, arXiv:2612.50898v1
+(31 December 2026). The paper proves it for the p-Laplacian for every p > 1, answering in the
+plane a question of Lindqvist (1994).
 
-Theorem 1.1 (p = 2 case):
-"Let Ω ⊂ ℝ² be a bounded convex domain (nonempty, open, bounded, convex) and let B ⊂ ℝ² be an open disk.
-Let u_Ω and u_B be positive first Dirichlet eigenfunctions of -Δ on Ω and B respectively, and define
-α₂(Ω) := sup { α > 0 : u_Ω^α is concave in Ω } (with sup ∅ = 0).
-Then α₂(Ω) ≤ α₂(B), and equality holds if and only if Ω is a disk."
+Specialised to p = 2 (paraphrase): let Ω ⊂ ℝ² be a bounded convex domain and B ⊂ ℝ² an open
+disk, and let u_Ω and u_B be positive first Dirichlet eigenfunctions of -Δ on Ω and on B. Set
+α₂(Ω) := sup { α > 0 : u_Ω^α is concave in Ω }, with sup ∅ = 0 (the paper's (1.2)). Then
+α₂(Ω) ≤ α₂(B), with equality if and only if Ω is a disk.
 -/
 
 namespace LindqvistConjecturePlane
@@ -42,9 +42,9 @@ def IsFirstDirichletEigenfunction (Ω : Set Plane) (u : Plane → ℝ) : Prop :=
 noncomputable def concavityExponent (Ω : Set Plane) (u : Plane → ℝ) : ℝ :=
   sSup {α : ℝ | 0 < α ∧ ConcaveOn ℝ Ω (fun x => (u x) ^ α)}
 
-/-- 
-Theorem 1.1: For a bounded convex domain Ω and an open disk B, the concavity exponent 
-of the first Dirichlet eigenfunction of Ω is at most that of B, with equality 
+/--
+Theorem 1.1 (p = 2): For a bounded convex domain Ω and an open disk B, the concavity exponent
+of the first Dirichlet eigenfunction of Ω is at most that of B, with equality
 if and only if Ω is a disk.
 -/
 @[eval_problem]
