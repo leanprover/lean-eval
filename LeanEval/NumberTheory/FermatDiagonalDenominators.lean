@@ -3,13 +3,13 @@ import EvalTools.Markers
 
 namespace FermatDiagonalDenominators
 
-/-- The `s`-th subdiagonal sequence `A_s(k) = (1 / (2 s + 3)) * choose (3 k + 2 s) (2 s + 2)`
-of the first Fermat-coefficient array (Seon-Hong Kim, Eq. (21)). -/
+/-- The sequence `A_s(k) = (1 / (2 s + 3)) * choose (3 k + 2 s) (2 s + 2)` on the diagonal
+`j - k = s + 1` of the first Fermat-coefficient array (Seon-Hong Kim, Eq. (21)). -/
 def fermatDiagA (s k : ℕ) : ℚ :=
   (Nat.choose (3 * k + 2 * s) (2 * s + 2) : ℚ) / (2 * s + 3 : ℚ)
 
-/-- The `s`-th subdiagonal sequence `B_s(k) = (1 / (2 s + 3)) * choose (3 k + 2 s + 1) (2 s + 2)`
-of the second Fermat-coefficient array (Seon-Hong Kim, Eq. (21)). -/
+/-- The sequence `B_s(k) = (1 / (2 s + 3)) * choose (3 k + 2 s + 1) (2 s + 2)` on the diagonal
+`j - k = s + 1` of the second Fermat-coefficient array (Seon-Hong Kim, Eq. (21)). -/
 def fermatDiagB (s k : ℕ) : ℚ :=
   (Nat.choose (3 * k + 2 * s + 1) (2 * s + 2) : ℚ) / (2 * s + 3 : ℚ)
 
