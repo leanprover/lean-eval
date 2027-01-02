@@ -15,7 +15,10 @@ noncomputable def ismailKimStantonPoly (h a n : ℕ) : Polynomial ℤ :=
 **The Ismail–Kim–Stanton sign conjecture**
 (Nancy S. S. Gu, Wenkai Yang, and Ning-Bin Zhao,
 *A proof of the Ismail-Kim-Stanton sign conjecture*,
-arXiv:2612.49884v1, 2026, Theorem 1.2, proving Conjecture 1.1).
+arXiv:2612.49884v1, 2026, Theorem 1.2, proving Conjecture 1.1; unrefereed).
+The conjecture is Ismail, Kim and Stanton, Constr. Approx. 15 (1999), Section 7,
+Conjecture 1, in the range `|b| ≤ h` of Bhatnagar and Schlosser (2019). For `h = 1`
+it is the first Borwein conjecture.
 
 Let `K = 2h + 1`, where `h` is a positive integer, and let `1 ≤ a ≤ h` with
 `gcd(a, K) = 1`. For any nonnegative integer `n`, write
