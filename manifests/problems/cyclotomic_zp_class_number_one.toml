@@ -1,0 +1,18 @@
+id = "cyclotomic_zp_class_number_one"
+title = "Ueki: class number one for eleven layers of cyclotomic Z_p-extensions of Q"
+module = "LeanEval.NumberTheory.CyclotomicZpClassNumberOne"
+holes = ["CyclotomicZpClassNumberOne.cyclotomic_zp_class_number_one"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Jun Ueki, Class number one for some layers of cyclotomic Z_p-extensions of Q, arXiv:2612.51026v1 (31 December 2026), Theorem 1.1. Proves unconditionally (without GRH) that the n-th layer k_{p^n} of the cyclotomic Z_p-extension of Q has class number 1 for all p^n in {29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4, 5^3}."
+notes = "For an odd prime p and n >= 1, Gal(Q(zeta_{p^{n+1}})/Q) is cyclic of order (p - 1) p^n and therefore has a unique subgroup H of order p - 1; its fixed field k_{p^n} is uniquely characterized among IntermediateField Q (CyclotomicField (p^(n+1)) Q) by Module.finrank Q K = p^n. Uses Mathlib's CyclotomicField, IntermediateField, and NumberField.classNumber directly."
+informal_solution = """
+Ueki (arXiv:2612.51026v1, Sections 4–7) proves h(k_{p^n}) = 1 unconditionally for each of the eleven prime powers p^n ∈ {29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4, 5^3} in three steps:
+1. Principal prime ideals (Section 4): Using integral linear combinations α = c + ∑_i a_i η_i of Gaussian periods η_i = ∑_{a ∈ H} ζ_{p^{n+1}}^{g^i a} ∈ O_{k_{p^n}} (whose norms N(α) are computed via cyclic circulant/DFT formulas), show that every prime ideal lying above a large set of completely split primes q (those with q^{p-1} ≡ 1 mod p^{n+1}) is principal, either directly one by one or via linear algebra over the Galois module structure.
+2. Analytic upper bound on h(k_{p^n}) (Section 5): Combine Miller's unconditional class number inequality (derived from the Odlyzko–Poitou–Stark explicit formula for Dedekind zeta functions of totally real fields) with Friedman's identities and the principal prime ideals from Step 1 to obtain an explicit upper bound B on the class number h(k_{p^n}).
+3. Prime exclusion (Section 6): For every prime ℓ ≤ B, use Galois module congruences (the action of Gal(k_{p^n}/Q) ≅ Z/p^n Z on the ℓ-part of the class group, genus theory / Iwasawa-theoretic divisibility constraints, and known class numbers of subfields k_{p^j} for j < n) to exclude ℓ | h(k_{p^n}). Together with h(k_{p^n}) ≤ B, this forces h(k_{p^n}) = 1.
+"""
