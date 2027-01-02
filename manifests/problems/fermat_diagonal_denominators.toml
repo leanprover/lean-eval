@@ -1,0 +1,18 @@
+id = "fermat_diagonal_denominators"
+title = "Kim: reduced denominators on the diagonals of Fermat-coefficient arrays"
+module = "LeanEval.NumberTheory.FermatDiagonalDenominators"
+holes = ["FermatDiagonalDenominators.fermat_diagonal_denominators"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Seon-Hong Kim, Lucas-like polynomials, Fermat coefficients, and integral diagonals, arXiv:2612.49977v1 (31 December 2026), Theorem 9 (p. 9, proved on p. 10; the sequences are defined in Eq. (21), p. 9). For 2s + 3 = 3^e * u with 3 not dividing u, proves that every reduced denominator of A_s(k) = (1/(2s+3)) C(3k+2s, 2s+2) and B_s(k) = (1/(2s+3)) C(3k+2s+1, 2s+2) (k >= 1) divides u, and that u occurs infinitely often in both sequences."
+notes = "Uses Mathlib's Rat.den (the reduced positive denominator, equal to 1 for integers, matching the paper's convention) and Nat.choose. For k >= 1 the upper index 3k + 2s (or 3k + 2s + 1) is at least 2s + 2, so Nat.choose agrees with the paper's binomial polynomial (21) evaluated at k; k = 0 is excluded throughout. The variables e and u are universally quantified, but the hypotheses determine them (e is the 3-adic valuation of 2s + 3), and u >= 1 since 2s + 3 is nonzero. The paper's final sentence (u is the largest reduced denominator) follows from the two stated parts and is not stated separately. The proof is elementary: a coprimality argument for the power of 3, and Lucas's theorem (in Mathlib as Choose.choose_modEq_prod_range_choose_nat) with a residue class argument modulo a product of prime powers for the infinitely many occurrences, so the problem is at the easy end of the catalog."
+informal_solution = """
+Seon-Hong Kim (arXiv:2612.49977v1, proof of Theorem 9, p. 10). Put d = 2s + 3 = 3^e u with 3 not dividing u. For c = 2 (the sequence A_s) and c = 1 (the sequence B_s), put t = 3k - c >= 1 and C(t) = C(t + d - 1, d - 1). Then t + d - 1 is 3k + 2s + 2 - c, so the k-th term of the sequence is C(t) / d.
+Step 1 (every denominator divides u). The identity t C(t + d - 1, d - 1) = d C(t + d - 1, d) shows that 3^e divides t C(t). Since t = 3k - c is not divisible by 3, 3^e divides C(t). Hence C(t) / d = (C(t) / 3^e) / u, whose reduced denominator divides u.
+Step 2 (u occurs infinitely often). If u = 1, every term is an integer, with denominator 1 = u. Otherwise, for each prime p dividing u, choose r_p with p^(r_p) > d - 1, and let M be the product of the p^(r_p). Since M is coprime to 3, the congruence 3k ≡ c (mod M) has infinitely many solutions k >= 1. For such k and each p dividing u, write t = v p^(r_p). Modulo p, (1 + z)^(t + d - 1) ≡ (1 + z^(p^(r_p)))^v (1 + z)^(d - 1). Because p^(r_p) > d - 1, comparing coefficients of z^(d - 1) gives C(t) ≡ 1 (mod p) (this is Lucas's theorem). So C(t) is coprime to u. Together with Step 1, gcd(C(t), d) = 3^e, and the reduced denominator of C(t) / d is d / 3^e = u.
+Taking t ≡ 0 modulo u alone is not enough: for s = 6 (d = 15, u = 5) and k = 14, t = 40 and A_6(14) = C(54, 14) / 15 is an integer.
+"""
