@@ -1,0 +1,15 @@
+id = "small_doubling_nilpotent_bounded_exponent"
+title = "Agrawal: small doubling in nilpotent groups of bounded exponent"
+module = "LeanEval.GroupTheory.SmallDoublingNilpotent"
+holes = ["SmallDoublingNilpotent.small_doubling_nilpotent_bounded_exponent"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Kanav Agrawal, Small doubling in nilpotent groups of bounded exponent, arXiv:2612.50746v1 (31 December 2026), Theorem 1.2. Proves that if G has nilpotency class at most s >= 1 and exponent dividing m >= 2, and A subset G is finite and nonempty with |A^2| <= K|A|, then there is a finite subgroup H <= G with |H| <= |A| covering A by at most (2K)^(C m^3 s 2^(s-1)) left cosets and at most (2K)^(C m^3 s 2^(s-1)) right cosets, for an absolute constant C."
+notes = "Uses Mathlib's Group.IsNilpotent, Group.nilpotencyClass, Finset.image₂ / Pointwise A * A, and Subgroup G. Expresses N_L(A, H) <= B and N_R(A, H) <= B equivalently via the existence of finite sets X, Y of cardinality <= B such that every a in A lies in some xH (resp. Hy)."
+informal_solution = """
+Kanav Agrawal (arXiv:2612.50746v1, Theorem 1.2) proves the bound by induction on the nilpotency class s, using the polynomial Freiman–Ruzsa / Marton theorem of Gowers, Green, Manners, and Tao (GGMT) in bounded-exponent abelian groups both for the base case s = 1 and on the last nontrivial term of the lower central series at each induction step. Passing to the quotient modulo the central subgroup, the induction hypothesis produces a subgroup covering the projection; a weighted estimate for biadditive commutator maps then controls both the index and the central kernel when lifting the cover back to G, yielding a single finite subgroup H <= G of order at most |A| that covers A by at most (2K)^(C m^3 s 2^(s-1)) cosets on each side.
+"""
