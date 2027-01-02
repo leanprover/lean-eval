@@ -1,0 +1,17 @@
+id = "t_intersecting_minimum_degree"
+title = "Linz: minimum degree version of the t-intersecting Hilton–Milner theorem"
+module = "LeanEval.Combinatorics.TIntersectingMinimumDegree"
+holes = ["TIntersectingMinimumDegree.t_intersecting_minimum_degree"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "William Linz, A minimum degree theorem for nontrivial d-wise t-intersecting families, arXiv:2612.50866v1 (31 December 2026), Theorem 4. Proves the minimum degree analogue of the t-intersecting Hilton–Milner theorem of Frankl and Ahlswede–Khachatrian for n ≥ 10 t² k⁴, with equality characterization."
+notes = "Ground set [n] is modeled as Fin n with 0-indexed initial segments initSeg n m = {x : Fin n | x.val < m} corresponding to [m]. Since t ≥ 1, k ≥ t + 1 ≥ 2, and n ≥ 10 t² k⁴ ≥ 160, Fin n is nonempty so minDegree F equals the exact minimum of degree F over Fin n, and all indices in H(n, k, t) and A(n, k, t) lie strictly inside Fin n."
+informal_solution = """
+Linz (arXiv:2612.50866v1, Section 2) proves Theorem 4 by splitting on the t-covering number τ_t(F), the smallest size of a set T ⊂ [n] meeting every F ∈ F in at least t elements. Because F is nontrivial t-intersecting, τ_t(F) ≥ t + 1. If k = t + 1, then F is contained in a copy of A(n, t + 1, t) and δ(F) = 0 = max{δ(H), δ(A)}. For k ≥ t + 2:
+Case 1 (τ_t(F) = t + 1): Pick a minimum t-cover T of size t + 1 and add all k-sets containing T (which cannot decrease δ(F)). For each i ∈ T define the residual family B_i = {B ∈ ([n] ∖ T choose k - t) : (T ∖ {i}) ∪ B ∈ F}. By nontriviality, at least two B_i are nonempty, and distinct B_i, B_j are cross-intersecting. Pick nonempty B_a, B_b and let S = B_a ∪ B_b (|S| ≤ 2(k - t)); every B ∈ B_i intersects S. Apply the Δ-system / sunflower method to each B_i: decompose B_i into its maximal sunflower centers of size r = k + 1. Bounding the contributions of centers of each size shows that either every member of ⋃_i B_i meets a single vertex (putting F inside a copy of H(n, k, t)), or at most one vertex of T has nonempty residual family contradicting nontriviality, or else δ(F) is strictly below max{δ(H(n, k, t)), δ(A(n, k, t))} unless F ⊆ A(n, k, t) (when all centers have size 1 and form a single extra vertex outside T, giving a (t + 2)-set with |F ∩ [t + 2]| ≥ t + 1).
+Case 2 (τ_t(F) ≥ t + 2): Recent upper bounds on the size |F| of t-intersecting families with τ_t(F) ≥ t + 2 together with the averaging inequality δ(F) ≤ k|F|/n and the threshold n ≥ 10 t² k⁴ yield δ(F) < max{δ(H(n, k, t)), δ(A(n, k, t))}, so strict inequality holds throughout Case 2.
+"""
