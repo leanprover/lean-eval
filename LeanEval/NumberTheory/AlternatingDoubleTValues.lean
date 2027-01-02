@@ -11,9 +11,9 @@ and doubly barred alternating double `t`-value are defined by the absolutely con
 * `t(p, q) = ∑_{a > b, a, b ∈ O} 1 / (a^p b^q)`,
 * `D_{p, q} = ∑_{a > b, a, b ∈ O} χ(a) χ(b) / (a^p b^q)`.
 
-Answering a question of Charlton, Cezar Lupu proved an explicit binomial midpoint identity
-expressing `D_{p, q}` (for odd `q`) and `t(p, q)` (for even `q`) in terms of ordinary
-single and double `t`-values of the same weight `w = p + q` and depth at most two.
+Cezar Lupu proved an explicit binomial midpoint identity expressing `D_{p, q}` (for odd `q`)
+and `t(p, q)` (for even `q`) in terms of ordinary single and double `t`-values of the same
+weight `w = p + q` and depth at most two. For odd `q` this answers a question of Charlton.
 
 ## Reference
 * Cezar Lupu, *A midpoint identity and a converse for alternating double `t`-values*,
