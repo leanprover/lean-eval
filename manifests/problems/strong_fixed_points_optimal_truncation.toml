@@ -1,0 +1,18 @@
+id = "strong_fixed_points_optimal_truncation"
+title = "Burnette: least term and optimal truncation for strong fixed points of random permutations"
+module = "LeanEval.Combinatorics.StrongFixedPointsApproximation"
+holes = ["StrongFixedPointsApproximation.strong_fixed_points_optimal_truncation"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Charles Burnette, Strong fixed points of random permutations, arXiv:2612.51193v1 (31 December 2026), Theorem 4.1. Establishes the exact optimal truncation index J = ⌊n/2⌋ for total variation distance (n ≥ 8) and P(I_n = 0) error (n ≥ 9), and the least-term index j = ⌈n/2⌉ in the reciprocal falling factorial expansion (n ≥ 11), with all three thresholds sharp."
+notes = "Models the probability generating polynomial P_n(u), the formal power series expansion Φ_j(u) = [z^j](1 + (1 - u)z F(z))^{-2}, and the partial sums S_{n,J}(u) = ∑_{j=0}^J Φ_j(u)/(n)_j over Polynomial ℚ using Mathlib's PowerSeries, Ring.inverse, and Nat.descFactorial. Since denomFactor = 1 + (1 - u)z F(z) has constant coefficient 1, denomFactor * denomFactor is a unit in PowerSeries (Polynomial ℚ) so Ring.inverse gives its exact multiplicative inverse."
+informal_solution = """
+Burnette (arXiv:2612.51193v1, Sections 3–4) expands the probability generating polynomial P_n(u) of the number I_n of strong fixed points of a uniform random permutation of [n] into reciprocal falling factorials ∑_{j=0}^J Φ_j(u)/(n)_j, where ∑_{j≥0} Φ_j(u) z^j = (1 + (1 - u) z F(z))^{-2} = (1 - z A(z))^2 / (1 - u z A(z))^2 and A(z) = F(z)/(1 + z F(z)) is the OGF of permutations with no strong fixed points.
+1. Remainder representation (Theorem A): Interpreting compositions of n + 1 into gap lengths + 1 with weight f(i) = (i - 1)! shows that for M = n + 1 = 2q + δ (δ ∈ {0, 1}), the remainder n!(P_n - S_{n, ⌊n/2⌋}) equals [z^{n+1}] G(X_q) where X_q truncates X = z F(z) at degree q, and expands asymptotically in terms of f(q - i) f(q - j) [z^{δ+i+j}] (G''(X)/2).
+2. Asymptotic optimal truncation (Theorem B): Applying Theorem A to real-coefficient analytic functions G determines the unique best partial sum index for all sufficiently large M via the signs of the leading nonzero coefficients of G''(X); for G(t) = t/(1 + t) (giving P_n(0)), this yields J* = ⌊n/2⌋ for all large n.
+3. Sharp thresholds (Theorem 4.1, Section 4): Determining the coefficient signs of Φ_j via D_p = A^p (1 - z A)^2 and explicit finite-n inequalities for the norm ratios ‖Φ_j‖/(n)_j and remainder norms ‖P_n - S_{n,J}‖ and |P_n(0) - S_{n,J}(0)| establishes that j = ⌈n/2⌉ is the unique least-term index for all n ≥ 11 (failing at n = 10), J = ⌊n/2⌋ uniquely minimizes ‖P_n - S_{n,J}‖ for all n ≥ 8 (failing at n = 7), and J = ⌊n/2⌋ uniquely minimizes |P_n(0) - S_{n,J}(0)| for all n ≥ 9 (failing at n = 8).
+"""
