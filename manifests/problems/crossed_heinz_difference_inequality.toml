@@ -1,0 +1,11 @@
+id = "crossed_heinz_difference_inequality"
+title = "Sababheh–Bourin: sharp crossed-Heinz difference inequality for unitarily invariant norms"
+module = "LeanEval.Analysis.CrossedHeinzDifferenceInequality"
+holes = ["CrossedHeinzDifferenceInequality.crossed_heinz_difference_inequality"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Mohammad Sababheh and Jean-Christophe Bourin, A noncommutative trapezoid inequality with applications to Heinz differences, arXiv:2612.45833v3 (31 December 2026), Theorem 3.1."
