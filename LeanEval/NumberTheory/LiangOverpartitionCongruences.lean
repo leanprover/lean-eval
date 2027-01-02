@@ -5,7 +5,8 @@ import EvalTools.Markers
 # Congruences for Overpartitions Modulo Powers of 2 (Saikia–Talukdar)
 
 Let `p̄(n)` denote the number of overpartitions of `n`, given by
-`p̄(n) = ∑_{λ ⊢ n} 2^{d(λ)}`, where `d(λ)` is the number of distinct parts of a partition `λ` of `n`.
+`p̄(n) = ∑_{λ ⊢ n} 2^{d(λ)}`, where `d(λ)` is the number of distinct parts of a partition `λ`
+of `n`.
 
 Liang (2025) conjectured that for every integer `m ≥ 2` and all nonnegative integers `α, n`,
 `p̄(3^{2^m α + 2^m - 1} (24n + 5)) ≡ p̄(3^{2^m α + 2^m - 1} (24n + 13)) ≡ 0 (mod 2^{m + 6})`,
