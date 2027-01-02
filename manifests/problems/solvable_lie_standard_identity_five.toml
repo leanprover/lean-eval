@@ -1,0 +1,15 @@
+id = "solvable_lie_standard_identity_five"
+title = "Ismailov–Mashurov: nilpotency class of L'' for solvable Lie algebras satisfying the standard identity of degree 5"
+module = "LeanEval.Algebra.SolvableLieStandardIdentityFive"
+holes = ["SolvableLieStandardIdentityFive.solvable_lie_standard_identity_five"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Nurlan Ismailov and Farukh Mashurov, Solvable Lie algebras satisfying the standard identity of degree five, arXiv:2612.48930v1 (30 December 2026), Theorem 1. Proves that if a solvable Lie algebra L over a field of characteristic zero satisfies the standard Lie identity of degree five and L^(d) = 0 for d >= 3, then L'' is nilpotent of class at most 3 * 2^(d - 3) - 2, settling the conjecture of Tulenbaev, Umirbaev, and Zhelyabin for the variety of the Witt algebra W_1."
+notes = "Uses Mathlib's LieAlgebra.derivedSeries (where derivedSeries F L 0 = ⊤ and derivedSeries F L 2 = L'') and LieModule.lowerCentralSeries (where lowerCentralSeries F M M 0 = ⊤ = γ_1(M) and lowerCentralSeries F M M c = ⊥ means γ_{c+1}(M) = 0, i.e. nilpotency class at most c). For d = 3, the bound is 3 * 2^0 - 2 = 1, asserting [L'', L''] = 0."
+informal_solution = """
+Ismailov and Mashurov (arXiv:2612.48930v1, Theorem 1) define the Razmyslov operators T(x, y, z) = ad[x, y] ad z + ad[y, z] ad x + ad[z, x] ad y in End_F(L) and let R be the associative subalgebra they generate (without identity). First, L'' = R L for every Lie algebra L over char 0 since 2[[x, y], [z, u]] = T(x, y, z)u - T(x, y, u)z. Under the standard Lie identity of degree five, Razmyslov's identities imply that R is commutative and [ad x, A] in R with [ad x, A]y = [ad y, A]x for all A in R and x, y in L. From this one deduces [AU, AU] = A^2[U, U] for any subspace U and [I, L''] <= RI for any ideal I, hence γ_n(L'') <= R^n L for all n >= 1. For d = 3, L^(3) = [L'', L''] = 0 gives nilpotency class at most 1. For d >= 4 and any A in R, induction using A^(2m) L'' = [A^m L', A^m L'] <= L^(k+1) and AL <= L'' yields A^(m_k) L <= L^(k) with m_3 = 2 and m_{k+1} = 2 m_k + 1, so m_d = 3 * 2^(d-3) - 1 and A^(m_d) L = 0. Multilinearizing (t_1 A_1 + ... + t_m A_m)^m = 0 over the characteristic-zero field F and using commutativity of R gives R^(m_d) L = 0, hence γ_{m_d}(L'') = 0, so L'' has nilpotency class at most m_d - 1 = 3 * 2^(d-3) - 2.
+"""
