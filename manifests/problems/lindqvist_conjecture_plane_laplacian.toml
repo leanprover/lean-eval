@@ -1,0 +1,11 @@
+id = "lindqvist_conjecture_plane_laplacian"
+title = "Gallo–Moraschi: Lindqvist's conjecture for the first Dirichlet Laplacian eigenfunction in the plane"
+module = "LeanEval.Analysis.LindqvistConjecturePlane"
+holes = ["LindqvistConjecturePlane.lindqvist_conjecture_plane_laplacian"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Marco Gallo and Riccardo Moraschi, Lindqvist's conjecture for the first eigenfunction in the plane, arXiv:2612.50898v1 (31 December 2026), Theorem 1.1 (p = 2 case)."
