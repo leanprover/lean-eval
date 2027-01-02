@@ -1,0 +1,17 @@
+id = "lapidary_numbers_asymptotic"
+title = "Chen: sharp asymptotic and explicit bounds for the lapidary numbers"
+module = "LeanEval.Combinatorics.LapidaryNumbersAsymptotic"
+holes = ["LapidaryNumbersAsymptotic.lapidary_numbers_asymptotic"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Chao Chen, Lapidary numbers, a Gaussian limit shape, and optimal search for hysteresis thresholds, arXiv:2612.51101v1 (31 December 2026), Theorem 1.1 Eq. (4) and Theorem 1.2 Eq. (6). Proves the sharp asymptotic L(k) ~ (2 π (ln 2)^2)^{-1/4} 2^{k/2} k^{-1/4} and computer-free all-t explicit bounds (1/32) 2^{t/2} t^{-1/4} <= L(t + 1) <= 4 * 2^{t/2} t^{-1/4} for the Durfee sides L(k) of Nomoto's partition sequence lambda^(k+1) = lambda^(k) + (lambda^(k))*."
+notes = "Partitions are represented concretely as Multiset ℕ with computable conjugate partitionConjugate, recursive sequence lapidaryPartition, and Durfee side durfeeSide. For k = 1, 2, 3, 4 this gives L(1) = 1, L(2) = 1, L(3) = 1, L(4) = 2 (matching d_t = L(t + 1) in Section 1.1 of the paper)."
+informal_solution = """
+Chao Chen (arXiv:2612.51101v1, Sections 3–5) normalizes each partition λ^{(t+1)} to a unit-area planar hypograph φ_t whose polar-log boundary defines a probability density f_t on ℝ satisfying the exact Durfee identity d_t := L(t + 1) = 2^{t/2} √(f_t(a)), where a = (1/2) ln 2.
+1. Polar-log transfer operator and local limit theorem (Theorem 1.1): The iteration λ^{(k+1)} = λ^{(k)} + (λ^{(k)})* acts on the polar-log density f_t by an exact diffusive convolution/reflection operator with step variance a^2 = ((ln 2)/2)^2. Using an entropy estimate and a staircase change of variables to eliminate lattice oscillations, Chen proves the uniform Gaussian local limit theorem sup_{z ∈ ℝ} |√t f_t(√t z) - G*(z)| → 0 as t → ∞, where G*(z) = (a √(2π))^{-1} exp(-z^2 / (2 a^2)). Evaluating at z = a / √t → 0 gives f_t(a) ~ (a √(2π t))^{-1}, hence d_t / (2^{t/2} t^{-1/4}) → (2 / (π (ln 2)^2))^{1/4} and L(k) / (2^{k/2} k^{-1/4}) → (2π (ln 2)^2)^{-1/4}.
+2. Computer-free all-t explicit bounds (Theorem 1.2): Comparing the discrete partition iteration against explicit upper and lower barrier profiles yields (1/32) 2^{t/2} t^{-1/4} ≤ L(t + 1) ≤ 4 · 2^{t/2} t^{-1/4} for every integer t ≥ 1.
+"""
