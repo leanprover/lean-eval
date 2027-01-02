@@ -37,7 +37,8 @@ def HasProperlyColoredHamiltonCycle {V C : Type*} [Fintype V]
 /--
 **Lo's Conjecture on long properly colored paths and Hamilton cycles**
 (Tingting Han, Ruonan Li, and Bo Ning, *Long properly colored paths in connected graphs*,
-arXiv:2612.50825v1, 2026, Theorem 1.5, resolving Conjecture 1.1 of Lo).
+arXiv:2612.50825v1, 2026, Theorem 1.5, stated by the authors to resolve Conjecture 1.9 of
+Lo, J. Graph Theory 2014).
 
 Every connected finite simple edge-colored graph `G` with edge coloring `c` and minimum color
 degree at least `d` contains either a properly colored Hamilton cycle or a properly colored path
