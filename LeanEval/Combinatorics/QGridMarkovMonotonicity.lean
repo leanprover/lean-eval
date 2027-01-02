@@ -5,14 +5,16 @@ import EvalTools.Markers
 # Monotonicity of `q`-Grid Markov Numbers (Oğuz–Sagan)
 
 For nonnegative integers `x, y : ℕ`, the generalized Christoffel path `c_{x, y}` is the
-North–East lattice path from `(0, 0)` to `(x, y)` staying weakly below the line segment from
-`(0, 0)` to `(x, y)` with no interior lattice points between them (coded as a word in `{a, b}`,
-where `a` is an East step and `b` is a North step). Replacing each `a` by
+North-East lattice path from `(0, 0)` to `(x, y)` whose highest point on the vertical line through
+`(i, 0)` is `(i, ⌊iy/x⌋)` for `0 ≤ i ≤ x` when `x > 0`, and which is `b^y` when `x = 0` (coded as
+a word in `{a, b}`, where `a` is an East step and `b` is a North step). It stays weakly below
+the segment from `(0, 0)` to `(x, y)` and passes through every lattice point on it. Replacing
+each `a` by
 `A(q) = [[q², q], [q², 1 + q]]` and each `b` by `B(q) = [[q + q², 1], [q, 1]]` in
 `Matrix (Fin 2) (Fin 2) ℤ[q]`, the `q`-grid Markov number `gm_q(x, y)` is the `(1, 2)`-entry
 of the resulting matrix product `M(q)^{c_{x, y}}`. At `q = 1`, `gm_1(x, y)` recovers the grid
 Markov numbers of Lagisquet–Pelantová–Tavenas–Vuillon (and the classical Markov numbers `m_{y/x}`
-when `gcd(x, y) = 1`).
+when `y ≤ x` and `gcd(x, y) = 1`).
 
 Ordering polynomials in `ℤ[q]` coefficientwise (`f < g` iff every coefficient of `g - f` is
 nonnegative and `f ≠ g`), Ezgi Kantarcı Oğuz and Bruce E. Sagan proved `q`-analogues of all
@@ -58,9 +60,13 @@ def PolyCoeffLt (f g : ℤ[X]) : Prop :=
   (∀ k : ℕ, f.coeff k ≤ g.coeff k) ∧ f ≠ g
 
 /-- **Oğuz–Sagan, Theorem 1.4**: For all `(x, y) ∈ ℕ²`:
-1. (Fixed numerator) If `x > y`, then `gm_q(x, y) < gm_q(x, y + 1)`.
-2. (Fixed denominator) If `x ≥ y`, then `gm_q(x, y) < gm_q(x + 1, y)`.
-3. (Fixed sum) If `x ≥ y ≥ 1`, then `gm_q(x, y) < gm_q(x + 1, y - 1)`. -/
+1. (Fixed denominator) If `x > y`, then `gm_q(x, y) < gm_q(x, y + 1)`.
+2. (Fixed numerator) If `x ≥ y`, then `gm_q(x, y) < gm_q(x + 1, y)`.
+3. (Fixed sum) If `x ≥ y ≥ 1`, then `gm_q(x, y) < gm_q(x + 1, y - 1)`.
+
+Here `gm_q(x, y)` refines `m_{y/x}`, so varying `y` fixes the denominator and varying `x` fixes
+the numerator, as in the headings of Sections 5.1 and 5.2 of the paper. The statement of
+Theorem 1.4 there swaps the first two labels. -/
 @[eval_problem]
 theorem q_grid_markov_monotonicity (x y : ℕ) :
     (y < x → PolyCoeffLt (qGridMarkov x y) (qGridMarkov x (y + 1))) ∧
