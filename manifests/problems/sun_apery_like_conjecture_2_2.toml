@@ -1,0 +1,15 @@
+id = "sun_apery_like_conjecture_2_2"
+title = "Li–Sun: Sun's Conjecture 2.2 on Apéry-like numbers S_n"
+module = "LeanEval.NumberTheory.SunAperyLikeConjectureTwoTwo"
+holes = ["SunAperyLikeConjectureTwoTwo.sun_apery_like_conjecture_2_2"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Yu-Tian Li and Zhi-Hong Sun, Proofs of two conjectures on Apéry-like numbers S_n, arXiv:2612.50681v1 (31 December 2026), Theorem 1.1 (Sun's Conjecture 2.2). For a prime p = 1 or 3 mod 8, written p = x^2 + 2y^2, S_{(p-1)/2} = (5*2^{p-1} - 1)x^2 - 2p (mod p^2) and S_{(p^2-1)/2} = 4(5*2^{p-1} - 1)x^4 - 16 x^2 p (mod p^2)."
+notes = "S_n is the same binomial sum used in sun_apery_like_supercongruence, which formalizes Theorem 1.2 rather than Theorem 1.1. The representation p = x^2 + 2y^2 is existentially quantified. Both congruences are over the integers modulo p^2. The value of x is unique up to sign, so x^2 and x^4 do not depend on the choice of sign."
+informal_solution = """
+Li and Sun (arXiv:2612.50681v1) prove Sun's Conjecture 2.2 as Theorem 1.1. For primes p = 1 or 3 mod 8 they differentiate a terminating Watson identity and interpolate a polynomial modulo p^2 to express S_{(p-1)/2} in terms of a known binomial sum. A two-digit expansion then gives the congruence for S_{(p^2-1)/2} modulo p^2.
+"""
