@@ -1,0 +1,15 @@
+id = "euler_conductor_colon_not_le"
+title = "Zhang–Zuo: the Euler conductor is not contained in the Tjurina ideal"
+module = "LeanEval.RingTheory.EulerConductor"
+holes = ["EulerConductor.euler_conductor_colon_not_le"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Yizhi Zhang and Huaiqing Zuo, The Hassanzadeh–Nasrollah Nejad–Simis Conjecture on Euler Conductors, arXiv:2610.09833v1 (7 October 2026), Theorem 1.2. Implies Conjecture 3.6 of S. H. Hassanzadeh, A. Nasrollah Nejad, and A. Simis for isolated hypersurface singularities over a field of characteristic zero."
+notes = "The colon ideal `I : f` is Mathlib's submodule colon of `I` by the singleton `{f}`. The ideal `(I, f)` is `I ⊔ Ideal.span {f}`. The hypothesis `d_{A/k} a = 0` is vanishing of the universal Kähler differential of the class of `f` in `R/I`. Only the quotient `R/I` is required to be Noetherian, matching the paper. The original isolated-singularity form is the case `R = k[[x₁, …, xₙ]]` and `I = J_f`."
+informal_solution = """
+Zhang and Zuo (arXiv:2610.09833v1) reduce a hypothetical containment `I : f ⊆ (I, f)` to a nonzero square-zero element `c` of `C = A/(a²)` whose annihilator equals the principal ideal `(c)`. They then prove the conormal obstruction `d_{C/k} c ∉ c Ω_{C/k}`. For a finite-dimensional algebra this follows from a differential trace over the dual numbers. Localization at a minimal prime and a coefficient-field lifting reduce the Noetherian case to that computation. The isolated-singularity conjecture is the Jacobian-ideal case, using a comparison of ordinary and continuous Kähler differentials on formal power series.
+"""
