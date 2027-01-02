@@ -1,0 +1,15 @@
+id = "planar_diameter_partition_filimonov_disproof"
+title = "Tolmachev: disproof of Filimonov's conjecture on diameter partitions of planar sets"
+module = "LeanEval.Geometry.PlanarDiameterPartition"
+holes = ["PlanarDiameterPartition.planar_diameter_partition_filimonov_disproof"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Alexander Tolmachev, A counterexample to the Heppes–Lenz conjecture on coverings of the plane, arXiv:2612.51190v1 (31 December 2026), Section 4 (corollary of Theorem 1). Proves that for all sufficiently large k, every planar set of diameter at most 1 can be partitioned into at most k parts of diameter strictly less than 1.092236 / sqrt(k), disproving Filimonov's 2010 conjecture that the optimal leading constant is sqrt(2*pi / (3*sqrt(3)))."
+notes = "Uses EuclideanSpace ℝ (Fin 2) with its standard Euclidean distance. Each part's diameter being strictly less than 1.092236 / sqrt(k) is expressed uniformly via a bound d < 1092236 / (1000000 * Real.sqrt k) with dist x y <= d on every fiber f⁻¹({i})."
+informal_solution = """
+Tolmachev (arXiv:2612.51190v1, Theorem 1 and Section 4) constructs a periodic tiling T_2 of the plane by convex pentagons, hexagons, and heptagons of diameter 1 with 12 tiles per period cell and mean tile area S = 265146131962 / 402743297305 > 0.6583502, strictly exceeding the regular hexagon area 3*sqrt(3)/8 (disproving the planar Heppes–Lenz conjecture). Dilating T_2 by r > 0 and translating uniformly modulo the scaled periods, the isodiametric inequality applied to X - r Q_i (of diameter at most 1 + r) bounds the expected number of tiles meeting a compact set X of diameter 1 by pi (1 + r)^2 / (4 S r^2). Setting gamma = sqrt(pi / (4 S)) = sqrt(402743297305 * pi / (4 * 265146131962)) < 1.092236, choosing r slightly above gamma / (sqrt(k + 1) - gamma) yields a translate covering X by at most k tiles of diameter r, giving d_{2,k} <= gamma / (sqrt(k + 1) - gamma) < 1.092236 / sqrt(k) for all sufficiently large k.
+"""
