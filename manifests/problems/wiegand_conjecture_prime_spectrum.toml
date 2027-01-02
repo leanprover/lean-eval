@@ -1,0 +1,15 @@
+id = "wiegand_conjecture_prime_spectrum"
+title = "Kim: Wiegand's conjecture on prime spectra of 2D domains of finite type over Z"
+module = "LeanEval.Algebra.WiegandPrimeSpectrum"
+holes = ["WiegandPrimeSpectrum.wiegand_conjecture_prime_spectrum"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Hwankoo Kim, Wiegand's conjecture on prime spectra of two-dimensional domains of finite type over Z, arXiv:2612.50498v1 (31 December 2026), Theorem 2.9. Proves R. Wiegand's 1986 conjecture that every two-dimensional integral domain of finite type over Z has prime spectrum order-isomorphic and homeomorphic to Spec Z[X]."
+notes = "Uses Mathlib's CommRing A, IsDomain A, Algebra.FiniteType ℤ A (with the canonical ℤ-algebra structure on a CommRing), ringKrullDim A = 2, PrimeSpectrum A with its inclusion order (OrderIso ≃o) and Zariski topology (Homeomorph ≃ₜ), and Polynomial ℤ."
+informal_solution = """
+Hwankoo Kim (arXiv:2612.50498v1, Theorem 2.9) proves Wiegand's 1986 conjecture by verifying R. Wiegand's incidence axiom (RW) for every two-dimensional domain A of finite type over Z: given any finite set S of height-one primes and finite set T of height-two maximal ideals, there exist infinitely many distinct height-one primes P = sqrt(fA) outside S whose strict upper set G_A(P) contains T and meets G_A(Q) only inside T for all Q in S. Choosing an admissible base D and prescribing a residue class a + I on the union of the given curves (enlarged to contain T), Theorem 2.6 combines Hilbert irreducibility on the generic curve with a valuation argument to exclude vertical components, producing infinitely many irreducible curves realizing P = sqrt(fA) with f in a + I. By Wiegand's characterization of countable posets satisfying (RW) and the standard axioms of two-dimensional spectra, Spec A is order-isomorphic to Spec Z[X], and because both rings are Noetherian, the inclusion order determines the Zariski topology, yielding a homeomorphism as well.
+"""
