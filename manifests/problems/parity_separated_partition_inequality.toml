@@ -1,0 +1,18 @@
+id = "parity_separated_partition_inequality"
+title = "Li–Qu: inequality for partitions with parts separated by parity"
+module = "LeanEval.Combinatorics.ParitySeparatedPartitionInequality"
+holes = ["ParitySeparatedPartitionInequality.parity_separated_partition_inequality"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Haijun Li and Wenxia Qu, A bijective proof of an inequality for partitions with parts separated by parity, arXiv:2612.50656v1 (31 December 2026), Theorem 1.1 and Corollary 1.2. Proves p_{eu}^{od}(n) <= p_{ed}^{ou}(n) for all n >= 1 (equality iff n = 1, 4) and p_{eu}^{od}(n) <= o(n) + 2 for all n >= 1 (equality iff n = 16, 20, 24)."
+notes = "Uses Mathlib's finite type Nat.Partition n directly. Because Nat.Partition n is Fintype, Nat.card on each subtype equals the exact cardinality of the corresponding set of partitions without needing Decidable instances on Odd/Even."
+informal_solution = """
+Li and Qu (arXiv:2612.50656v1, Sections 2–4) prove Theorem 1.1 and Corollary 1.2 combinatorially by constructing an explicit injection from A(n) (partitions counted by p_{eu}^{od}(n)) into B(n) (partitions counted by p_{ed}^{ou}(n)) whose image contains at most two partitions with an even part.
+1. Staircase bijections (Lemmas 2.1–2.2): Removing the odd staircase δ_b = (2b - 1, 2b - 3, ..., 1) from the b odd parts gives a bijection F : A(n) -> {(b, λ) : n = b^2 + 2|λ|}, while Vandervelde's bijection G maps O(n) (partitions of n into odd parts, a subset of B(n)) to {(j, ν) : n = T_j + 2|ν|} where T_j = j(j + 1)/2 is the j-th triangular number.
+2. Twelve bijections and small-case analysis (Sections 3–4): Decomposing {(b, λ) : n = b^2 + 2|λ|} into classes according to the parity of b, the size of λ, and the relation between b^2 and nearby triangular numbers T_j, twelve explicit bijections map almost all pairs (b, λ) into {(j, ν) : n = T_j + 2|ν|} = G(O(n)). For the few remaining partitions in A(n), at most two extra images in B(n)  O(n) (partitions with a single distinct even part) are needed.
+3. Consequences: Since the injection lands in O(n) plus at most two elements of B(n)  O(n), it immediately gives both p_{eu}^{od}(n) <= o(n) + 2 (with equality iff n in {16, 20, 24}, where both extra images are hit and O(n) is exhausted) and p_{eu}^{od}(n) <= p_{ed}^{ou}(n) (with equality iff n = 1 or 4, where no unused elements of B(n) remain).
+"""
