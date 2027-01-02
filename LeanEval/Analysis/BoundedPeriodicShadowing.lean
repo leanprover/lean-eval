@@ -85,7 +85,8 @@ theorem bounded_periodic_shadowing_banach
     (HasBoundedShadowing T ↔ HasPeriodicShadowing T) ∧
     (HasPeriodicShadowing T ↔ HasStrictPeriodicShadowing T) ∧
     (HasStrictPeriodicShadowing T ↔
-      ∀ lam : ℂ, ‖lam‖ = 1 → IsSemiRegular (lam • ContinuousLinearMap.id ℂ X - (T : X →L[ℂ] X))) := by
+      ∀ lam : ℂ, ‖lam‖ = 1 →
+        IsSemiRegular (lam • ContinuousLinearMap.id ℂ X - (T : X →L[ℂ] X))) := by
   sorry
 
 end BoundedPeriodicShadowing
