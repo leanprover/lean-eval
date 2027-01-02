@@ -1,0 +1,12 @@
+{
+  "id": "q_grid_markov_monotonicity",
+  "module": "LeanEval.Combinatorics.QGridMarkovMonotonicity",
+  "holes": [
+    {
+      "name": "QGridMarkovMonotonicity.q_grid_markov_monotonicity",
+      "basename": "q_grid_markov_monotonicity",
+      "kind": "theorem",
+      "body": "/-- **O\u011fuz\u2013Sagan, Theorem 1.4**: For all `(x, y) \u2208 \u2115\u00b2`:\n1. (Fixed denominator) If `x > y`, then `gm_q(x, y) < gm_q(x, y + 1)`.\n2. (Fixed numerator) If `x \u2265 y`, then `gm_q(x, y) < gm_q(x + 1, y)`.\n3. (Fixed sum) If `x \u2265 y \u2265 1`, then `gm_q(x, y) < gm_q(x + 1, y - 1)`.\n\nHere `gm_q(x, y)` refines `m_{y/x}`, so varying `y` fixes the denominator and varying `x` fixes\nthe numerator, as in the headings of Sections 5.1 and 5.2 of the paper. The statement of\nTheorem 1.4 there swaps the first two labels. -/\ntheorem q_grid_markov_monotonicity (x y : \u2115) :\n    (y < x \u2192 PolyCoeffLt (qGridMarkov x y) (qGridMarkov x (y + 1))) \u2227\n    (y \u2264 x \u2192 PolyCoeffLt (qGridMarkov x y) (qGridMarkov (x + 1) y)) \u2227\n    (1 \u2264 y \u2192 y \u2264 x \u2192 PolyCoeffLt (qGridMarkov x y) (qGridMarkov (x + 1) (y - 1))) := by\n  sorry"
+    }
+  ]
+}

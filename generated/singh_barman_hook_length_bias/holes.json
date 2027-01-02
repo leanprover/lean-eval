@@ -1,0 +1,12 @@
+{
+  "id": "singh_barman_hook_length_bias",
+  "module": "LeanEval.Combinatorics.SinghBarmanHookBias",
+  "holes": [
+    {
+      "name": "SinghBarmanHookBias.singh_barman_hook_length_bias",
+      "basename": "singh_barman_hook_length_bias",
+      "kind": "theorem",
+      "body": "/-- **Lin\u2013Zang (2025), Theorem 1.5** (Singh\u2013Barman conjecture): For all integers `t \u2265 3` and\n`n \u2265 0`, `b_{t+1, 2}(n) \u2265 b_{t, 2}(n)`. -/\ntheorem singh_barman_hook_length_bias (t n : \u2115) (ht : 3 \u2264 t) :\n    twoHookCount t n \u2264 twoHookCount (t + 1) n := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "crossed_heinz_difference_inequality",
+  "module": "LeanEval.Analysis.CrossedHeinzDifferenceInequality",
+  "holes": [
+    {
+      "name": "CrossedHeinzDifferenceInequality.crossed_heinz_difference_inequality",
+      "basename": "crossed_heinz_difference_inequality",
+      "kind": "theorem",
+      "body": "/--\nFormalization of Theorem 3.1:\nLet A, B be positive definite complex n x n matrices, and let p, r > 0 with p \u2260 r.\nFor every unitarily invariant norm N, with D = A^p B^(-r) - B^p A^(-r),\n((p + r) / |p - r|) * N(A^(p - r) - B^(p - r)) \u2264 N(Re D) \u2264 N(D),\nwith strict inequality on the left if A \u2260 B.\n-/\ntheorem crossed_heinz_difference_inequality {n : \u2115} (A B : Matrix (Fin n) (Fin n) \u2102)\n    (hA : A.PosDef) (hB : B.PosDef) (p r : \u211d) (hp : 0 < p) (hr : 0 < r) (hpr : p \u2260 r)\n    (N : Matrix (Fin n) (Fin n) \u2102 \u2192 \u211d) (hN : IsUnitarilyInvariantNorm N) :\n    let D := matRpow A p * matRpow B (-r) - matRpow B p * matRpow A (-r)\n    ((p + r) / |p - r|) * N (matRpow A (p - r) - matRpow B (p - r)) \u2264 N (rePart D) \u2227\n    N (rePart D) \u2264 N D \u2227\n    (A \u2260 B \u2192 ((p + r) / |p - r|) * N (matRpow A (p - r) - matRpow B (p - r)) < N (rePart D)) := by\n  sorry"
+    }
+  ]
+}

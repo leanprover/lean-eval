@@ -1,0 +1,12 @@
+{
+  "id": "cyclotomic_zp_class_number_one",
+  "module": "LeanEval.NumberTheory.CyclotomicZpClassNumberOne",
+  "holes": [
+    {
+      "name": "CyclotomicZpClassNumberOne.cyclotomic_zp_class_number_one",
+      "basename": "cyclotomic_zp_class_number_one",
+      "kind": "theorem",
+      "body": "/--\n**Class number one for layers of cyclotomic `\u2124_p`-extensions of `\u211a`**\n(Jun Ueki, *Class number one for some layers of cyclotomic `\u2124_p`-extensions of `\u211a`*,\narXiv:2612.51026v1, 2026, Theorem 1.1).\n\nFor every `(p, n)` in\n`{(29, 1), (31, 1), (37, 1), (41, 1), (43, 1), (47, 1), (7, 2), (53, 1), (59, 1), (3, 4), (5, 3)}`\n(corresponding to `p^n \u2208 {29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4, 5^3}`), the `n`-th layer\n`k_{p^n}` of the cyclotomic `\u2124_p`-extension of `\u211a`, namely the unique subfield of\n`\u211a(\u03b6_{p^{n+1}})` of degree `p^n` over `\u211a` (every listed `p` is odd), has class number `1`.\n-/\ntheorem cyclotomic_zp_class_number_one\n    (p n : \u2115) (hp : p.Prime)\n    (hpn : (p, n) \u2208 ({(29, 1), (31, 1), (37, 1), (41, 1), (43, 1), (47, 1),\n      (7, 2), (53, 1), (59, 1), (3, 4), (5, 3)} : Finset (\u2115 \u00d7 \u2115)))\n    (K : IntermediateField \u211a (CyclotomicField (p ^ (n + 1)) \u211a))\n    (h_rank : Module.finrank \u211a K = p ^ n) :\n    NumberField.classNumber K = 1 := by\n  sorry"
+    }
+  ]
+}

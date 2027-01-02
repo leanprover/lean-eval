@@ -1,0 +1,12 @@
+{
+  "id": "andrews_gordon_m_polynomial_identity",
+  "module": "LeanEval.NumberTheory.AndrewsGordonMPolynomialIdentity",
+  "holes": [
+    {
+      "name": "AndrewsGordonMPolynomialIdentity.andrews_gordon_m_polynomial_identity",
+      "basename": "andrews_gordon_m_polynomial_identity",
+      "kind": "theorem",
+      "body": "/--\n**Polynomial identity underlying the `M\u20d7`-versions of the Andrews\u2013Gordon identities**\n(Alexander Berkovich and Aritram Dhar, *Proof of the polynomial identity underlying the\n`M\u20d7`-versions of the Andrews\u2013Gordon identities*, arXiv:2612.49327v1, 2026, Theorem 2.5 /\nConjecture 3.2 of arXiv:2609.07490).\n\nFor every `\u03bd \u2265 1`, all `u, b \u2208 \u2124_{\u2265 0}^\u03bd` (writing `l = u + b` and `M_j = b_j + \u22ef + b_\u03bd`),\nand every nonzero complex number `q`:\n`\u2211_{n \u2208 \u2124_{\u2265 0}^\u03bd} q^{\u2211_j N_j^2 - \u2211_j M_j N_j} \u220f_{j = 1}^\u03bd [n_j + S_j(l) - 2 T_j choose n_j]_q\n  = \u2211_{s = 1}^{\u03bd + 1} G_s(u, q) G_s(b, q\u207b\u00b9)`,\nwhere `N_j = n_j + \u22ef + n_\u03bd`, `T_j = N_1 + \u22ef + N_j`, `L_j(l) = l_j + \u22ef + l_\u03bd`,\n`S_j(l) = L_1(l) + \u22ef + L_j(l)`, `\u03b1_{j, s-1} = max(0, j - s + 1)`, and\n`G_s(l, q) = \u2211_{n \u2208 \u2124_{\u2265 0}^\u03bd} q^{\u2211_{j=s}^\u03bd N_j + \u2211_{j=1}^\u03bd N_j^2}\n  \u220f_{j=1}^\u03bd [n_j + S_j(l) - \u03b1_{j,s-1} - 2 T_j choose n_j]_q`.\n-/\ntheorem andrews_gordon_m_polynomial_identity\n    (\u03bd : \u2115) (h\u03bd : 1 \u2264 \u03bd)\n    (u b : Fin \u03bd \u2192 \u2115)\n    (q : \u2102) (hq : q \u2260 0) :\n    berkovichDharLambda u b q =\n      \u2211 s : Fin (\u03bd + 1), schillingWarnaarG s u q * schillingWarnaarG s b q\u207b\u00b9 := by\n  sorry"
+    }
+  ]
+}

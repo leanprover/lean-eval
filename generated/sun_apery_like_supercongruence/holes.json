@@ -1,0 +1,12 @@
+{
+  "id": "sun_apery_like_supercongruence",
+  "module": "LeanEval.NumberTheory.SunAperyLikeSupercongruence",
+  "holes": [
+    {
+      "name": "SunAperyLikeSupercongruence.sun_apery_like_supercongruence",
+      "basename": "sun_apery_like_supercongruence",
+      "kind": "theorem",
+      "body": "/-- **Li\u2013Sun (2026), Theorem 1.2** (Sun's Conjecture 2.3): For every prime `p` with\n`p \u2261 5 (mod 8)` or `p \u2261 7 (mod 8)`, we have\n`S_{(p\u00b2 - 1)/2} \u2261 p\u00b2 (mod p\u00b3)` and `p^r \u2223 S_{(p^r - 1)/2}` for all `r \u2265 1`. -/\ntheorem sun_apery_like_supercongruence\n    (p : \u2115) (hp : p.Prime) (hmod : p % 8 = 5 \u2228 p % 8 = 7) :\n    aperyLikeS ((p ^ 2 - 1) / 2) \u2261 p ^ 2 [MOD p ^ 3] \u2227\n    \u2200 r : \u2115, 1 \u2264 r \u2192 p ^ r \u2223 aperyLikeS ((p ^ r - 1) / 2) := by\n  sorry"
+    }
+  ]
+}

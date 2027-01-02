@@ -1,0 +1,12 @@
+{
+  "id": "ellipsoids_maximize_convex_position_probability",
+  "module": "LeanEval.Geometry.EllipsoidConvexPosition",
+  "holes": [
+    {
+      "name": "EllipsoidConvexPosition.ellipsoids_maximize_convex_position_probability",
+      "basename": "ellipsoids_maximize_convex_position_probability",
+      "kind": "theorem",
+      "body": "/-- **Irlbeck\u2013Kabluchko, Theorem 1**: For every `d \u2265 2`, `n \u2265 d + 2`, and every convex body\n`K \u2286 \u211d^d`, `p_n(K) \u2264 p_n(B^d)`, with equality if and only if `K` is an ellipsoid. -/\ntheorem ellipsoids_maximize_convex_position_probability\n    (d n : \u2115) (hd : 2 \u2264 d) (hn : d + 2 \u2264 n)\n    (K : Set (EuclideanSpace \u211d (Fin d))) (hK : IsConvexBody K) :\n    convexPositionProb d n K \u2264\n      convexPositionProb d n (Metric.closedBall (0 : EuclideanSpace \u211d (Fin d)) 1) \u2227\n    (convexPositionProb d n K =\n      convexPositionProb d n (Metric.closedBall (0 : EuclideanSpace \u211d (Fin d)) 1) \u2194\n      IsEllipsoid K) := by\n  sorry"
+    }
+  ]
+}

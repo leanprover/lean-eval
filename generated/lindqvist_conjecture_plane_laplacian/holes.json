@@ -1,0 +1,12 @@
+{
+  "id": "lindqvist_conjecture_plane_laplacian",
+  "module": "LeanEval.Analysis.LindqvistConjecturePlane",
+  "holes": [
+    {
+      "name": "LindqvistConjecturePlane.lindqvist_conjecture_plane_laplacian",
+      "basename": "lindqvist_conjecture_plane_laplacian",
+      "kind": "theorem",
+      "body": "/--\nTheorem 1.1 (p = 2): For a bounded convex domain \u03a9 and an open disk B, the concavity exponent\nof the first Dirichlet eigenfunction of \u03a9 is at most that of B, with equality\nif and only if \u03a9 is a disk.\n-/\ntheorem lindqvist_conjecture_plane_laplacian\n    (\u03a9 B : Set Plane)\n    (h\u03a9_nonempty : \u03a9.Nonempty)\n    (h\u03a9_open : IsOpen \u03a9)\n    (h\u03a9_bdd : Bornology.IsBounded \u03a9)\n    (h\u03a9_conv : Convex \u211d \u03a9)\n    (hB_disk : IsDisk B)\n    (u\u03a9 uB : Plane \u2192 \u211d)\n    (hu\u03a9 : IsFirstDirichletEigenfunction \u03a9 u\u03a9)\n    (huB : IsFirstDirichletEigenfunction B uB) :\n    concavityExponent \u03a9 u\u03a9 \u2264 concavityExponent B uB \u2227\n    (concavityExponent \u03a9 u\u03a9 = concavityExponent B uB \u2194 IsDisk \u03a9) := by\n  sorry"
+    }
+  ]
+}

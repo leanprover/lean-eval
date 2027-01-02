@@ -1,0 +1,12 @@
+{
+  "id": "solvable_lie_standard_identity_five",
+  "module": "LeanEval.Algebra.SolvableLieStandardIdentityFive",
+  "holes": [
+    {
+      "name": "SolvableLieStandardIdentityFive.solvable_lie_standard_identity_five",
+      "basename": "solvable_lie_standard_identity_five",
+      "kind": "theorem",
+      "body": "/-- **Ismailov\u2013Mashurov, Theorem 1**: Let `L` be a Lie algebra over a field `F` of\ncharacteristic zero satisfying the standard Lie identity of degree five. If `L^{(d)} = 0` for\nsome `d \u2265 3`, then the second derived subalgebra `L'' = L^{(2)}` has nilpotency class at most\n`3 * 2 ^ (d - 3) - 2` (i.e. `\u03b3_{c + 1}(L'') = 0` where `c = 3 * 2 ^ (d - 3) - 2`). -/\ntheorem solvable_lie_standard_identity_five\n    {F : Type*} [Field F] [CharZero F]\n    {L : Type*} [LieRing L] [LieAlgebra F L]\n    (hstd : SatisfiesStandardIdentity5 L)\n    (d : \u2115) (hd : 3 \u2264 d)\n    (hsolv : LieAlgebra.derivedSeries F L d = \u22a5) :\n    LieModule.lowerCentralSeries F\n      (LieAlgebra.derivedSeries F L 2)\n      (LieAlgebra.derivedSeries F L 2)\n      (3 * 2 ^ (d - 3) - 2) = \u22a5 := by\n  sorry"
+    }
+  ]
+}

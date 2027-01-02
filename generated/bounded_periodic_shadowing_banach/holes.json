@@ -1,0 +1,12 @@
+{
+  "id": "bounded_periodic_shadowing_banach",
+  "module": "LeanEval.Analysis.BoundedPeriodicShadowing",
+  "holes": [
+    {
+      "name": "BoundedPeriodicShadowing.bounded_periodic_shadowing_banach",
+      "basename": "bounded_periodic_shadowing_banach",
+      "kind": "theorem",
+      "body": "/-- **Saavedra\u2013Villavicencio (2026), Theorem 1.1**: For every complex Banach space `X` and\ninvertible bounded linear operator `T : X \u2243L[\u2102] X`, bounded shadowing, periodic shadowing,\nstrict periodic shadowing, and semi-regularity of `\u03bb I - T` for all `|\u03bb| = 1` are equivalent. -/\ntheorem bounded_periodic_shadowing_banach\n    {X : Type*} [NormedAddCommGroup X] [NormedSpace \u2102 X] [CompleteSpace X]\n    (T : X \u2243L[\u2102] X) :\n    (HasBoundedShadowing T \u2194 HasPeriodicShadowing T) \u2227\n    (HasPeriodicShadowing T \u2194 HasStrictPeriodicShadowing T) \u2227\n    (HasStrictPeriodicShadowing T \u2194\n      \u2200 lam : \u2102, \u2016lam\u2016 = 1 \u2192\n        IsSemiRegular (lam \u2022 ContinuousLinearMap.id \u2102 X - (T : X \u2192L[\u2102] X))) := by\n  sorry"
+    }
+  ]
+}

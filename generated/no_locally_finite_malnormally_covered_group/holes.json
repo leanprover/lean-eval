@@ -1,0 +1,12 @@
+{
+  "id": "no_locally_finite_malnormally_covered_group",
+  "module": "LeanEval.GroupTheory.MalnormallyCoveredGroups",
+  "holes": [
+    {
+      "name": "MalnormallyCoveredGroups.no_locally_finite_malnormally_covered_group",
+      "basename": "no_locally_finite_malnormally_covered_group",
+      "kind": "theorem",
+      "body": "/-- Theorem 2.2: No locally finite group is an MC-group. -/\ntheorem no_locally_finite_malnormally_covered_group (G : Type*) [Group G]\n    (hlf : IsLocallyFinite G) : \u00ac IsMalnormallyCovered G := by\n  sorry"
+    }
+  ]
+}

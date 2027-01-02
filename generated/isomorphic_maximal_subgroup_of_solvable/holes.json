@@ -1,0 +1,12 @@
+{
+  "id": "isomorphic_maximal_subgroup_of_solvable",
+  "module": "LeanEval.GroupTheory.IsomorphicMaximalSubgroupSolvable",
+  "holes": [
+    {
+      "name": "IsomorphicMaximalSubgroupSolvable.isomorphic_maximal_subgroup_of_solvable",
+      "basename": "isomorphic_maximal_subgroup_of_solvable",
+      "kind": "theorem",
+      "body": "/-- **Baoyu Zhang, Theorem A**: Let `H` and `K` be isomorphic subgroups of a finite solvable\ngroup `G`. If `H` is maximal in `G`, then `K` is maximal in `G`. -/\ntheorem isomorphic_maximal_subgroup_of_solvable {G : Type*} [Group G] [Finite G]\n    [Group.IsSolvable G] (H K : Subgroup G) (hiso : Nonempty (H \u2243* K))\n    (hH : IsCoatom H) : IsCoatom K := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "herrero_hyponormal_nilpotent_distance",
+  "module": "LeanEval.Analysis.HerreroNilpotentDistance",
+  "holes": [
+    {
+      "name": "HerreroNilpotentDistance.herrero_hyponormal_nilpotent_distance",
+      "basename": "herrero_hyponormal_nilpotent_distance",
+      "kind": "theorem",
+      "body": "/-- **Yang (2026), Theorem 1.1 (hyponormal case; implies Herrero's Conjecture 2.29)**: For every complex\nHilbert space `H`, positive integer `m \u2265 1`, hyponormal bounded linear operator\n`A : H \u2192L[\u2102] H`, and nilpotent bounded linear operator `T : H \u2192L[\u2102] H` satisfying `T ^ m = 0`,\nwe have `\u2016A\u2016 / \u221am \u2264 \u2016A - T\u2016`. -/\ntheorem herrero_hyponormal_nilpotent_distance\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (m : \u2115) (hm : 1 \u2264 m) (A T : H \u2192L[\u2102] H)\n    (hA : IsHyponormal A) (hT : T ^ m = 0) :\n    \u2016A\u2016 / Real.sqrt (m : \u211d) \u2264 \u2016A - T\u2016 := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "reduced_fibonacci_noncyclic_abelian_groups",
+  "module": "LeanEval.GroupTheory.ReducedFibonacciAbelianGroups",
+  "holes": [
+    {
+      "name": "ReducedFibonacciAbelianGroups.reduced_fibonacci_noncyclic_abelian_groups",
+      "basename": "reduced_fibonacci_noncyclic_abelian_groups",
+      "kind": "theorem",
+      "body": "/-- **Brown et al., Theorem 5.4**: Among finite non-cyclic abelian groups `G`, `G` admits a\nreduced Fibonacci sequence if and only if `G` is isomorphic to `ZMod 2 \u00d7 ZMod 2` or\n`ZMod 3 \u00d7 ZMod 3`. -/\ntheorem reduced_fibonacci_noncyclic_abelian_groups\n    (G : Type*) [AddCommGroup G] [Fintype G] (hnc : \u00ac IsAddCyclic G) :\n    (\u2203 g : \u2115 \u2192 G, IsReducedFibonacciSeq g) \u2194\n      Nonempty (G \u2243+ ZMod 2 \u00d7 ZMod 2) \u2228 Nonempty (G \u2243+ ZMod 3 \u00d7 ZMod 3) := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "partite_hypergraph_matching_stability",
+  "module": "LeanEval.Combinatorics.PartiteHypergraphMatchingStability",
+  "holes": [
+    {
+      "name": "PartiteHypergraphMatchingStability.partite_hypergraph_matching_stability",
+      "basename": "partite_hypergraph_matching_stability",
+      "kind": "theorem",
+      "body": "/-- **Cao\u2013Lu\u2013Zhang, Theorem 1.2**: There is an absolute constant `n\u2080 \u2265 3` such that for all\n`n \u2265 n\u2080`, `r \u2265 3`, and `1 \u2264 s < n`, the maximum size `m\u2080(s, n; r)` of a balanced\n`r`-partite `r`-uniform hypergraph `F \u2286 [n]^r` with `\u03bd(F) \u2264 s < \u03c4(F)` equals\n`s n^{r - 1} - (n - 1)^{r - 1} + (n - s)` when `1 \u2264 s \u2264 n - 2`, and\n`s n^{r - 1} - (n - 1)^{r - 1} + (n - 1)` when `s = n - 1`. -/\ntheorem partite_hypergraph_matching_stability :\n    \u2203 n\u2080 : \u2115, 3 \u2264 n\u2080 \u2227\n      \u2200 n \u2265 n\u2080, \u2200 r \u2265 3, \u2200 s : \u2115, 1 \u2264 s \u2192 s < n \u2192\n        let target :=\n          s * n ^ (r - 1) - (n - 1) ^ (r - 1) + (if s \u2264 n - 2 then n - s else n - 1)\n        (\u2200 F : Finset (Fin r \u2192 Fin n), IsAdmissible r n s F \u2192 F.card \u2264 target) \u2227\n        (\u2203 F : Finset (Fin r \u2192 Fin n), IsAdmissible r n s F \u2227 F.card = target) := by\n  sorry"
+    }
+  ]
+}

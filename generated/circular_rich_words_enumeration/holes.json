@@ -1,0 +1,12 @@
+{
+  "id": "circular_rich_words_enumeration",
+  "module": "LeanEval.Combinatorics.CircularRichWords",
+  "holes": [
+    {
+      "name": "CircularRichWords.circular_rich_words_enumeration",
+      "basename": "circular_rich_words_enumeration",
+      "kind": "theorem",
+      "body": "/-- **Shuo Li, Corollary 2**: For every alphabet size `q \u2265 2` and every length `n \u2265 17`, the\nnumber `E_q(n)` of circularly rich conjugacy classes of length `n` over a `q`-letter alphabet\nequals `Nat.choose q 2 * E_2(n)`, where `E_2(n)` is `2 \u03c6(n / 3)` for `n \u2261 0 (mod 3)`,\n`4` for `n \u2261 2 (mod 3)`, `8` for `n \u2261 4 (mod 6)`, and `12` for `n \u2261 1 (mod 6)`. -/\ntheorem circular_rich_words_enumeration (q n : \u2115) (hq : 2 \u2264 q) (hn : 17 \u2264 n) :\n    circularRichClassCount q n = Nat.choose q 2 * binaryCircularRichFormula n := by\n  sorry"
+    }
+  ]
+}

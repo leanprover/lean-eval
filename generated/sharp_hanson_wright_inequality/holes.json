@@ -1,0 +1,12 @@
+{
+  "id": "sharp_hanson_wright_inequality",
+  "module": "LeanEval.Analysis.SharpHansonWright",
+  "holes": [
+    {
+      "name": "SharpHansonWright.sharp_hanson_wright_inequality",
+      "basename": "sharp_hanson_wright_inequality",
+      "kind": "theorem",
+      "body": "/-- **Sk\u00f3rski (2026), Theorem**: Let `X\u2081, \u2026, X_n` be independent real-valued random variables\non a probability space `(\u03a9, \u03bc)` satisfying `\ud835\udd3c[X_i\u00b2] = 1` and `\ud835\udd3c[e^{u X_i}] \u2264 e^{u\u00b2/2}` for all\n`u : \u211d` (the second condition forces `\ud835\udd3c[X_i] = 0`, so no centering hypothesis is needed).\nThen for every real symmetric `n \u00d7 n` matrix `A` and every `t : \u211d` with\n`2 * |t| * \u2016A\u2016_op < 1`, the exponential moment of `t * (X\u1d40 A X - tr A)` satisfies\n`\ud835\udd3c[exp (t * (X\u1d40 A X - tr A))] \u2264 exp (t\u00b2 * \u2016A\u2016_F\u00b2 / (1 - 2 * |t| * \u2016A\u2016_op))` (equivalently,\n`log \ud835\udd3c[exp (t * (X\u1d40 A X - tr A))] \u2264 t\u00b2 * \u2016A\u2016_F\u00b2 / (1 - 2 * |t| * \u2016A\u2016_op)`), formulated via\nLebesgue integrals `\u222b\u207b` so finiteness of the moment generating functions is enforced. -/\ntheorem sharp_hanson_wright_inequality\n    {\u03a9 : Type*} [MeasurableSpace \u03a9] (\u03bc : Measure \u03a9) [IsProbabilityMeasure \u03bc]\n    (n : \u2115) (X : Fin n \u2192 \u03a9 \u2192 \u211d) (hX_meas : \u2200 i, Measurable (X i))\n    (hX_indep : iIndepFun X \u03bc)\n    (hX_sq : \u2200 i, \u222b \u03c9, (X i \u03c9) ^ 2 \u2202\u03bc = 1)\n    (hX_mgf : \u2200 i (u : \u211d),\n      \u222b\u207b \u03c9, ENNReal.ofReal (Real.exp (u * X i \u03c9)) \u2202\u03bc \u2264 ENNReal.ofReal (Real.exp (u ^ 2 / 2)))\n    (A : Matrix (Fin n) (Fin n) \u211d) (hA : A.IsSymm)\n    (t : \u211d) (ht : 2 * |t| * opNorm A < 1) :\n    \u222b\u207b \u03c9, ENNReal.ofReal (Real.exp (t * (quadForm A (fun i => X i \u03c9) - A.trace))) \u2202\u03bc \u2264\n      ENNReal.ofReal (Real.exp (t ^ 2 * frobeniusNormSq A / (1 - 2 * |t| * opNorm A))) := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "independent_words_freely_separated_sym",
+  "module": "LeanEval.GroupTheory.IndependentWordsFreelySeparated",
+  "holes": [
+    {
+      "name": "IndependentWordsFreelySeparated.independent_words_freely_separated_sym",
+      "basename": "independent_words_freely_separated_sym",
+      "kind": "theorem",
+      "body": "/-- Theorem 1.2 of Shomroni\u2013Ta Shma (arXiv:2612.51134v1): for all sufficiently large n \u2265 1\nand a uniformly random homomorphism \u03b1 : F_r \u2192 S_n (identified with \u03b1 : Fin r \u2192 Equiv.Perm (Fin n)),\nthe events \u03b1(w\u2081)(0) = 0 and \u03b1(w\u2082)(0) = 0 are non-negatively correlated, with zero correlation\nif and only if w\u2081 and w\u2082 are freely separated. Expressed in exact integer counts after\nclearing the positive denominator |Hom(F_r, S_n)|\u00b2. -/\ntheorem independent_words_freely_separated_sym {r : \u2115} (hr : 1 \u2264 r)\n    (w\u2081 w\u2082 : FreeGroup (Fin r)) :\n    \u2203 N : \u2115, \u2203 hN : 1 \u2264 N, \u2200 (n : \u2115) (hn : N \u2264 n),\n      let pt : Fin n := \u27e80, by omega\u27e9\n      let total : \u2115 := Fintype.card (Fin r \u2192 Equiv.Perm (Fin n))\n      let fix12 : \u2115 := Finset.card (Finset.univ.filter fun \u03b1 : Fin r \u2192 Equiv.Perm (Fin n) =>\n        FreeGroup.lift \u03b1 w\u2081 pt = pt \u2227 FreeGroup.lift \u03b1 w\u2082 pt = pt)\n      let fix1 : \u2115 := Finset.card (Finset.univ.filter fun \u03b1 : Fin r \u2192 Equiv.Perm (Fin n) =>\n        FreeGroup.lift \u03b1 w\u2081 pt = pt)\n      let fix2 : \u2115 := Finset.card (Finset.univ.filter fun \u03b1 : Fin r \u2192 Equiv.Perm (Fin n) =>\n        FreeGroup.lift \u03b1 w\u2082 pt = pt)\n      fix1 * fix2 \u2264 fix12 * total \u2227\n      (fix12 * total = fix1 * fix2 \u2194 FreelySeparated w\u2081 w\u2082) := by\n  sorry"
+    }
+  ]
+}

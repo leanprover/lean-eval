@@ -1,0 +1,12 @@
+{
+  "id": "parity_separated_partition_inequality",
+  "module": "LeanEval.Combinatorics.ParitySeparatedPartitionInequality",
+  "holes": [
+    {
+      "name": "ParitySeparatedPartitionInequality.parity_separated_partition_inequality",
+      "basename": "parity_separated_partition_inequality",
+      "kind": "theorem",
+      "body": "/--\n**Parity-separated partition inequality and odd-part comparison**\n(Haijun Li and Wenxia Qu, *A bijective proof of an inequality for partitions with parts separated\nby parity*, arXiv:2612.50656v1, 2026, Theorem 1.1 and Corollary 5.1).\n\nFor every positive integer `n`:\n1. `p_{eu}^{od}(n) \u2264 p_{ed}^{ou}(n)`, with equality if and only if `n = 1` or `n = 4`.\n2. `p_{eu}^{od}(n) \u2264 o(n) + 2`, with equality if and only if `n \u2208 {16, 20, 24}`.\n-/\ntheorem parity_separated_partition_inequality :\n    (\u2200 n : \u2115, 1 \u2264 n \u2192\n      pEuOd n \u2264 pEdOu n \u2227 (pEuOd n = pEdOu n \u2194 n = 1 \u2228 n = 4)) \u2227\n    (\u2200 n : \u2115, 1 \u2264 n \u2192\n      pEuOd n \u2264 oddPartitionsCount n + 2 \u2227\n        (pEuOd n = oddPartitionsCount n + 2 \u2194 n = 16 \u2228 n = 20 \u2228 n = 24)) := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "alternating_double_t_value_midpoint_identity",
+  "module": "LeanEval.NumberTheory.AlternatingDoubleTValues",
+  "holes": [
+    {
+      "name": "AlternatingDoubleTValues.alternating_double_t_value_midpoint_identity",
+      "basename": "alternating_double_t_value_midpoint_identity",
+      "kind": "theorem",
+      "body": "/-- **Lupu, Theorem 1.1 (Midpoint identity)**: For all integers `p \u2265 2` and `q \u2265 1`, letting\n`w = p + q`, `M_{p, q}` (defined as `D_{p, q}` when `q` is odd and `t(p, q)` when `q` is\neven) satisfies the explicit midpoint identity\n`M_{p, q} = -(C(w - 2, q - 1) / 2^{w - 1}) t(w)`\n`  + \u2211_{j = 2}^p (C(w - j - 1, q - 1) / 2^{w - j}) t(j, w - j)`\n`  + \u2211_{j = 2}^q (C(w - j - 1, p - 1) / 2^{w - j}) (t(w - j, j) + (-1)^j t(j) t(w - j))`. -/\ntheorem alternating_double_t_value_midpoint_identity\n    (p q : \u2115) (hp : 2 \u2264 p) (hq : 1 \u2264 q) :\n    let w := p + q\n    (if Odd q then altDoubleT p q else doubleT p q) =\n      -((Nat.choose (w - 2) (q - 1) : \u211d) / (2 : \u211d) ^ (w - 1)) * singleT w\n      + \u2211 j \u2208 Finset.Icc 2 p,\n          ((Nat.choose (w - j - 1) (q - 1) : \u211d) / (2 : \u211d) ^ (w - j)) * doubleT j (w - j)\n      + \u2211 j \u2208 Finset.Icc 2 q,\n          ((Nat.choose (w - j - 1) (p - 1) : \u211d) / (2 : \u211d) ^ (w - j)) *\n            (doubleT (w - j) j + (-1 : \u211d) ^ j * singleT j * singleT (w - j)) := by\n  sorry"
+    }
+  ]
+}

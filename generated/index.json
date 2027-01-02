@@ -105,6 +105,21 @@
     "generated_path": "generated/agol_virtual_haken"
   },
   {
+    "id": "alternating_double_t_value_midpoint_identity",
+    "title": "Lupu: midpoint identity for alternating double t-values",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.AlternatingDoubleTValues",
+    "holes": [
+      "AlternatingDoubleTValues.alternating_double_t_value_midpoint_identity"
+    ],
+    "generated_path": "generated/alternating_double_t_value_midpoint_identity"
+  },
+  {
     "id": "alternating_sign_matrix_count",
     "title": "The alternating sign matrix theorem",
     "group": "formalization-evaluation",
@@ -133,6 +148,21 @@
       "andre_balanced_big_cohen_macaulay"
     ],
     "generated_path": "generated/andre_balanced_big_cohen_macaulay"
+  },
+  {
+    "id": "andrews_gordon_m_polynomial_identity",
+    "title": "Berkovich\u2013Dhar: polynomial identity underlying the M-versions of the Andrews\u2013Gordon identities",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.AndrewsGordonMPolynomialIdentity",
+    "holes": [
+      "AndrewsGordonMPolynomialIdentity.andrews_gordon_m_polynomial_identity"
+    ],
+    "generated_path": "generated/andrews_gordon_m_polynomial_identity"
   },
   {
     "id": "annals_absolute_profinite_rigidity",
@@ -1506,6 +1536,21 @@
     "generated_path": "generated/bezout_projective_multiplicity"
   },
   {
+    "id": "bhatia_kittaneh_fractional_commutator",
+    "title": "Lazarevi\u0107: Bhatia\u2013Kittaneh weak-majorization commutator inequality for fractional powers",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.BhatiaKittanehCommutator",
+    "holes": [
+      "BhatiaKittanehCommutator.bhatia_kittaneh_fractional_commutator"
+    ],
+    "generated_path": "generated/bhatia_kittaneh_fractional_commutator"
+  },
+  {
     "id": "bigelow_krammer_braid_linearity",
     "title": "Bigelow\u2013Krammer linearity of Artin braid groups",
     "group": "formalization-evaluation",
@@ -1564,6 +1609,21 @@
       "boone_higman_simple"
     ],
     "generated_path": "generated/boone_higman_simple"
+  },
+  {
+    "id": "bounded_periodic_shadowing_banach",
+    "title": "Saavedra\u2013Villavicencio: equivalence and spectral characterization of bounded and periodic shadowing",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.BoundedPeriodicShadowing",
+    "holes": [
+      "BoundedPeriodicShadowing.bounded_periodic_shadowing_banach"
+    ],
+    "generated_path": "generated/bounded_periodic_shadowing_banach"
   },
   {
     "id": "bourgain_polynomial_ergodic",
@@ -1836,6 +1896,21 @@
     "generated_path": "generated/ci_regenerate_main_check"
   },
   {
+    "id": "circular_rich_words_enumeration",
+    "title": "Shuo Li: exact enumeration of circular rich words",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.CircularRichWords",
+    "holes": [
+      "CircularRichWords.circular_rich_words_enumeration"
+    ],
+    "generated_path": "generated/circular_rich_words_enumeration"
+  },
+  {
     "id": "ckmrv_fourier_interpolation",
     "title": "Fourier interpolation in dimensions 8 and 24",
     "group": "formalization-evaluation",
@@ -2022,6 +2097,21 @@
     "generated_path": "generated/conway_schneeberger_fifteen"
   },
   {
+    "id": "crossed_heinz_difference_inequality",
+    "title": "Sababheh\u2013Bourin: sharp crossed-Heinz difference inequality for unitarily invariant norms",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.CrossedHeinzDifferenceInequality",
+    "holes": [
+      "CrossedHeinzDifferenceInequality.crossed_heinz_difference_inequality"
+    ],
+    "generated_path": "generated/crossed_heinz_difference_inequality"
+  },
+  {
     "id": "cubic_decay_asymptotic",
     "title": "Polynomial decay rate of y' = -y^3",
     "group": "formalization-evaluation",
@@ -2035,6 +2125,21 @@
       "cubic_decay_asymptotic"
     ],
     "generated_path": "generated/cubic_decay_asymptotic"
+  },
+  {
+    "id": "cyclic_difference_basis_asymptotic",
+    "title": "Li\u2013Li\u2013Luo: asymptotically optimal difference bases in cyclic groups",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.CyclicDifferenceBasis",
+    "holes": [
+      "CyclicDifferenceBasis.cyclic_difference_basis_asymptotic"
+    ],
+    "generated_path": "generated/cyclic_difference_basis_asymptotic"
   },
   {
     "id": "cyclotomic_integer_house_between_two_and_76_33",
@@ -2065,6 +2170,21 @@
       "cyclotomic_integer_house_le_two"
     ],
     "generated_path": "generated/cyclotomic_integer_house_le_two"
+  },
+  {
+    "id": "cyclotomic_zp_class_number_one",
+    "title": "Ueki: class number one for eleven layers of cyclotomic Z_p-extensions of Q",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.CyclotomicZpClassNumberOne",
+    "holes": [
+      "CyclotomicZpClassNumberOne.cyclotomic_zp_class_number_one"
+    ],
+    "generated_path": "generated/cyclotomic_zp_class_number_one"
   },
   {
     "id": "darboux",
@@ -2338,6 +2458,21 @@
       "einsiedler_katok_lindenstrauss"
     ],
     "generated_path": "generated/einsiedler_katok_lindenstrauss"
+  },
+  {
+    "id": "ellipsoids_maximize_convex_position_probability",
+    "title": "Irlbeck\u2013Kabluchko: ellipsoids uniquely maximize the probability of convex position",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Geometry.EllipsoidConvexPosition",
+    "holes": [
+      "EllipsoidConvexPosition.ellipsoids_maximize_convex_position_probability"
+    ],
+    "generated_path": "generated/ellipsoids_maximize_convex_position_probability"
   },
   {
     "id": "elliptic_curve_modularity",
@@ -2943,6 +3078,21 @@
     "generated_path": "generated/gauss_wantzel_constructible_polygon"
   },
   {
+    "id": "gaussian_rogers_shephard_spingarn",
+    "title": "Al-Ghattas\u2013Gamarnik: the Gaussian Rogers\u2013Shephard\u2013Spingarn inequality",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.GaussianRogersShephardSpingarn",
+    "holes": [
+      "GaussianRogersShephardSpingarn.gaussian_rogers_shephard_spingarn"
+    ],
+    "generated_path": "generated/gaussian_rogers_shephard_spingarn"
+  },
+  {
     "id": "glAction_range_eq_centralizer_symAction",
     "title": "Schur-Weyl duality: GL(V) image equals centralizer of S_k image",
     "group": "formalization-evaluation",
@@ -3258,6 +3408,21 @@
     "generated_path": "generated/heat_kernel_solves_heat_equation"
   },
   {
+    "id": "herrero_hyponormal_nilpotent_distance",
+    "title": "Yang: distance from hyponormal operators to nilpotents of order m (implies Herrero's conjecture)",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.HerreroNilpotentDistance",
+    "holes": [
+      "HerreroNilpotentDistance.herrero_hyponormal_nilpotent_distance"
+    ],
+    "generated_path": "generated/herrero_hyponormal_nilpotent_distance"
+  },
+  {
     "id": "higman_infinite_simple",
     "title": "Higman's infinite finitely-presented simple group",
     "group": "formalization-evaluation",
@@ -3409,6 +3574,21 @@
     "generated_path": "generated/hyperbolic_viscosity"
   },
   {
+    "id": "independent_words_freely_separated_sym",
+    "title": "Shomroni\u2013Ta Shma: vanishing fixed-point covariance in large symmetric groups characterizes freely separated words",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.GroupTheory.IndependentWordsFreelySeparated",
+    "holes": [
+      "IndependentWordsFreelySeparated.independent_words_freely_separated_sym"
+    ],
+    "generated_path": "generated/independent_words_freely_separated_sym"
+  },
+  {
     "id": "instance_hole_example",
     "title": "instance-hole minimal example",
     "group": "formalization-evaluation",
@@ -3453,6 +3633,21 @@
       "ising_2d_phase_transition"
     ],
     "generated_path": "generated/ising_2d_phase_transition"
+  },
+  {
+    "id": "isomorphic_maximal_subgroup_of_solvable",
+    "title": "Baoyu Zhang: isomorphic subgroups and maximality in finite solvable groups",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.GroupTheory.IsomorphicMaximalSubgroupSolvable",
+    "holes": [
+      "IsomorphicMaximalSubgroupSolvable.isomorphic_maximal_subgroup_of_solvable"
+    ],
+    "generated_path": "generated/isomorphic_maximal_subgroup_of_solvable"
   },
   {
     "id": "isoperimetric_inequality",
@@ -3816,6 +4011,21 @@
     "generated_path": "generated/landsberg_schaar"
   },
   {
+    "id": "lapidary_numbers_asymptotic",
+    "title": "Chen: sharp asymptotic and explicit bounds for the lapidary numbers",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.LapidaryNumbersAsymptotic",
+    "holes": [
+      "LapidaryNumbersAsymptotic.lapidary_numbers_asymptotic"
+    ],
+    "generated_path": "generated/lapidary_numbers_asymptotic"
+  },
+  {
     "id": "lax_approximation",
     "title": "Lax's approximation theorem for toral homeomorphisms",
     "group": "formalization-evaluation",
@@ -3904,6 +4114,21 @@
       "lindemann_weierstrass"
     ],
     "generated_path": "generated/lindemann_weierstrass"
+  },
+  {
+    "id": "lindqvist_conjecture_plane_laplacian",
+    "title": "Gallo\u2013Moraschi: Lindqvist's conjecture for the first Dirichlet Laplacian eigenfunction in the plane",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.LindqvistConjecturePlane",
+    "holes": [
+      "LindqvistConjecturePlane.lindqvist_conjecture_plane_laplacian"
+    ],
+    "generated_path": "generated/lindqvist_conjecture_plane_laplacian"
   },
   {
     "id": "linear_ode_asymptotic_stability",
@@ -3995,6 +4220,36 @@
       "m23_irrep_tensor_square_decomp"
     ],
     "generated_path": "generated/m23_irrep_tensor_square_decomp"
+  },
+  {
+    "id": "mahlburg_overpartition_two_adic_divisibility",
+    "title": "Kim: Mahlburg's conjecture on 2-adic divisibility of overpartitions",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.MahlburgOverpartitionDivisibility",
+    "holes": [
+      "MahlburgOverpartitionDivisibility.mahlburg_overpartition_two_adic_divisibility"
+    ],
+    "generated_path": "generated/mahlburg_overpartition_two_adic_divisibility"
+  },
+  {
+    "id": "malykhin_ryutin_trig_l1_concentration",
+    "title": "Areshidze: Malykhin\u2013Ryutin conjecture on L\u00b9 concentration of trigonometric polynomials",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.MalykhinRyutinTrigL1",
+    "holes": [
+      "MalykhinRyutinTrigL1.malykhin_ryutin_trig_l1_concentration"
+    ],
+    "generated_path": "generated/malykhin_ryutin_trig_l1_concentration"
   },
   {
     "id": "mandelbar_not_path_connected",
@@ -4419,6 +4674,21 @@
     "generated_path": "generated/no_excess_one_digraphs"
   },
   {
+    "id": "no_locally_finite_malnormally_covered_group",
+    "title": "Al-Raisi: no locally finite group is malnormally covered",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.GroupTheory.MalnormallyCoveredGroups",
+    "holes": [
+      "MalnormallyCoveredGroups.no_locally_finite_malnormally_covered_group"
+    ],
+    "generated_path": "generated/no_locally_finite_malnormally_covered_group"
+  },
+  {
     "id": "noncomputable_hole_example",
     "title": "noncomputable-hole minimal example",
     "group": "formalization-evaluation",
@@ -4617,6 +4887,36 @@
     "generated_path": "generated/pardon_torus_knot_distortion"
   },
   {
+    "id": "parity_separated_partition_inequality",
+    "title": "Li\u2013Qu: inequality for partitions with parts separated by parity",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.ParitySeparatedPartitionInequality",
+    "holes": [
+      "ParitySeparatedPartitionInequality.parity_separated_partition_inequality"
+    ],
+    "generated_path": "generated/parity_separated_partition_inequality"
+  },
+  {
+    "id": "partite_hypergraph_matching_stability",
+    "title": "Cao\u2013Lu\u2013Zhang: matching stability in balanced partite hypergraphs",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.PartiteHypergraphMatchingStability",
+    "holes": [
+      "PartiteHypergraphMatchingStability.partite_hypergraph_matching_stability"
+    ],
+    "generated_path": "generated/partite_hypergraph_matching_stability"
+  },
+  {
     "id": "pascal",
     "title": "Pascal's theorem",
     "group": "formalization-evaluation",
@@ -4812,6 +5112,21 @@
     "generated_path": "generated/pin_sphere_n_mulEquiv_int"
   },
   {
+    "id": "planar_diameter_partition_filimonov_disproof",
+    "title": "Tolmachev: disproof of Filimonov's conjecture on diameter partitions of planar sets",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Geometry.PlanarDiameterPartition",
+    "holes": [
+      "PlanarDiameterPartition.planar_diameter_partition_filimonov_disproof"
+    ],
+    "generated_path": "generated/planar_diameter_partition_filimonov_disproof"
+  },
+  {
     "id": "platonic_classification",
     "title": "Platonic classification",
     "group": "formalization-evaluation",
@@ -4947,6 +5262,21 @@
     "generated_path": "generated/primes_of_form_p_sq_plus_n_q_sq"
   },
   {
+    "id": "q_grid_markov_monotonicity",
+    "title": "O\u011fuz\u2013Sagan: coefficientwise monotonicity of q-grid Markov numbers",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.QGridMarkovMonotonicity",
+    "holes": [
+      "QGridMarkovMonotonicity.q_grid_markov_monotonicity"
+    ],
+    "generated_path": "generated/q_grid_markov_monotonicity"
+  },
+  {
     "id": "q_tspp",
     "title": "The q-TSPP theorem",
     "group": "formalization-evaluation",
@@ -4960,6 +5290,21 @@
       "QTSPP.q_tspp"
     ],
     "generated_path": "generated/q_tspp"
+  },
+  {
+    "id": "quadratic_symmetric_modulus_triangle",
+    "title": "Aouichaoui\u2013Bourin: sharp triangle inequality for the quadratic symmetric modulus",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.QuadraticSymmetricModulusTriangle",
+    "holes": [
+      "QuadraticSymmetricModulusTriangle.quadratic_symmetric_modulus_triangle"
+    ],
+    "generated_path": "generated/quadratic_symmetric_modulus_triangle"
   },
   {
     "id": "rado_riemannSurface",
@@ -4990,6 +5335,21 @@
       "radon_can_be_diagonalized_and_pseudo_inverted"
     ],
     "generated_path": "generated/radon_transform_inversion"
+  },
+  {
+    "id": "rainbow_common_paths_classification",
+    "title": "Dionigi\u2013Zucal: classification of rainbow-common path graphs",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.RainbowCommonPaths",
+    "holes": [
+      "RainbowCommonPaths.rainbow_common_paths_classification"
+    ],
+    "generated_path": "generated/rainbow_common_paths_classification"
   },
   {
     "id": "ramanujan_petersson",
@@ -5053,6 +5413,21 @@
       "holds_ex_sq"
     ],
     "generated_path": "generated/rcf_quantifier_elimination"
+  },
+  {
+    "id": "reduced_fibonacci_noncyclic_abelian_groups",
+    "title": "Brown et al.: reduced Fibonacci sequences in finite non-cyclic abelian groups",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.GroupTheory.ReducedFibonacciAbelianGroups",
+    "holes": [
+      "ReducedFibonacciAbelianGroups.reduced_fibonacci_noncyclic_abelian_groups"
+    ],
+    "generated_path": "generated/reduced_fibonacci_noncyclic_abelian_groups"
   },
   {
     "id": "regular_value_ae",
@@ -5188,6 +5563,21 @@
       "runge"
     ],
     "generated_path": "generated/runge_theorem"
+  },
+  {
+    "id": "saikia_talukdar_liang_overpartition_congruences",
+    "title": "Saikia\u2013Talukdar: Liang's overpartition congruences modulo 2^(m+6) for 2 \u2264 m \u2264 14",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.LiangOverpartitionCongruences",
+    "holes": [
+      "LiangOverpartitionCongruences.saikia_talukdar_liang_overpartition_congruences"
+    ],
+    "generated_path": "generated/saikia_talukdar_liang_overpartition_congruences"
   },
   {
     "id": "sard_theorem",
@@ -5385,6 +5775,36 @@
     "generated_path": "generated/shannon_capacity_pentagon"
   },
   {
+    "id": "sharp_hanson_wright_inequality",
+    "title": "Sk\u00f3rski: sharp Hanson\u2013Wright inequality by diagonal tilting",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Analysis.SharpHansonWright",
+    "holes": [
+      "SharpHansonWright.sharp_hanson_wright_inequality"
+    ],
+    "generated_path": "generated/sharp_hanson_wright_inequality"
+  },
+  {
+    "id": "singh_barman_hook_length_bias",
+    "title": "Lin\u2013Zang: Singh\u2013Barman conjecture on 2-hook biases in t-regular partitions",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.SinghBarmanHookBias",
+    "holes": [
+      "SinghBarmanHookBias.singh_barman_hook_length_bias"
+    ],
+    "generated_path": "generated/singh_barman_hook_length_bias"
+  },
+  {
     "id": "smale_conjecture",
     "title": "Smale conjecture (Hatcher) in relative parameterized form",
     "group": "formalization-evaluation",
@@ -5430,6 +5850,21 @@
     "generated_path": "generated/sobolev_embedding_morrey"
   },
   {
+    "id": "sokal_deformed_exponential_zeros",
+    "title": "Xie\u2013Zhang: simplicity and modulus separation for zeros of the deformed exponential",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.ComplexAnalysis.SokalDeformedExpZeros",
+    "holes": [
+      "SokalDeformedExpZeros.sokal_deformed_exponential_zeros"
+    ],
+    "generated_path": "generated/sokal_deformed_exponential_zeros"
+  },
+  {
     "id": "solvable_by_radicals_converse",
     "title": "Solvable extensions \u2194 solvable groups (the missing converse in Abel\u2013Ruffini)",
     "group": "formalization-evaluation",
@@ -5443,6 +5878,21 @@
       "solvable_iff_solvableByRad"
     ],
     "generated_path": "generated/solvable_by_radicals_converse"
+  },
+  {
+    "id": "solvable_lie_standard_identity_five",
+    "title": "Ismailov\u2013Mashurov: nilpotency class of L'' for solvable Lie algebras satisfying the standard identity of degree 5",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Algebra.SolvableLieStandardIdentityFive",
+    "holes": [
+      "SolvableLieStandardIdentityFive.solvable_lie_standard_identity_five"
+    ],
+    "generated_path": "generated/solvable_lie_standard_identity_five"
   },
   {
     "id": "space_groups_230",
@@ -5490,6 +5940,21 @@
     "generated_path": "generated/sphere_theorem_topological"
   },
   {
+    "id": "squarefree_legendre_symbol_low_moments",
+    "title": "Nosal: low moments of squarefree sums of the Legendre symbol",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.SquarefreeLegendreMoments",
+    "holes": [
+      "SquarefreeLegendreMoments.squarefree_legendre_symbol_low_moments"
+    ],
+    "generated_path": "generated/squarefree_legendre_symbol_low_moments"
+  },
+  {
     "id": "stable_unstable_manifolds",
     "title": "Local stable/unstable sets at a hyperbolic fixed point (set-level Hadamard\u2013Perron)",
     "group": "formalization-evaluation",
@@ -5503,6 +5968,21 @@
       "stable_unstable_manifolds_exist"
     ],
     "generated_path": "generated/stable_unstable_manifolds"
+  },
+  {
+    "id": "strong_fixed_points_optimal_truncation",
+    "title": "Burnette: least term and optimal truncation for strong fixed points of random permutations",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.StrongFixedPointsApproximation",
+    "holes": [
+      "StrongFixedPointsApproximation.strong_fixed_points_optimal_truncation"
+    ],
+    "generated_path": "generated/strong_fixed_points_optimal_truncation"
   },
   {
     "id": "strong_mason_conjecture",
@@ -5595,6 +6075,21 @@
     "generated_path": "generated/suk_erdos_szekeres_convex_polygon"
   },
   {
+    "id": "sun_apery_like_supercongruence",
+    "title": "Li\u2013Sun: Sun's Conjecture 2.3 on supercongruences for Ap\u00e9ry-like numbers S_n",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.NumberTheory.SunAperyLikeSupercongruence",
+    "holes": [
+      "SunAperyLikeSupercongruence.sun_apery_like_supercongruence"
+    ],
+    "generated_path": "generated/sun_apery_like_supercongruence"
+  },
+  {
     "id": "sylvester",
     "title": "Sylvester's conjecture",
     "group": "formalization-evaluation",
@@ -5653,6 +6148,21 @@
       "szemeredi"
     ],
     "generated_path": "generated/szemeredi"
+  },
+  {
+    "id": "t_intersecting_minimum_degree",
+    "title": "Linz: minimum degree version of the t-intersecting Hilton\u2013Milner theorem",
+    "group": "formalization-evaluation",
+    "status": "draft",
+    "visible": true,
+    "statement_revision": 1,
+    "tags": [],
+    "submitter": "AIandLabor",
+    "module": "LeanEval.Combinatorics.TIntersectingMinimumDegree",
+    "holes": [
+      "TIntersectingMinimumDegree.t_intersecting_minimum_degree"
+    ],
+    "generated_path": "generated/t_intersecting_minimum_degree"
   },
   {
     "id": "ten_martini_problem",

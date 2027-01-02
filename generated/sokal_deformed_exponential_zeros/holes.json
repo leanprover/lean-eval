@@ -1,0 +1,12 @@
+{
+  "id": "sokal_deformed_exponential_zeros",
+  "module": "LeanEval.ComplexAnalysis.SokalDeformedExpZeros",
+  "holes": [
+    {
+      "name": "SokalDeformedExpZeros.sokal_deformed_exponential_zeros",
+      "basename": "sokal_deformed_exponential_zeros",
+      "kind": "theorem",
+      "body": "/-- **Xie\u2013Zhang (2026), Theorem 1.1** (Sokal's simplicity and modulus-separation conjectures):\nFor every `q \u2208 \u2102` with `0 < |q| \u2264 1` and `q \u2260 1`, all zeros of `z \u21a6 F(z, q)` are simple,\nand there is a sequence `x : \u2115 \u2192 \u2102` exhausting all zeros of `z \u21a6 F(z, q)` such that\n`|x k| < |q| * |x (k + 1)|` for every `k : \u2115`. -/\ntheorem sokal_deformed_exponential_zeros\n    (q : \u2102) (hq_pos : 0 < \u2016q\u2016) (hq_le : \u2016q\u2016 \u2264 1) (hq_ne : q \u2260 1) :\n    (\u2200 z : \u2102, deformedExp z q = 0 \u2192 deriv (fun w => deformedExp w q) z \u2260 0) \u2227\n    (\u2203 x : \u2115 \u2192 \u2102,\n      (\u2200 z : \u2102, deformedExp z q = 0 \u2194 \u2203 k : \u2115, z = x k) \u2227\n      \u2200 k : \u2115, \u2016x k\u2016 < \u2016q\u2016 * \u2016x (k + 1)\u2016) := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "saikia_talukdar_liang_overpartition_congruences",
+  "module": "LeanEval.NumberTheory.LiangOverpartitionCongruences",
+  "holes": [
+    {
+      "name": "LiangOverpartitionCongruences.saikia_talukdar_liang_overpartition_congruences",
+      "basename": "saikia_talukdar_liang_overpartition_congruences",
+      "kind": "theorem",
+      "body": "/-- **Saikia\u2013Talukdar, Theorem 1.2**: For every integer `m` with `2 \u2264 m \u2264 14` and all\nnonnegative integers `\u03b1` and `n`, letting `e = 2 ^ m * \u03b1 + 2 ^ m - 1`:\n1. `2 ^ (m + 6) \u2223 p\u0304(3 ^ e * (24 * n + 5))`,\n2. `2 ^ (m + 6) \u2223 p\u0304(3 ^ e * (24 * n + 13))`, and\n3. `p\u0304(3 ^ e * (24 * n + 21)) \u2261 p\u0304(8 * n + 7) [MOD 2 ^ (m + 6)]`. -/\ntheorem saikia_talukdar_liang_overpartition_congruences\n    (m \u03b1 n : \u2115) (hm\u2081 : 2 \u2264 m) (hm\u2082 : m \u2264 14) :\n    let e := 2 ^ m * \u03b1 + 2 ^ m - 1\n    2 ^ (m + 6) \u2223 overpartitionCount (3 ^ e * (24 * n + 5)) \u2227\n    2 ^ (m + 6) \u2223 overpartitionCount (3 ^ e * (24 * n + 13)) \u2227\n    overpartitionCount (3 ^ e * (24 * n + 21)) \u2261\n      overpartitionCount (8 * n + 7) [MOD 2 ^ (m + 6)] := by\n  sorry"
+    }
+  ]
+}

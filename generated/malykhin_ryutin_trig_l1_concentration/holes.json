@@ -1,0 +1,12 @@
+{
+  "id": "malykhin_ryutin_trig_l1_concentration",
+  "module": "LeanEval.Analysis.MalykhinRyutinTrigL1",
+  "holes": [
+    {
+      "name": "MalykhinRyutinTrigL1.malykhin_ryutin_trig_l1_concentration",
+      "basename": "malykhin_ryutin_trig_l1_concentration",
+      "kind": "theorem",
+      "body": "/-- **Areshidze (2026), Corollary 1.2** (Malykhin\u2013Ryutin conjecture): For every `n \u2265 1`, every\nnonzero real trigonometric polynomial `T` of degree at most `n`, and every measurable set\n`E \u2286 [0, 2\u03c0)` satisfying `\u222b x in E, |T x| \u2265 (1 / 2) * \u222b x in [0, 2\u03c0), |T x|`, the Lebesgue\nmeasure of `E` is at least `\u03c0 / (n + 1)`. -/\ntheorem malykhin_ryutin_trig_l1_concentration\n    (n : \u2115) (hn : 1 \u2264 n)\n    (a b : \u2115 \u2192 \u211d)\n    (h_nonzero : \u2203 x : \u211d, trigPoly n a b x \u2260 0)\n    (E : Set \u211d)\n    (hE_meas : MeasurableSet E)\n    (hE_sub : E \u2286 Set.Ico 0 (2 * Real.pi))\n    (h_conc : (1 / 2 : \u211d) * (\u222b x in Set.Ico 0 (2 * Real.pi), |trigPoly n a b x|) \u2264\n      \u222b x in E, |trigPoly n a b x|) :\n    ENNReal.ofReal (Real.pi / (n + 1 : \u211d)) \u2264 volume E := by\n  sorry"
+    }
+  ]
+}

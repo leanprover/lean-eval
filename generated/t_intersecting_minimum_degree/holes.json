@@ -1,0 +1,12 @@
+{
+  "id": "t_intersecting_minimum_degree",
+  "module": "LeanEval.Combinatorics.TIntersectingMinimumDegree",
+  "holes": [
+    {
+      "name": "TIntersectingMinimumDegree.t_intersecting_minimum_degree",
+      "basename": "t_intersecting_minimum_degree",
+      "kind": "theorem",
+      "body": "/--\n**Minimum degree version of the t-intersecting Hilton\u2013Milner theorem**\n(William Linz, *A minimum degree theorem for nontrivial d-wise t-intersecting families*,\narXiv:2612.50866v1, 2026, Theorem 4).\n\nLet `n, k, t` be integers with `k \u2265 t + 1 \u2265 2` and `n \u2265 10 t\u00b2 k\u2074`. If `F \u2282 ([n] choose k)`\nis a nontrivial `t`-intersecting family, then\n`\u03b4(F) \u2264 max(\u03b4(H(n, k, t)), \u03b4(A(n, k, t)))`.\nMoreover, equality holds only if `F` is contained in a copy of `H(n, k, t)` or a copy of\n`A(n, k, t)`.\n-/\ntheorem t_intersecting_minimum_degree\n    (n k t : \u2115)\n    (ht : 1 \u2264 t)\n    (hk : t + 1 \u2264 k)\n    (hn : 10 * t ^ 2 * k ^ 4 \u2264 n)\n    (F : Finset (Finset (Fin n)))\n    (h_unif : IsKUniform k F)\n    (h_int : IsTIntersecting t F)\n    (h_nontriv : IsNontrivial t F) :\n    minDegree F \u2264 max (minDegree (hiltonMilnerFamily n k t)) (minDegree (franklFamily n k t)) \u2227\n    (minDegree F = max (minDegree (hiltonMilnerFamily n k t)) (minDegree (franklFamily n k t)) \u2192\n      IsContainedInCopy F (hiltonMilnerFamily n k t) \u2228\n      IsContainedInCopy F (franklFamily n k t)) := by\n  sorry"
+    }
+  ]
+}

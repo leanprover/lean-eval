@@ -1,0 +1,12 @@
+{
+  "id": "quadratic_symmetric_modulus_triangle",
+  "module": "LeanEval.Analysis.QuadraticSymmetricModulusTriangle",
+  "holes": [
+    {
+      "name": "QuadraticSymmetricModulusTriangle.quadratic_symmetric_modulus_triangle",
+      "basename": "quadratic_symmetric_modulus_triangle",
+      "kind": "theorem",
+      "body": "/-- **Aouichaoui\u2013Bourin (2026), Theorem 4.2**: For any `m` complex `d \u00d7 d` matrices `A_1, \u2026, A_m`\nand any symmetric (unitarily invariant) norm `N` on `M_d(\u2102)`,\n`N (|\u2211 k, A k|_qsym) \u2264 2^(1/4) * N (\u2211 k, |A k|_qsym)`. -/\ntheorem quadratic_symmetric_modulus_triangle\n    {d m : \u2115} (A : Fin m \u2192 Matrix (Fin d) (Fin d) \u2102)\n    (N : Matrix (Fin d) (Fin d) \u2102 \u2192 \u211d) (hN : IsSymmetricNorm N) :\n    N (qsym (\u2211 k : Fin m, A k)) \u2264 (2 : \u211d) ^ ((1 : \u211d) / 4) * N (\u2211 k : Fin m, qsym (A k)) := by\n  sorry"
+    }
+  ]
+}

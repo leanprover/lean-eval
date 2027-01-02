@@ -1,0 +1,12 @@
+{
+  "id": "gaussian_rogers_shephard_spingarn",
+  "module": "LeanEval.Analysis.GaussianRogersShephardSpingarn",
+  "holes": [
+    {
+      "name": "GaussianRogersShephardSpingarn.gaussian_rogers_shephard_spingarn",
+      "basename": "gaussian_rogers_shephard_spingarn",
+      "kind": "theorem",
+      "body": "/--\nThe Gaussian Rogers\u2013Shephard\u2013Spingarn inequality:\nFor centered closed convex sets K and S in \u211d\u207f, the product of their Gaussian measures\nis bounded by the product of the Gaussian measure of their intersection and the\nGaussian measure of the closure of their Minkowski difference.\n-/\ntheorem gaussian_rogers_shephard_spingarn (n : \u2115) (K S : Set (Fin n \u2192 \u211d))\n    (hK_closed : IsClosed K) (hS_closed : IsClosed S)\n    (hK_conv : Convex \u211d K) (hS_conv : Convex \u211d S)\n    (hK_cent : IsGaussianCentered K) (hS_cent : IsGaussianCentered S) :\n    stdGaussian n K * stdGaussian n S \u2264\n      stdGaussian n (K \u2229 S) * stdGaussian n (closure (K - S)) := by\n  sorry"
+    }
+  ]
+}

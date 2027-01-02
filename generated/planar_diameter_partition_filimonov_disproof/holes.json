@@ -1,0 +1,12 @@
+{
+  "id": "planar_diameter_partition_filimonov_disproof",
+  "module": "LeanEval.Geometry.PlanarDiameterPartition",
+  "holes": [
+    {
+      "name": "PlanarDiameterPartition.planar_diameter_partition_filimonov_disproof",
+      "basename": "planar_diameter_partition_filimonov_disproof",
+      "kind": "theorem",
+      "body": "/--\nTolmachev's disproof of Filimonov's 2010 conjecture (arXiv:2612.51190v1, Section 4).\n\nLet `d_{2,k}` be the infimum of the `d` such that every planar set of diameter at most `1` can be\npartitioned into at most `k` parts of diameter at most `d`. Lenz (1956) used regular hexagons\nto show that `\u221ak \u00b7 d_{2,k}` is asymptotically at most `\u221a(2\u03c0 / (3\u221a3)) = 1.0996...`, and\nFilimonov conjectured that this constant is optimal. The statement says that\n`d_{2,k} < 1.092236 / \u221ak` for all sufficiently large `k`, which contradicts the conjecture.\n\nThe parts are the fibers of `f : S \u2192 Fin k`; they may be empty and need not be measurable.\nDiameters are expressed through pairwise distances, so `Metric.diam` is not used.\n-/\ntheorem planar_diameter_partition_filimonov_disproof :\n    \u2203 K : \u2115, \u2200 k : \u2115, K \u2264 k \u2192 \u2203 d : \u211d,\n      d < (1092236 : \u211d) / (1000000 * Real.sqrt (k : \u211d)) \u2227\n      \u2200 S : Set (EuclideanSpace \u211d (Fin 2)),\n        (\u2200 x \u2208 S, \u2200 y \u2208 S, dist x y \u2264 1) \u2192\n        \u2203 f : S \u2192 Fin k, \u2200 i : Fin k, \u2200 x y : S,\n          f x = i \u2192 f y = i \u2192 dist x y \u2264 d := by\n  sorry"
+    }
+  ]
+}

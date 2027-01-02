@@ -1,0 +1,12 @@
+{
+  "id": "lapidary_numbers_asymptotic",
+  "module": "LeanEval.Combinatorics.LapidaryNumbersAsymptotic",
+  "holes": [
+    {
+      "name": "LapidaryNumbersAsymptotic.lapidary_numbers_asymptotic",
+      "basename": "lapidary_numbers_asymptotic",
+      "kind": "theorem",
+      "body": "/--\n**Sharp asymptotic and all-t explicit bounds for the lapidary numbers**\n(Chao Chen, *Lapidary numbers, a Gaussian limit shape, and optimal search for hysteresis\nthresholds*, arXiv:2612.51101v1, 2026, Theorem 1.1 Eq. (4) & Theorem 1.2 Eq. (6)).\n\nStarting from `\u03bb^{(1)} = (1)` and iterating `\u03bb^{(k + 1)} = \u03bb^{(k)} + (\u03bb^{(k)})*`, let\n`L(k)` be the Durfee side length of `\u03bb^{(k)}`. Then:\n1. As `k \u2192 \u221e`, `L(k) / (2^{k / 2} k^{-1 / 4}) \u2192 (2 \u03c0 (ln 2)^2)^{-1 / 4}`.\n2. For every integer `t \u2265 1`, `(1 / 32) 2^{t / 2} t^{-1 / 4} \u2264 L(t + 1) \u2264 4 \u00b7 2^{t / 2} t^{-1 / 4}`.\n-/\ntheorem lapidary_numbers_asymptotic :\n    Filter.Tendsto\n      (fun k : \u2115 =>\n        (lapidaryNumber k : \u211d) / ((2 : \u211d) ^ ((k : \u211d) / 2) * (k : \u211d) ^ (-(1 / 4 : \u211d))))\n      Filter.atTop\n      (nhds ((2 * Real.pi * (Real.log 2) ^ 2) ^ (-(1 / 4 : \u211d)))) \u2227\n    \u2200 t : \u2115, 1 \u2264 t \u2192\n      (1 / 32 : \u211d) * (2 : \u211d) ^ ((t : \u211d) / 2) * (t : \u211d) ^ (-(1 / 4 : \u211d)) \u2264\n        (lapidaryNumber (t + 1) : \u211d) \u2227\n      (lapidaryNumber (t + 1) : \u211d) \u2264\n        4 * (2 : \u211d) ^ ((t : \u211d) / 2) * (t : \u211d) ^ (-(1 / 4 : \u211d)) := by\n  sorry"
+    }
+  ]
+}

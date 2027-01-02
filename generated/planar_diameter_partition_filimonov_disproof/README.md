@@ -1,0 +1,32 @@
+# `planar_diameter_partition_filimonov_disproof`
+
+Tolmachev: disproof of Filimonov's conjecture on diameter partitions of planar sets
+
+- Problem ID: `planar_diameter_partition_filimonov_disproof`
+- Group: `formalization-evaluation`
+- Status: `draft`
+- Visible: yes
+- Statement Revision: 1
+- Tags: none
+- Submitter: AIandLabor
+- Notes: Uses EuclideanSpace ℝ (Fin 2) with its standard Euclidean distance. Each part's diameter being strictly less than 1.092236 / sqrt(k) is expressed uniformly via a bound d < 1092236 / (1000000 * Real.sqrt k) with dist x y <= d on every fiber f⁻¹({i}); diameters are never taken with Metric.diam. The statement is equivalent to d_{2,k} < 1.092236 / sqrt(k) for large k. The constant is tuned to the paper's second tiling T_2: it gives gamma = sqrt(pi / (4 S)) = 1.09223592, about 8.4e-8 below 1.092236, so the paper's argument yields the bound only for k from about 2.03e14 on. The first tiling T_1 (mean area 13/20, gamma = 1.0992) is not enough. An earlier Zenodo preprint by John Seamons (doi:10.5281/zenodo.24743488, 2 December 2026) gives a similar twelve-polygon tiling with mean area 0.65834923, which gives gamma = 1.0922367, also just short of this constant.
+- Source: Alexander Tolmachev, A counterexample to the Heppes–Lenz conjecture on coverings of the plane, arXiv:2612.51190v1 (31 December 2026), Section 4 (corollary of Theorem 1). Theorem 1 gives periodic tilings of the plane by convex polygons of diameter 1 with mean tile area above that of the regular hexagon, disproving the planar Heppes–Lenz covering conjecture (Lenz 1956, Heppes 1998; Brass, Moser and Pach, Research Problems in Discrete Geometry, §1.3, Conjecture 4). As a corollary, for all sufficiently large k every planar set of diameter at most 1 can be partitioned into at most k parts of diameter strictly less than 1.092236 / sqrt(k). Lenz's regular-hexagon partitions give the leading constant sqrt(2*pi / (3*sqrt(3))) = 1.0996..., and Filimonov conjectured in 2010 (extended to dimensions up to five in 2014) that this constant is optimal; the corollary disproves this in the plane.
+- Informal solution: Tolmachev (arXiv:2612.51190v1, Theorem 1 and Section 4). Step 1, the tiling T_2 (Section 2). Take A = 790809, B = 1005854, (a, b) = (-104099, 181465), p = (-141126, -344845), q = (195813, -603656), s = (490897, -402198), t = (529389, 143571), c = (391626, 0) and M = 402743297305. Let U = (2A, 0), V = (0, 2B), f(x, y) = (a - x, b - y), g(x, y) = (A + a - x, B + y), h(x, y) = (A + x, b - B - y), f'(z) = f(z) + U, and (v_0, ..., v_11) = (O, p, q, s, h(p), h(q), f'(t), t, g(q), g(s), f(p), f(O)). The pentagon (v_0, v_1, v_2, v_3, c), the hexagon (c, v_3, v_4, v_5, v_6, v_7) and the heptagon (v_7, v_8, v_9, v_10, v_11, v_0, c), their images under f, g and h, and all translates of these twelve polygons by integer combinations of U and V, scaled by 1/sqrt(M), form T_2. Step 2, T_2 is a tiling by convex sets of diameter 1 (Section 3). For every directed edge uv and vertex z other than u, v of each polygon, det(v - u, z - u) > 0, so the polygons are convex. The largest squared distance between vertices is exactly M, and the diameter of a polygon is attained at vertices, so every tile has diameter 1 after scaling. The edges from c to v_0, v_3 and v_7 are shared within the patch, and the remaining edges e_i = (v_i, v_{i+1}) are matched with reversed orientation: f(e_0) and f(e_11) are the reverses of e_10 and e_11, f'(e_5) and f'(e_6) are the reverses of e_7 and e_6, and h(e_1) = e_4, g(e_2) = e_8, g(e_3) = e_9 (g and h reverse orientation). Modulo the period lattice, f, g and h generate the group {1, f, g, h}, so these pairings hold on every copy. Hence the number of tiles containing a point off the edges does not change when a path crosses an edge, so it is a constant m ≥ 1. Integrating over a period rectangle, the twelve areas sum to 4ABm, and since each polygon fits in a square of side sqrt(M), m ≤ 3M/(AB) < 2. So m = 1, and by local finiteness the tiles cover the plane with disjoint interiors. After scaling, a period cell has area 4AB/M and contains twelve tiles, so the mean tile area is S = AB/(3M) = 265146131962/402743297305 = 0.6583502..., more than the area 3 sqrt(3)/8 = 0.6495... of a regular hexagon of diameter 1. Step 3, averaging (Section 4). Let X be a compact set of diameter at most 1, and let Q_1, ..., Q_12 be the tiles of one period cell. Dilate T_2 by r > 0 and translate it by a uniformly random vector modulo the dilated periods. A translate y + rQ_i meets X exactly when y lies in X - rQ_i, which has diameter at most 1 + r, so by the isodiametric inequality it has area at most π(1 + r)^2/4. The dilated period cell has area 12 S r^2, so the expected number of tiles meeting X is at most π(1 + r)^2/(4 S r^2). With γ = sqrt(π/(4S)), if sqrt(k + 1) > γ and r > γ/(sqrt(k + 1) - γ), this expectation is less than k + 1, so some translate covers X by at most k tiles of diameter r. For an arbitrary planar set of diameter at most 1, apply this to its closure and assign each point lying in several tiles to one of them. So every such set can be partitioned into at most k parts of diameter at most r, for every r > γ/(sqrt(k + 1) - γ). Step 4, the constant. γ = sqrt(402743297305 π/(4 · 265146131962)) = 1.09223591..., below 1.092236 by about 8.4 · 10^-8. Since sqrt(k) γ/(sqrt(k + 1) - γ) decreases to γ, we get γ/(sqrt(k + 1) - γ) < 1.092236/sqrt(k) for all k from about 2.03 · 10^14 on, and any r strictly between the two sides is the required d. Since 1.092236 < sqrt(2π/(3 sqrt(3))) = 1.0996..., Lenz's hexagon bound, which Filimonov conjectured to be the exact limit of sqrt(k) d_{2,k}, this disproves Filimonov's conjecture.
+
+
+Do not modify `Challenge.lean` or `Solution.lean`. Those files are part of the
+trusted benchmark and fixed by the repository.
+
+Write your solution in `Submission.lean` and any additional local modules under
+`Submission/`.
+
+Participants may use declarations from the existing Mathlib imports. Broadening
+the import header (especially to `import Mathlib`) can change elaboration of the
+fixed statement; any added import must leave `lake build Solution` green. Helper
+code not available through compatible imports must be inlined into the workspace.
+
+Multi-file submissions are allowed through `Submission.lean` and additional local
+modules under `Submission/`.
+
+`lake test` runs comparator for this problem. The command expects a comparator
+binary in `PATH`, or in the `COMPARATOR_BIN` environment variable.

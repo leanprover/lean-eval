@@ -1,0 +1,12 @@
+{
+  "id": "rainbow_common_paths_classification",
+  "module": "LeanEval.Combinatorics.RainbowCommonPaths",
+  "holes": [
+    {
+      "name": "RainbowCommonPaths.rainbow_common_paths_classification",
+      "basename": "rainbow_common_paths_classification",
+      "kind": "theorem",
+      "body": "/-- **Dionigi\u2013Zucal, Theorem A**: For every `m \u2265 1` (so `P_{m+1}` has `\u2113 = m + 1 \u2265 2` vertices\nand `m` edges), `P_{m+1}` is rainbow common (i.e. `q`-rainbow common for all `q \u2265 m`) if and\nonly if `m \u2264 3` (`\u2113 \u2264 4`). Moreover, for every `m \u2265 4` (`\u2113 \u2265 5`), `P_{m+1}` is `m`-rainbow\nuncommon. -/\ntheorem rainbow_common_paths_classification (m : \u2115) (hm : 1 \u2264 m) :\n    (IsRainbowCommonPath m \u2194 m \u2264 3) \u2227\n    (4 \u2264 m \u2192 \u00ac IsQRainbowCommonPath m m) := by\n  sorry"
+    }
+  ]
+}

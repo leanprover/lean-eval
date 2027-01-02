@@ -1,0 +1,12 @@
+{
+  "id": "mahlburg_overpartition_two_adic_divisibility",
+  "module": "LeanEval.NumberTheory.MahlburgOverpartitionDivisibility",
+  "holes": [
+    {
+      "name": "MahlburgOverpartitionDivisibility.mahlburg_overpartition_two_adic_divisibility",
+      "basename": "mahlburg_overpartition_two_adic_divisibility",
+      "kind": "theorem",
+      "body": "/-- **Kim, Corollary 1.2 (Mahlburg's conjecture)**: For every positive integer `\u2113`, the natural\ndensity of positive integers `n` such that `2 ^ \u2113 \u2223 overpartitionCount n` is `1`. -/\ntheorem mahlburg_overpartition_two_adic_divisibility (\u2113 : \u2115) (h\u2113 : 0 < \u2113) :\n    Filter.Tendsto\n      (fun X : \u2115 =>\n        (((Finset.Icc 1 X).filter (fun n => 2 ^ \u2113 \u2223 overpartitionCount n)).card : \u211d) / (X : \u211d))\n      Filter.atTop (nhds 1) := by\n  sorry"
+    }
+  ]
+}

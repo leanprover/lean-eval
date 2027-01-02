@@ -1,0 +1,12 @@
+{
+  "id": "bhatia_kittaneh_fractional_commutator",
+  "module": "LeanEval.Analysis.BhatiaKittanehCommutator",
+  "holes": [
+    {
+      "name": "BhatiaKittanehCommutator.bhatia_kittaneh_fractional_commutator",
+      "basename": "bhatia_kittaneh_fractional_commutator",
+      "kind": "theorem",
+      "body": "/-- **Lazarevi\u0107 (2026), Theorem 1.1, eq. (1.5)** (Bhatia\u2013Kittaneh 1997 conjecture for fractional\npowers): For every separable complex Hilbert space `H`, positive bounded operators\n`A, B : H \u2192L[\u2102] H` (`0 \u2264 A`, `0 \u2264 B`), bounded operator `X : H \u2192L[\u2102] H`, exponent\n`0 < r < 1`, and integer `m \u2265 1`,\n`\u2211_{j=1}^m s_j(A^r X - X B^r) \u2264 \u2016X\u2016^(1 - r) * \u2211_{j=1}^m s_j(A X - X B)^r`,\nwhere `A^r = cfc (fun t : \u211d => t ^ r) A`. -/\ntheorem bhatia_kittaneh_fractional_commutator\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    [TopologicalSpace.SeparableSpace H]\n    (A B X : H \u2192L[\u2102] H) (hA : 0 \u2264 A) (hB : 0 \u2264 B)\n    (r : \u211d) (hr0 : 0 < r) (hr1 : r < 1)\n    (m : \u2115) (hm : 1 \u2264 m) :\n    \u2211 j \u2208 Finset.Icc 1 m,\n      approxNum (cfc (fun t : \u211d => t ^ r) A * X - X * cfc (fun t : \u211d => t ^ r) B) j \u2264\n    \u2016X\u2016 ^ (1 - r) * \u2211 j \u2208 Finset.Icc 1 m, (approxNum (A * X - X * B) j) ^ r := by\n  sorry"
+    }
+  ]
+}

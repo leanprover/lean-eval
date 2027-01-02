@@ -1,0 +1,12 @@
+{
+  "id": "cyclic_difference_basis_asymptotic",
+  "module": "LeanEval.Combinatorics.CyclicDifferenceBasis",
+  "holes": [
+    {
+      "name": "CyclicDifferenceBasis.cyclic_difference_basis_asymptotic",
+      "basename": "cyclic_difference_basis_asymptotic",
+      "kind": "theorem",
+      "body": "/-- **Li\u2013Li\u2013Luo (2026), Theorem 1.1** (settling the 1989 Kilian\u2013Kipnis\u2013Leiserson conjecture):\nFor every `0 < c < (1 / 2) * \u221a((19 / 99) * log 2)`, there exist `K > 0` and `N\u2080 \u2265 2` such\nthat for all `n \u2265 N\u2080` and all `1 \u2264 g \u2264 n`, `ZMod n` admits a `g`-difference basis `A`\nof size at most `\u221a(g n) * (1 + K * exp(-c \u221a(log n)))`. (The matching lower bound\n`\u221a(g n) \u2264 |A|` holds automatically by counting ordered pairs in `A \u00d7 A`.) -/\ntheorem cyclic_difference_basis_asymptotic\n    (c : \u211d) (hc0 : 0 < c) (hc1 : c < (1 / 2 : \u211d) * Real.sqrt ((19 / 99 : \u211d) * Real.log 2)) :\n    \u2203 (K : \u211d) (N\u2080 : \u2115), 0 < K \u2227 2 \u2264 N\u2080 \u2227\n    \u2200 (n g : \u2115), N\u2080 \u2264 n \u2192 1 \u2264 g \u2192 g \u2264 n \u2192\n      \u2203 A : Finset (ZMod n), IsGDifferenceBasis n g A \u2227\n        (A.card : \u211d) \u2264\n          Real.sqrt ((g : \u211d) * (n : \u211d)) * (1 + K * Real.exp (-c * Real.sqrt (Real.log (n : \u211d)))) := by\n  sorry"
+    }
+  ]
+}
