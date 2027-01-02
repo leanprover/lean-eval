@@ -64,7 +64,7 @@ def InHalmosFamily (R : ℝ) (p : Polynomial ℂ) : Prop :=
       1 ≤ n ∧ ∀ z : ℂ, Polynomial.eval z p = halmosTruncation n κ (q + r * Complex.I) z
 
 /-- The real part `Re V = (V + V^*) / 2`. -/
-noncomputable def realPart {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+noncomputable def opRealPart {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (T : H →L[ℂ] H) : H →L[ℂ] H :=
   (2 : ℂ)⁻¹ • (T + ContinuousLinearMap.adjoint T)
 
@@ -81,7 +81,7 @@ theorem halmos_polynomially_hyponormal_subnormal
         ∀ p : Polynomial ℂ, InHalmosFamily R p → IsHyponormal (Polynomial.aeval S p)) ∧
       ((∀ p : Polynomial ℂ, InHalmosFamily R p → IsHyponormal (Polynomial.aeval S p)) ↔
         ∀ p : Polynomial ℂ, InHalmosFamily R p →
-          realPart ((Polynomial.aeval S p) ^ 2) ≤
+          opRealPart ((Polynomial.aeval S p) ^ 2) ≤
             ContinuousLinearMap.adjoint (Polynomial.aeval S p) * Polynomial.aeval S p) := by
   sorry
 
