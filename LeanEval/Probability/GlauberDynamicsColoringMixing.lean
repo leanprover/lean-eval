@@ -18,7 +18,7 @@ The single-site heat-bath Glauber dynamics chooses a vertex uniformly and
 recolours it uniformly among the colours not used by its neighbours.
 T_rel is the reciprocal of the absolute spectral gap, and T_mix(η) is the first time at
 which the total-variation distance to the uniform distribution on proper
-q-colourings is at most η, from every starting colouring.
+q-colourings is at most η, from every proper starting colouring.
 -/
 
 namespace GlauberDynamicsColoringMixing
@@ -38,12 +38,15 @@ noncomputable def properColorings {n q : ℕ} (G : SimpleGraph (Fin n)) : Finset
   classical
   exact Finset.univ.filter (IsProper (q := q) G)
 
-/-- Colour `c` is available at vertex `v` in colouring `σ` when no neighbour of `v` has colour `c`. -/
-def ColorAvailable {n q : ℕ} (G : SimpleGraph (Fin n)) (σ : Coloring n q) (v : Fin n) (c : Fin q) : Prop :=
+/-- Colour `c` is available at vertex `v` in colouring `σ` when no neighbour of `v` has
+colour `c`. -/
+def ColorAvailable {n q : ℕ} (G : SimpleGraph (Fin n)) (σ : Coloring n q) (v : Fin n)
+    (c : Fin q) : Prop :=
   ∀ u, G.Adj v u → σ u ≠ c
 
 /-- The number of colours available at `v`. -/
-noncomputable def availableCount {n q : ℕ} (G : SimpleGraph (Fin n)) (σ : Coloring n q) (v : Fin n) : ℕ := by
+noncomputable def availableCount {n q : ℕ} (G : SimpleGraph (Fin n)) (σ : Coloring n q)
+    (v : Fin n) : ℕ := by
   classical
   exact (Finset.univ.filter (fun c : Fin q => ColorAvailable G σ v c)).card
 
