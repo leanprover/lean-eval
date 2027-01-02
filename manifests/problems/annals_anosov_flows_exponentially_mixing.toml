@@ -17,7 +17,7 @@ path-length distance is the extended distance of M (`IsRiemannianManifold`), and
 σ-algebra. The flow g is jointly C^∞ and Anosov (Tau Ceti's `IsAnosovFlow`), and topologically
 mixing (Tau Ceti's `Flow.IsTopologicallyMixing`: g^t U meets V for all large t). For every
 Hölder potential F (Mathlib's `MemHolder` for the Riemannian distance) and every equilibrium
-state ν of F (Tau Ceti's `Flow.IsFlowEquilibriumState`), g is exponentially mixing for ν, defined inline as in §1.1 of the
+state ν of F (as in Tau Ceti's `Flow.IsFlowEquilibriumState`), g is exponentially mixing for ν, defined inline as in §1.1 of the
 paper: for each Hölder exponent β ∈ (0, 1] there is κ > 0 such that for all β-Hölder A, B there is
 C with |∫ A ∘ g^t · B dν − ∫ A dν ∫ B dν| < C e^{−κt} for all t > 0. The rate κ is chosen after ν,
 so it may depend on the potential F (the paper writes κ(g, β) inside a definition for a fixed F).

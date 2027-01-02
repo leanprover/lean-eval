@@ -4,7 +4,7 @@ import TauCeti.AlgebraicGeometry.AbelianScheme.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.NeronSeveri
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 import TauCeti.AlgebraicGeometry.GoodReduction.Subscheme
-import TauCeti.CategoryTheory.Monoidal.Grp.Translation
+import TauCeti.CategoryTheory.Monoidal.Grp.Translation.Basic
 import EvalTools.Markers
 
 /-!
