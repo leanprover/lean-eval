@@ -1,0 +1,17 @@
+id = "fermat_diagonal_denominators"
+title = "Kim: reduced denominators on the diagonals of Fermat-coefficient arrays"
+module = "LeanEval.NumberTheory.FermatDiagonalDenominators"
+holes = ["FermatDiagonalDenominators.fermat_diagonal_denominators"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Seon-Hong Kim, Lucas-like polynomials, Fermat coefficients, and integral diagonals, arXiv:2612.49977v1 (31 December 2026), Theorem 9. For 2s + 3 = 3^e * u with 3 not dividing u, proves that every reduced denominator of A_s(k) = (1/(2s+3)) C(3k+2s, 2s+2) and B_s(k) = (1/(2s+3)) C(3k+2s+1, 2s+2) (k >= 1) divides u, and that u occurs infinitely often in both sequences."
+notes = "Uses Mathlib's Rat.den (which is always the reduced positive denominator, equal to 1 for integers) and Nat.choose directly. Because 2s + 3 >= 3 is nonzero, u >= 1 automatically from 2s + 3 = 3^e * u."
+informal_solution = """
+Seon-Hong Kim (arXiv:2612.49977v1, Section 5, Theorem 9) puts d = 2s + 3 = 3^e u (3 not dividing u) and writes both sequences uniformly as C(t + d - 1, d - 1) / d with t = 3k - c (c = 2 for A_s and c = 1 for B_s).
+1. Divisibility by 3^e: Because t = 3k - c is coprime to 3, the 3-adic valuation of C(t + d - 1, d - 1) = (t / d) C(t + d - 1, d) satisfies v_3(C(t + d - 1, d - 1)) = v_3(t) - v_3(d) + v_3(C(t + d - 1, d)) >= 0... more directly, Kummer's theorem (base-3 carries in adding t and d - 1 = 3^e u - 1) shows there are at least e carries in base 3 whenever 3 does not divide t, since d - 1 ends in e digits equal to 2 in base 3 and t has a nonzero unit digit in base 3. Hence 3^e always divides C(t + d - 1, d - 1), so the reduced denominator d / gcd(C(t + d - 1, d - 1), d) divides u.
+2. Infinitely many occurrences of u: For every prime p dividing u (so p >= 5 is coprime to 3), choosing t ≡ 1 (mod p^{v_p(d)}) via the Chinese Remainder Theorem (simultaneously with t ≡ -c mod 3) ensures p does not divide C(t + d - 1, d - 1) by Lucas'/Kummer's theorem (since adding 1 to d - 1 produces no carries only? Specifically choosing t ≡ 0 mod p^{v_p(d)}? In fact C(t + d - 1, d - 1) ≡ C(d - 1, d - 1) = 1 (mod p^{v_p(d)}) whenever p^{v_p(d)} | t!). Choosing t = 3k - c ≡ 0 (mod u) (possible for infinitely many k >= 1 since gcd(3, u) = 1) gives C(t + d - 1, d - 1) ≡ 1 (mod p) for every prime p | u, so gcd(C(t + d - 1, d - 1), u) = 1 and the reduced denominator equals u for infinitely many k >= 1.
+"""
