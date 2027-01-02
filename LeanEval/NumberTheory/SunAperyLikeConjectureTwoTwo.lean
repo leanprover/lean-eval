@@ -11,7 +11,7 @@ def aperyLikeS (n : ℕ) : ℕ :=
 /--
 **Li–Sun, Theorem 1.1 (Sun's Conjecture 2.2)**
 (Yu-Tian Li and Zhi-Hong Sun, *Proofs of two conjectures on Apéry-like numbers `S_n`*,
-arXiv:2612.50681v1, 2026, Theorem 1.1).
+arXiv:2612.50681v1, 2026, Theorem 1.1, p. 1, proved in Sections 4 and 5).
 
 Let `p` be a prime with `p ≡ 1, 3 (mod 8)`. Write `p = x^2 + 2y^2` with `x, y ∈ ℤ`. Then
 `S_{(p-1)/2} ≡ (5 · 2^{p-1} - 1) x^2 - 2p (mod p^2)`,
