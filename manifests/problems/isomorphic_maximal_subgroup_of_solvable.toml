@@ -1,0 +1,15 @@
+id = "isomorphic_maximal_subgroup_of_solvable"
+title = "Baoyu Zhang: isomorphic subgroups and maximality in finite solvable groups"
+module = "LeanEval.GroupTheory.IsomorphicMaximalSubgroupSolvable"
+holes = ["IsomorphicMaximalSubgroupSolvable.isomorphic_maximal_subgroup_of_solvable"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Baoyu Zhang, Isomorphic subgroups and maximality in finite solvable groups, arXiv:2612.50931v1 (31 December 2026), Theorem A. Resolves a question of Newman by proving that if H and K are isomorphic subgroups of a finite solvable group G and H is maximal in G, then K is maximal in G."
+notes = "Uses Mathlib's Group.IsSolvable G for finite solvable groups, Nonempty (H ≃* K) for group isomorphism between subgroups, and IsCoatom H for maximal subgroups in the subgroup lattice Subgroup G."
+informal_solution = """
+Baoyu Zhang (arXiv:2612.50931v1, Theorem A) resolves Newman's question affirmatively using Glauberman's theorem on the failure of Thompson factorization in p-solvable groups. Taking a minimal counterexample (G, H, K) with H maximal in G, K isomorphic to H, and K not maximal in G, the index |G : H| is a power of a prime q because G is finite and solvable. By Glauberman and Robinson (and an alternative proof in the paper applying Glauberman's theorem to a normal subgroup of G), one has q <= 3 and O_{p'}(G) = 1 for p = 5 - q (so {p, q} = {2, 3}). Applying Glauberman's theorem to G itself shows that the image of the Thompson subgroup J(G) with respect to p in a suitable quotient of G is a direct product of copies of SL_2(p). Comparing the direct factors contained in the images of H and K yields a contradiction.
+"""
