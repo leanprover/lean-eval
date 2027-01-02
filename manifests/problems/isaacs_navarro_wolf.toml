@@ -1,0 +1,15 @@
+id = "isaacs_navarro_wolf"
+title = "Rossi: non-vanishing elements of finite solvable groups lie in a normal nilpotent subgroup"
+module = "LeanEval.RepresentationTheory.IsaacsNavarroWolf"
+holes = ["IsaacsNavarroWolf.isaacs_navarro_wolf"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Damiano Rossi, The Isaacs–Navarro–Wolf conjecture, arXiv:2608.24685v1 (25 August 2026), Theorem A. Conjecture of I. M. Isaacs, G. Navarro, and T. R. Wolf (1999). Independently proved by Q. Yan and J. Zhang, arXiv:2608.23495v1, Theorem 1.1, in the equivalent form that a non-vanishing element of a finite solvable group lies in the Fitting subgroup."
+notes = "Irreducible characters are characters of simple objects of `FDRep ℂ G`. The conclusion asks for some normal nilpotent subgroup containing `g`, matching Theorem A; for finite groups this is equivalent to membership in the Fitting subgroup. Solvability is Mathlib's `IsSolvable`."
+informal_solution = """
+Rossi (arXiv:2608.24685v1) reduces a minimal counterexample to a finite solvable group `H` acting faithfully and irreducibly on a finite vector space, with a non-vanishing involution whose conjugates generate a normal `2`-subgroup. Wolf's theorem excludes the primitive case. An imprimitivity reduction produces a system of blocks whose normalizers act primitively, and a coherence condition on that system produces an irreducible character vanishing at the distinguished element, a contradiction. Yan and Zhang (arXiv:2608.23495v1) give an independent proof via finite symplectic spaces and Clifford theory, concluding membership in the Fitting subgroup.
+"""
