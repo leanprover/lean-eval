@@ -65,7 +65,8 @@ and every nonzero complex number `q`:
   = ∑_{s = 1}^{ν + 1} G_s(u, q) G_s(b, q⁻¹)`,
 where `N_j = n_j + ⋯ + n_ν`, `T_j = N_1 + ⋯ + N_j`, `L_j(l) = l_j + ⋯ + l_ν`,
 `S_j(l) = L_1(l) + ⋯ + L_j(l)`, `α_{j, s-1} = max(0, j - s + 1)`, and
-`G_s(l, q) = ∑_{n ∈ ℤ_{≥ 0}^ν} q^{∑_{j=s}^ν N_j + ∑_{j=1}^ν N_j^2} ∏_{j=1}^ν [n_j + S_j(l) - α_{j,s-1} - 2 T_j choose n_j]_q`.
+`G_s(l, q) = ∑_{n ∈ ℤ_{≥ 0}^ν} q^{∑_{j=s}^ν N_j + ∑_{j=1}^ν N_j^2}
+  ∏_{j=1}^ν [n_j + S_j(l) - α_{j,s-1} - 2 T_j choose n_j]_q`.
 -/
 @[eval_problem]
 theorem andrews_gordon_m_polynomial_identity
