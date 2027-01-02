@@ -2,26 +2,31 @@ import Mathlib
 import EvalTools.Markers
 
 /-!
-# Polynomial Hyponormality Implies Subnormality (Jabłoński–Pietrzycki–Stochel)
+# Polynomial Hyponormality and Subnormality (Jabłoński–Pietrzycki–Stochel, contested)
 
 A bounded operator `S` on a complex Hilbert space is *hyponormal* if `S^* S ≥ S S^*`, and
 *polynomially hyponormal* if `p(S)` is hyponormal for every polynomial `p ∈ ℂ[z]`. It is
 *subnormal* if it admits a bounded normal extension to a larger Hilbert space. Every subnormal
 operator is polynomially hyponormal. Halmos asked whether the converse holds.
 
-Z. J. Jabłoński, P. Pietrzycki and J. Stochel answered the question affirmatively. For every
-`R > 0` they exhibit a countable family `𝒫_R` of polynomials with no critical points in the disk
-`|z| ≤ R`, and prove that subnormality, polynomial hyponormality, hyponormality of `p(S)` for
-`p ∈ 𝒫_R`, and the inequalities `p(S)^* p(S) ≥ Re(p(S)^2)` for `p ∈ 𝒫_R` are equivalent.
+Curto and Putinar (J. Funct. Anal. 115 (1993)) published a negative answer. Z. J. Jabłoński,
+P. Pietrzycki and J. Stochel state an affirmative answer, which they note is incompatible with
+that result; the conflict is unresolved. For every `R > 0` they exhibit a countable family `𝒫_R`
+of polynomials with no critical points in the disk `|z| ≤ R`, and claim that subnormality,
+polynomial hyponormality, hyponormality of `p(S)` for `p ∈ 𝒫_R`, and the inequalities
+`p(S)^* p(S) ≥ Re(p(S)^2)` for `p ∈ 𝒫_R` are equivalent.
 
 ## Reference
 * Z. J. Jabłoński, P. Pietrzycki and J. Stochel, *Every polynomially hyponormal operator is
-  subnormal*, arXiv:2612.33734v1 (20 December 2026), Theorem 1.1 (answering Halmos's problem
-  [P. R. Halmos, *Ten years in Hilbert space*, Integral Equations Operator Theory 2 (1979),
-  Problem 1.1]).
+  subnormal*, arXiv:2612.33734v1 (20 December 2026), Theorem 1.1 (the Halmos problem, as
+  recorded in R. E. Curto, Banach Center Publ. 38 (1997), Problem 1.1).
+* R. E. Curto and M. Putinar, *Nearly subnormal operators and moment problems*,
+  J. Funct. Anal. 115 (1993), Theorem 2.1 and Corollary 2.8 (the contradicted result).
 -/
 
 namespace HalmosPolynomiallyHyponormal
+
+universe u
 
 /-- A bounded operator `T` is hyponormal if `‖T^* x‖ ≤ ‖T x‖` for every `x`
 (equivalently `T^* T ≥ T T^*`). -/
@@ -36,11 +41,11 @@ def IsPolynomiallyHyponormal {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
   ∀ p : Polynomial ℂ, IsHyponormal (Polynomial.aeval S p)
 
 /-- A bounded operator `S` on `H` is subnormal if it admits a bounded normal extension: there
-exist a complex Hilbert space `K`, a linear isometry `V : H → K`, and a normal operator
-`N` on `K` with `N ∘ V = V ∘ S`. -/
-def IsSubnormal {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+exist a complex Hilbert space `K` (in the same universe as `H`), a linear isometry
+`V : H → K`, and a normal operator `N` on `K` with `N ∘ V = V ∘ S`. -/
+def IsSubnormal {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (S : H →L[ℂ] H) : Prop :=
-  ∃ (K : Type*) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K) (_ : CompleteSpace K)
+  ∃ (K : Type u) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K) (_ : CompleteSpace K)
     (N : K →L[ℂ] K) (V : H →ₗᵢ[ℂ] K),
     IsStarNormal N ∧ ∀ x : H, N (V x) = V (S x)
 
