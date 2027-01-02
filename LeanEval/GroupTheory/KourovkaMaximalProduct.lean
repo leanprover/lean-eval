@@ -6,8 +6,8 @@ import EvalTools.Markers
 
 Problem 10.34 of the Kourovka Notebook, posed by V. S. Monakhov in 1986, asks whether a finite
 non-soluble group can coincide with the product of any two of its non-conjugate maximal subgroups.
-Richie Sater proved that no such group exists: every finite group with this factorization property
-is soluble.
+Richie Sater proved that no such group exists (Jinbao Li and Yong Yang give a second argument):
+every finite group with this factorization property is soluble.
 
 ## Exact theorem quote
 
