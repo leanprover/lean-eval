@@ -1,0 +1,11 @@
+id = "dimension_free_john_nirenberg"
+title = "Xie: the John–Nirenberg inequality is dimension-free"
+module = "LeanEval.Analysis.DimensionFreeJohnNirenberg"
+holes = ["DimensionFreeJohnNirenberg.dimension_free_john_nirenberg"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Xinyuan Xie, The John–Nirenberg inequality is dimension-free, arXiv:2612.49131v2 (31 December 2026), Theorem 2."
