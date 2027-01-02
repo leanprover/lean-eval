@@ -16,9 +16,9 @@ matching of size `s + 1` and no vertex cover of size `s`). Mengyu Cao, Mei Lu, a
 Zhang proved that there is an absolute constant `n₀ ≥ 3` (independent of `r` and `s`) such
 that for all `n ≥ n₀`, `r ≥ 3`, and `1 ≤ s < n`,
 * `m₀(s, n; r) = s n^{r - 1} - (n - 1)^{r - 1} + n - s` for `1 ≤ s ≤ n - 2`
-  (proving the Lu–Ma conjecture for `r ≥ 4`), and
+  (the formula conjectured by Lu and Ma for `r ≥ 4`), and
 * `m₀(n - 1, n; r) = (n - 1) n^{r - 1} - (n - 1)^{r - 1} + n - 1` for `s = n - 1`
-  (larger by `n - 2`, disproving the endpoint case `s = n - 1`).
+  (larger by `n - 2`, so the Lu–Ma formula fails at the endpoint `s = n - 1`).
 
 ## Reference
 * Mengyu Cao, Mei Lu, and Haixiang Zhang, *Matching Stability in Balanced Partite Hypergraphs*,
