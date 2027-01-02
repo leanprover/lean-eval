@@ -25,10 +25,13 @@ namespace HermiteHardySeveralVariables
 open MeasureTheory Polynomial
 open scoped BigOperators
 
-/-- The normalized Hermite function `φ_k` on `ℝ`. -/
+/-- The normalized Hermite function `φ_k` on `ℝ`.
+`Polynomial.hermite` is the probabilists' Hermite polynomial `He_k`, and the
+physicists' polynomial is `H_k(x) = 2^{k/2} He_k(√2 x)`, so this is
+`(2^k k! √π)^{-1/2} exp(-x²/2) H_k(x)`. -/
 noncomputable def hermiteFunction (k : ℕ) (x : ℝ) : ℝ :=
-  ((2 : ℝ) ^ k * (k.factorial : ℝ) * Real.sqrt Real.pi) ^ (-(1 : ℝ) / 2) *
-    Real.exp (-x ^ 2 / 2) * ((hermite k).map (Int.castRingHom ℝ)).eval x
+  ((k.factorial : ℝ) * Real.sqrt Real.pi) ^ (-(1 : ℝ) / 2) *
+    Real.exp (-x ^ 2 / 2) * ((hermite k).map (Int.castRingHom ℝ)).eval (Real.sqrt 2 * x)
 
 /-- The tensor product Hermite function `Φ_α(x) = ∏_j φ_{α_j}(x_j)`. -/
 noncomputable def hermiteFunctionMv {n : ℕ} (α : Fin n → ℕ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
