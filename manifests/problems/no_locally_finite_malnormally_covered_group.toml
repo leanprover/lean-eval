@@ -1,0 +1,15 @@
+id = "no_locally_finite_malnormally_covered_group"
+title = "Al-Raisi: no locally finite group is malnormally covered"
+module = "LeanEval.GroupTheory.MalnormallyCoveredGroups"
+holes = ["MalnormallyCoveredGroups.no_locally_finite_malnormally_covered_group"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "O. Al-Raisi, Malnormally Covered Groups, arXiv:2612.49299v1 (30 December 2026), Theorem 2.2. Proves that no locally finite group can be covered by proper malnormal subgroups (MC-groups)."
+notes = "Defines IsMalnormal M (M ∩ x⁻¹ M x = {1} for all x ∉ M), IsMalnormallyCovered G (every element lies in a proper malnormal subgroup), and IsLocallyFinite G (every finitely generated subgroup is finite). Note that the trivial group has no proper subgroup, so IsMalnormallyCovered fails trivially there as well."
+informal_solution = """
+O. Al-Raisi (arXiv:2612.49299v1, Theorem 2.2) argues by contradiction. Suppose G is a locally finite MC-group. Pick g != 1 in G, a proper malnormal subgroup M < G containing g, and x in G minus M. Then F = <g, x> is finite and H = F ∩ M is a nontrivial proper malnormal subgroup of F, so by Frobenius' theorem F is a Frobenius group with nontrivial kernel K and complement H. By Thompson's theorem K is nilpotent; choosing h != 1 in H gives a solvable Frobenius group X = K ⋊ <h>. Pick a nontrivial central element k in Z(K) and a proper malnormal subgroup M_k < G containing k, and set L = M_k ∩ X. If L < X, then either K <= L (so for y in X minus L, K = K^y <= L ∩ L^y = {1}, impossible) or K is not contained in L (so for y in K minus L, k = k^y in L ∩ L^y = {1}, impossible). Hence X <= M_k. Picking x' in G minus M_k and setting F' = <X, x'> gives a finite Frobenius group with complement M_k ∩ F' containing the solvable Frobenius group X, contradicting the theorem that no Frobenius complement contains a solvable Frobenius group.
+"""
