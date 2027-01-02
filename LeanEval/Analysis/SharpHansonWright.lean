@@ -5,9 +5,9 @@ import EvalTools.Markers
 # A Sharp Hanson–Wright Inequality by Diagonal Tilting (Skórski)
 
 Maciej Skórski proved a sharp two-sided Laplace transform bound for quadratic forms in
-independent sub-Gaussian random variables, achieving the optimal Gaussian variance proxy
-`2 * ‖A‖_F²` and scale parameter `2 * ‖A‖_op` for every real symmetric matrix `A` (not only
-positive semidefinite ones).
+independent unit-variance random variables with sub-Gaussian variance proxy one, achieving the
+optimal variance proxy `2 * ‖A‖_F²` and scale parameter `2 * ‖A‖_op` (both attained by Gaussian
+inputs) for every real symmetric matrix `A`, not only positive semidefinite ones.
 
 > **Theorem.** Let `X_i` be independent with `𝔼[X_i²] = 1` and `𝔼[e^{u X_i}] ≤ e^{u²/2}` for
 > all real `u`. For every real symmetric `A` and `2 |t| ‖A‖_op < 1`,
@@ -37,7 +37,8 @@ def quadForm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : �
 
 /-- **Skórski (2026), Theorem**: Let `X₁, …, X_n` be independent real-valued random variables
 on a probability space `(Ω, μ)` satisfying `𝔼[X_i²] = 1` and `𝔼[e^{u X_i}] ≤ e^{u²/2}` for all
-`u : ℝ`. Then for every real symmetric `n × n` matrix `A` and every `t : ℝ` with
+`u : ℝ` (the second condition forces `𝔼[X_i] = 0`, so no centering hypothesis is needed).
+Then for every real symmetric `n × n` matrix `A` and every `t : ℝ` with
 `2 * |t| * ‖A‖_op < 1`, the exponential moment of `t * (Xᵀ A X - tr A)` satisfies
 `𝔼[exp (t * (Xᵀ A X - tr A))] ≤ exp (t² * ‖A‖_F² / (1 - 2 * |t| * ‖A‖_op))` (equivalently,
 `log 𝔼[exp (t * (Xᵀ A X - tr A))] ≤ t² * ‖A‖_F² / (1 - 2 * |t| * ‖A‖_op)`), formulated via
