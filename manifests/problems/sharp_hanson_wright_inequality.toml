@@ -1,0 +1,11 @@
+id = "sharp_hanson_wright_inequality"
+title = "Skórski: sharp Hanson–Wright inequality by diagonal tilting"
+module = "LeanEval.Analysis.SharpHansonWright"
+holes = ["SharpHansonWright.sharp_hanson_wright_inequality"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Maciej Skórski, A sharp Hanson–Wright inequality by diagonal tilting, arXiv:2612.51047v1 (31 December 2026), Theorem."
