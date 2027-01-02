@@ -1,0 +1,11 @@
+id = "quadratic_symmetric_modulus_triangle"
+title = "Aouichaoui–Bourin: sharp triangle inequality for the quadratic symmetric modulus"
+module = "LeanEval.Analysis.QuadraticSymmetricModulusTriangle"
+holes = ["QuadraticSymmetricModulusTriangle.quadratic_symmetric_modulus_triangle"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Mohamed Amine Aouichaoui and Jean-Christophe Bourin, Inequalities for the quadratic symmetric modulus and positive linear maps, arXiv:2612.47883v1 (30 December 2026), Theorem 4.2."
