@@ -1,0 +1,15 @@
+id = "saikia_talukdar_liang_overpartition_congruences"
+title = "Saikia–Talukdar: Liang's overpartition congruences modulo 2^(m+6) for 2 ≤ m ≤ 14"
+module = "LeanEval.NumberTheory.LiangOverpartitionCongruences"
+holes = ["LiangOverpartitionCongruences.saikia_talukdar_liang_overpartition_congruences"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Manjil P. Saikia and Prabal Talukdar, On a conjecture of Liang on congruences for overpartitions modulo powers of 2, arXiv:2612.50577v1 (31 December 2026), Theorem 1.2 (Equation 1.4). Proves Liang's conjecture for 2 ≤ m ≤ 14 by elementary q-series methods and determines the companion congruence on the residue class 24n + 21."
+notes = "Comparing coefficients of q^{3n}, q^{3n+1}, and q^{3n+2} in Equation (1.4) yields the three stated congruences modulo 2^{m+6} for 24n + 5, 24n + 13, and 24n + 21 respectively. Uses Nat.Partition n from Mathlib to define overpartitionCount."
+informal_solution = """
+Saikia and Talukdar (arXiv:2612.50577v1, Theorem 1.2) start from the Fortin–Jacob–Mathieu / Hirschhorn–Sellers generating function ∑_{n ≥ 0} p̄(8n + 7) q^n = 64 f_2^{22} / f_1^{23} and derive an exact three-term recurrence for p̄(n) using Ramanujan's theta functions and 3-dissections. Iterating the 3-dissection operator modulo 2^{20} shows that for every 2 ≤ m ≤ 14 and every α ≥ 0, ∑_{n ≥ 0} p̄(3^{2^m α + 2^m - 1} (8n + 5)) q^n ≡ q^2 ∑_{n ≥ 0} p̄(8n + 7) q^{3n} (mod 2^{m + 6}). Extracting coefficients at exponents 3n, 3n + 1, and 3n + 2 immediately gives 2^{m + 6} | p̄(3^e (24n + 5)), 2^{m + 6} | p̄(3^e (24n + 13)), and p̄(3^e (24n + 21)) ≡ p̄(8n + 7) (mod 2^{m + 6}).
+"""
