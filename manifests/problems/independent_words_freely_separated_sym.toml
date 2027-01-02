@@ -1,0 +1,15 @@
+id = "independent_words_freely_separated_sym"
+title = "Shomroni–Ta Shma: non-negative correlation of fixed-point events in S_n characterizes freely separated words"
+module = "LeanEval.GroupTheory.IndependentWordsFreelySeparated"
+holes = ["IndependentWordsFreelySeparated.independent_words_freely_separated_sym"]
+status = "draft"
+visible = true
+group = "formalization-evaluation"
+statement_revision = 1
+tags = []
+submitter = "AIandLabor"
+source = "Yotam Shomroni and Noam Ta Shma, Independent Words are Freely Separated, arXiv:2612.51134v1 (31 December 2026), Definition 1.1 and Theorem 1.2. Proves that for two words w1, w2 in a finitely generated free group F and a uniformly random homomorphism alpha : F -> S_n, for all sufficiently large n, Pr(alpha(w1).1 = alpha(w2).1 = 1) >= Pr(alpha(w1).1 = 1) * Pr(alpha(w2).1 = 1), with equality iff w1 and w2 are freely separated."
+notes = "Models F as FreeGroup (Fin r) and Hom(F, S_n) via Fin r → Equiv.Perm (Fin n) with FreeGroup.lift. The uniform probability inequality and equality condition are expressed equivalently as exact natural-number counts after clearing the positive denominator |Hom(F_r, S_n)|^2."
+informal_solution = """
+Shomroni and Ta Shma (arXiv:2612.51134v1, Theorem 1.2 and Section 4) deduce Theorem 1.2 from their asymptotic formula (Theorem 1.10) for the covariance Cov(alpha(w1).1 = 1, alpha(w2).1 = 1) as n -> infinity. Using Puder and Parzanchevski's theory of core graphs and right Mobius inversion on the lattice of algebraic extensions of subgroups of the free group F, the covariance expands as a power series in 1/n whose leading term is controlled by the minimal-Euler-characteristic algebraic extensions of <w1> and <w2> that merge into a common algebraic extension without splitting as a free product. When w1 and w2 are freely separated, the two word maps are independent and the covariance vanishes identically for all n; otherwise, the leading coefficient is strictly positive, so for all sufficiently large n the covariance is strictly positive.
+"""
