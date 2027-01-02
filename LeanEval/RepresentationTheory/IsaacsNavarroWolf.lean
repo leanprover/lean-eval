@@ -6,7 +6,8 @@ import EvalTools.Markers
 
 An element of a finite group is *non-vanishing* if no irreducible complex character vanishes on it.
 Isaacs, Navarro, and Wolf conjectured that every non-vanishing element of a finite solvable group
-lies in a normal nilpotent subgroup. Damiano Rossi proved the conjecture.
+lies in a normal nilpotent subgroup. Damiano Rossi, and independently Quanfu Yan and Jiping Zhang,
+proved the conjecture.
 
 ## Exact theorem quote
 
@@ -16,7 +17,7 @@ lies in a normal nilpotent subgroup. Damiano Rossi proved the conjecture.
 
 ## Reference
 * Damiano Rossi, *The Isaacs–Navarro–Wolf conjecture*, arXiv:2608.24685v1 (25 August 2026),
-  Theorem A. Independently proved in the stronger Fitting-subgroup form by Quanfu Yan and
+  Theorem A. Independently proved in the equivalent Fitting-subgroup form by Quanfu Yan and
   Jiping Zhang, arXiv:2608.23495v1 (24 August 2026), Theorem 1.1.
 -/
 
