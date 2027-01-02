@@ -3,8 +3,8 @@ import EvalTools.Markers
 
 namespace StrongFixedPointsApproximation
 
-/-- An index `i : Fin n` is a strong fixed point (splitter) of a permutation `π : Equiv.Perm (Fin n)`
-if `π j < π i` for all `j < i` and `π j > π i` for all `j > i`. -/
+/-- An index `i : Fin n` is a strong fixed point (splitter) of a permutation
+`π : Equiv.Perm (Fin n)` if `π j < π i` for all `j < i` and `π j > π i` for all `j > i`. -/
 def IsStrongFixedPoint {n : ℕ} (π : Equiv.Perm (Fin n)) (i : Fin n) : Prop :=
   (∀ j : Fin n, j < i → π j < π i) ∧ (∀ j : Fin n, i < j → π i < π j)
 
@@ -55,8 +55,8 @@ where `F(z) = ∑_{k ≥ 0} k! z^k`, and let `S_{n, J}(u) = ∑_{j = 0}^J Φ_j(u
 Then the following minima over `0 ≤ j ≤ n` (resp. `0 ≤ J ≤ n`) are attained uniquely at the
 indicated indices:
 1. For `n ≥ 11`, `‖Φ_j‖ / (n)_j` is uniquely minimized at `j = ⌈n / 2⌉ = (n + 1) / 2`.
-2. For `n ≥ 8`, `‖P_n - S_{n, J}‖` (twice the total variation distance) is uniquely minimized at
-   `J = ⌊n / 2⌋ = n / 2`.
+2. For `n ≥ 8`, `‖P_n - S_{n, J}‖` (twice the total variation distance when `J < n`) is uniquely
+   minimized at `J = ⌊n / 2⌋ = n / 2`.
 3. For `n ≥ 9`, `|P_n(0) - S_{n, J}(0)|` (the absolute error in `ℙ(I_n = 0)`) is uniquely
    minimized at `J = ⌊n / 2⌋ = n / 2`.
 Moreover, none of the three lower bounds `11`, `8`, `9` on `n` can be decreased.
